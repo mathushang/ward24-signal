@@ -4,3 +4,5 @@ geopandas
 openpyxl
 duckdb
 matplotlib
+scipy
+networkx
