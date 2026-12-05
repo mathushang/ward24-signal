@@ -1,0 +1,6 @@
+requests
+pandas
+geopandas
+openpyxl
+duckdb
+matplotlib
