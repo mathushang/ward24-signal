@@ -16,12 +16,14 @@ python scripts/phase0_map.py          # Ward 24 density map
 python scripts/phase1_census.py       # census profiles (needs StatCan files in data/raw)
 python scripts/phase1_twins.py        # twins and 311 rates
 python scripts/phase1_map.py          # Phase 1 map
+python scripts/phase1b_explain.py     # Phase 1b: what explains the gaps
 ```
 
 ## Status
 
 - [x] Phase 0: go/no-go on 311 location precision. No-go on DAs, go on ward-by-FSA cells and neighbourhoods. See `reports/phase0/README.md`.
 - [x] Phase 1: twin benchmark. M1E and M1J report about 20% less to 311 than their census twins (estimate). See `reports/phase1/README.md`.
+- [x] Phase 1b: M1E gap mostly explained by its mix of places (likely fewer problems); M1J likely under-reporting in rental buildings (estimate, not yet checked in person). See `reports/phase1b/README.md`.
 - [ ] Phase 2: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
 - [ ] Phase 4: monthly refresh and outreach

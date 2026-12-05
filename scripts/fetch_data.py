@@ -26,6 +26,9 @@ DATASETS = {
     "neighbourhood-profiles": ["neighbourhood-profiles-2021-158-model"],
     # street lines for map context (the artifact viewer blocks remote map tiles)
     "toronto-centreline-tcl": ["Centreline - Version 2 - 4326.gpkg"],
+    # Phase 1b: building condition and road safety context
+    "apartment-building-evaluation": ["Apartment Building Evaluations 2023 - current.csv"],
+    "police-annual-statistical-report-traffic-collisions": ["Traffic Collisions - 2952.csv"],
 }
 
 

@@ -1,0 +1,41 @@
+cell,measure,value,twin_median,twin_p25,twin_p75,position,estimate
+24-M1E,rate_per_1000_yr,165.9734,216.2,182.2164,230.567,below twins,True
+24-M1E,collisions_per_1000_yr,14.4133,15.8,12.9067,23.8656,in line with twins,True
+24-M1E,road_311_per_100_collisions,316.1064,383.9983,289.4028,519.9252,in line with twins,True
+24-M1E,low_score_units_per_1000_renter_hh,145.8778,125.0197,73.3175,219.0494,in line with twins,True
+24-M1E,mls_311_per_1000_yr,44.8421,49.9421,39.6339,55.1194,in line with twins,True
+24-M1E,recent_immigrants,0.0544,0.0607,0.0536,0.0636,in line with twins,True
+24-M1E,no_official_lang,0.0223,0.0338,0.0256,0.0401,below twins,True
+24-M1E,low_income,0.1386,0.124,0.111,0.129,above twins,True
+24-M1G,rate_per_1000_yr,165.8277,137.3202,108.1131,168.9566,in line with twins,True
+24-M1G,collisions_per_1000_yr,28.2428,14.8143,13.6922,19.0112,above twins,True
+24-M1G,road_311_per_100_collisions,154.2553,245.4813,196.3155,278.588,below twins,True
+24-M1G,low_score_units_per_1000_renter_hh,253.531,203.4724,151.2567,260.5732,in line with twins,True
+24-M1G,mls_311_per_1000_yr,42.528,34.6872,28.4263,43.3866,in line with twins,True
+24-M1G,recent_immigrants,0.0742,0.0791,0.076,0.0844,below twins,True
+24-M1G,no_official_lang,0.0399,0.0373,0.0302,0.044,in line with twins,True
+24-M1G,low_income,0.1778,0.1554,0.1462,0.1632,above twins,True
+24-M1H,rate_per_1000_yr,143.8972,147.6205,118.8542,177.9233,in line with twins,True
+24-M1H,collisions_per_1000_yr,18.6589,19.5978,15.0891,27.0113,in line with twins,True
+24-M1H,road_311_per_100_collisions,194.9429,199.5026,165.4196,268.8976,in line with twins,True
+24-M1H,low_score_units_per_1000_renter_hh,160.8919,56.3087,41.2427,122.4731,above twins,True
+24-M1H,mls_311_per_1000_yr,36.9082,37.73,34.2428,43.0778,in line with twins,True
+24-M1H,recent_immigrants,0.1026,0.0886,0.0794,0.1026,in line with twins,True
+24-M1H,no_official_lang,0.047,0.0518,0.0354,0.0559,in line with twins,True
+24-M1H,low_income,0.1322,0.1376,0.123,0.1494,in line with twins,True
+24-M1J,rate_per_1000_yr,103.0741,128.5144,107.4579,151.0292,below twins,True
+24-M1J,collisions_per_1000_yr,11.6437,15.0732,13.6922,15.9344,below twins,True
+24-M1J,road_311_per_100_collisions,201.1278,231.2474,186.6121,272.9468,in line with twins,True
+24-M1J,low_score_units_per_1000_renter_hh,408.2474,169.5997,86.3329,233.1009,above twins,True
+24-M1J,mls_311_per_1000_yr,33.1284,34.8473,28.5488,40.9657,in line with twins,True
+24-M1J,recent_immigrants,0.0951,0.0835,0.0796,0.093,above twins,True
+24-M1J,no_official_lang,0.0316,0.0403,0.034,0.0494,below twins,True
+24-M1J,low_income,0.1402,0.1518,0.1401,0.1612,in line with twins,True
+24-M1M,rate_per_1000_yr,243.6058,239.8355,197.405,276.1322,in line with twins,True
+24-M1M,collisions_per_1000_yr,4.726,11.8962,9.281,18.7576,below twins,True
+24-M1M,road_311_per_100_collisions,,629.575,493.994,679.9926,no data,True
+24-M1M,low_score_units_per_1000_renter_hh,0.0,19.3068,0.0,30.6932,in line with twins,True
+24-M1M,mls_311_per_1000_yr,63.5598,39.2255,38.3269,43.0593,above twins,True
+24-M1M,recent_immigrants,0.0776,0.0358,0.0324,0.0427,above twins,True
+24-M1M,no_official_lang,0.0177,0.0174,0.0099,0.0242,in line with twins,True
+24-M1M,low_income,0.0444,0.0681,0.0665,0.0771,below twins,True
