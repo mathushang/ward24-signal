@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward 24 311 map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/*
+VOICE: a planning office working map, calm and exact, light and airy.
+IDEA: the ward map pinned on the office wall, with a clerk's tally sheet beside it.
+PICTURE: Ward 24 drawn from the City's own street centreline, request counts as blue dots.
+COLOUR and TYPE: soft grey ground, white cards, one blue for data, brick only for the selected area. Schibsted Grotesk.
+LAYOUT: filters in one row, map left, tally sheet right; stacks to map then sheet on narrow screens.
+*/
+:root{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#191919;--ink2:#5f6368;--rule:#e3e5e9;--blue:#257de0;--deep:#0f4c92;--pale:#dbeafb;--brick:#c8371e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px) 0;max-width:1320px;margin:0 auto}
+h1{font-size:clamp(28px,3.4vw,42px);line-height:1.08;margin:0 0 8px;text-wrap:balance;font-weight:700}
+.lede{color:var(--ink2);margin:0;max-width:70ch}
+.note{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 14px}
+.chip,.seg button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible,.seg button:focus-visible,.row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.seg{display:inline-flex;margin-left:auto;gap:0}
+.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:999px 0 0 999px}.seg button:last-child{border-radius:0 999px 999px 0}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+.mapcard{padding:0;overflow:hidden;position:relative}
+#map{height:min(78vh,760px);min-height:440px;background:#fff}
+.leaflet-container{font:inherit;background:#fff}
+.legend{position:absolute;left:12px;bottom:12px;z-index:500;background:rgba(255,255,255,.94);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink2)}
+.legend svg{display:block;margin-top:4px}
+.side{display:grid;gap:16px}
+h2{font-size:17px;margin:0 0 10px;line-height:1.25}
+.big{font-size:clamp(34px,4vw,48px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.sub{color:var(--ink2);font-size:14px}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 6px;gap:2px;background:#fff}
+.split i{display:block;height:100%}
+.keyrow{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.keyrow b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars .r{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.bars .t{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums}
+.bars.wide .r{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+.months{display:flex;align-items:flex-end;gap:2px;height:110px;position:relative}
+.months div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:1px;cursor:default}
+.months div.dim{background:var(--pale)}
+.months div:hover{background:var(--deep)}
+.axis{position:relative;height:18px;font-size:12px;color:var(--ink2);margin-top:4px}.axis span{position:absolute;top:0;white-space:nowrap}
+.tip{position:fixed;z-index:2000;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px}
+.list{margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;font:inherit;font-size:14px;background:none;border:0;border-top:1px solid var(--rule);padding:9px 2px;cursor:pointer;color:var(--ink);min-height:44px;align-items:center}
+.row:hover{background:var(--bg)}
+.row span:last-child{font-variant-numeric:tabular-nums;font-weight:500}
+.row small{display:block;color:var(--ink2);font-size:12px}
+.leaflet-tooltip{font:inherit;font-size:13px;border-radius:8px;border:0;box-shadow:0 2px 10px rgba(0,0,0,.15);padding:8px 10px}
+.leaflet-tooltip b{font-size:14px}
+.sn{font-size:11px;color:#8a8f98;white-space:nowrap;font-weight:500;letter-spacing:.01em;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+footer{max-width:1320px;margin:0 auto;padding:22px max(4vw,16px) 36px;font-size:13px;color:var(--ink2)}
+footer p{margin:4px 0;max-width:110ch}
+.loading{padding:40px;color:var(--ink2)}
+@media(max-width:600px){#chips{flex-wrap:nowrap!important;overflow-x:auto;width:100%;padding-bottom:4px}.chip{flex:none}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#map{height:62vh}.seg{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Only 1 in 8 Ward 24 requests can go on a map</h1>
+  <p class="lede" id="lede">311 requests in Ward 24 (Scarborough-Guildwood), January 2025 to October 2026. Dots are requests filed at a street intersection; the rest are known only by postal area.</p>
+  <p class="note">Phase 0 working view for Ward 24 Signal. Counts, not claims: nothing here has been checked on the street.</p>
+  <div class="filters" role="group" aria-label="Filters">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div class="seg" id="years" role="group" aria-label="Year"></div>
+  </div>
+</div>
+<div class="band" style="padding-top:0">
+  <div class="grid">
+    <div class="card mapcard">
+      <div id="map" aria-label="Map of Ward 24 311 requests"><div class="loading" id="loading">Loading map data…</div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2 id="sumTitle">All requests</h2>
+        <div class="big" id="sumN">0</div>
+        <div class="sub" id="sumSub"></div>
+        <div class="split" id="split"></div>
+        <div class="keyrow"><span><b style="background:var(--blue)"></b>At an intersection (on map)</span><span><b style="background:#c4c8cf"></b>Postal area only</span></div>
+        <div class="sub" id="types" style="margin-top:10px"></div>
+      </div>
+      <div class="card" id="nbCard">
+        <h2 id="nbTitle">Neighbourhoods</h2>
+        <div class="sub" id="nbHint">Click a neighbourhood on the map to see its on-map requests by type.</div>
+        <div class="bars wide" id="nbBars"></div>
+      </div>
+      <div class="card">
+        <h2>Known only by postal area</h2>
+        <div class="bars" id="fsaBars"></div>
+        <div class="sub">These cannot be placed more precisely than the part of each postal area inside the ward.</div>
+      </div>
+      <div class="card">
+        <h2 id="mTitle">Month by month, all requests</h2>
+        <div class="months" id="months"></div>
+        <div class="axis" id="axis"></div>
+      </div>
+      <div class="card">
+        <h2>Busiest intersections</h2>
+        <ul class="list" id="top"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>Source: City of Toronto Open Data: 311 Service Requests (Customer Initiated), Centreline Intersection file, Toronto Centreline, City Wards, Neighbourhoods (158). Contains information licensed under the Open Government Licence, Toronto.</p>
+  <p>Intersection requests are placed at the matching City intersection, which means "near here", within about a block. Requests whose street names were not found or match several far-apart spots are left off (0.6% of the ward). Request groups are our own plain-language grouping of the City's request types.</p>
+</footer>
+<div class="tip" id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('en-CA');
+const pct = x => (x * 100).toFixed(x < 0.1 && x > 0 ? 1 : 0) + '%';
+const state = {cat: 'all', year: 'both', nb: null};
+let D, map, dotLayer, nbLayers = {}, dots = [];
+const tip = $('tip');
+
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 12, innerWidth - 270); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip() { tip.style.opacity = 0; }
+
+const yIdx = () => state.year === 'both' ? [0, 1] : [D.years.indexOf(+state.year)];
+const cats = () => state.cat === 'all' ? D.cats.map(c => c.key) : [state.cat];
+const label = k => k === 'all' ? 'All requests' : D.cats.find(c => c.key === k).label;
+function sumC(c) { let n = 0; for (const k of cats()) { const v = c[k]; if (v) for (const i of yIdx()) n += v[i]; } return n; }
+
+function colour(n, max) {
+  const t = Math.min(1, Math.sqrt(n / max));
+  const stops = [[219,234,251],[143,189,240],[37,125,224],[15,76,146]];
+  const p = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(p)), f = p - i;
+  const c = stops[i].map((v, j) => Math.round(v + (stops[i + 1][j] - v) * f));
+  return `rgb(${c.join(',')})`;
+}
+
+function buildMap() {
+  map = L.map('map', {zoomSnap: 0.25, preferCanvas: true, attributionControl: false, minZoom: 12, maxZoom: 18});
+  const canvas = L.canvas({padding: 0.3});
+  const style = {l: [0.8, '#e6e8ec'], c: [1.4, '#d5d9df'], a: [2.6, '#c3c8d0'], x: [3.4, '#b5bcc6'], r: [1.2, '#bfc3ca'], w: [1.4, '#b9d3ef'], s: [1.6, '#9cc0ea']};
+  for (const k of ['w', 's', 'l', 'c', 'r', 'a', 'x']) {
+    if (!D.streets[k]) continue;
+    L.polyline(D.streets[k].map(l => l.map(p => [p[1], p[0]])), {renderer: canvas, weight: style[k][0], color: style[k][1], interactive: false, dashArray: k === 'r' ? '4 4' : null}).addTo(map);
+  }
+  for (const nb of D.nbhds) {
+    const lyr = L.geoJSON(nb.geom, {style: {color: '#9aa1ab', weight: 1, fillColor: '#ffffff', fillOpacity: 0, dashArray: '3 4'}});
+    lyr.on('click', () => selectNb(nb.name));
+    lyr.on('mouseover', e => { if (state.nb !== nb.name) e.layer.setStyle({fillColor: '#257de0', fillOpacity: 0.05}); });
+    lyr.on('mouseout', e => { if (state.nb !== nb.name) e.layer.setStyle({fillOpacity: 0}); });
+    lyr.bindTooltip(esc(nb.name), {sticky: true, direction: 'top', opacity: 0.95});
+    lyr.addTo(map); nbLayers[nb.name] = lyr;
+  }
+  const ward = L.geoJSON(D.ward, {style: {color: '#191919', weight: 2.2, fill: false}, interactive: false}).addTo(map);
+  map.fitBounds(ward.getBounds(), {padding: [16, 16]});
+  for (const [n, lon, lat] of D.streetNames) {
+    L.marker([lat, lon], {interactive: false, icon: L.divIcon({className: 'sn', html: esc(n), iconSize: null})}).addTo(map);
+  }
+  dotLayer = L.layerGroup().addTo(map);
+  for (const it of D.inters) {
+    const m = L.circleMarker([it.lat, it.lon], {radius: 4, weight: 1, color: '#fff', fillOpacity: 0.92, renderer: canvas});
+    m.bindTooltip('', {direction: 'top', offset: [0, -4], opacity: 1});
+    dots.push({it, m});
+  }
+}
+
+function drawDots() {
+  const vals = dots.map(d => sumC(d.it.c));
+  const max = Math.max(1, ...vals);
+  dotLayer.clearLayers();
+  const order = dots.map((d, i) => [vals[i], d]).filter(v => v[0] > 0).sort((a, b) => a[0] - b[0]);
+  for (const [n, d] of order) {
+    const r = 3 + 13 * Math.sqrt(n / max);
+    d.m.setRadius(r).setStyle({fillColor: colour(n, max)});
+    const top = d.it.top.map(t => `${esc(t[0])} (${t[1]})`).join('<br>');
+    d.m.setTooltipContent(`<b>${esc(d.it.name)}</b><br>${fmt(n)} ${n === 1 ? 'request' : 'requests'} in this view<br><span style="color:#5f6368">Most common overall:<br>${top}</span>`);
+    dotLayer.addLayer(d.m);
+  }
+  const s = [1, Math.round(max / 4), max].filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+  const rs = s.map(v => 3 + 13 * Math.sqrt(v / max));
+  let x = 0, svg = '';
+  s.forEach((v, i) => { const r = rs[i]; x += r + 4; svg += `<circle cx="${x}" cy="20" r="${r}" fill="${colour(v, max)}" stroke="#fff"/><text x="${x}" y="48" text-anchor="middle" font-size="12" fill="#5f6368">${fmt(v)}</text>`; x += r + 14; });
+  $('legend').innerHTML = `Requests at each intersection<svg width="${x}" height="54">${svg}</svg>`;
+  return order;
+}
+
+function drawSide(order) {
+  let all = 0, placed = 0;
+  for (const k of cats()) for (const i of yIdx()) { all += D.totals[k].all[i]; placed += D.totals[k].placed[i]; }
+  const fsaN = Object.values(D.fsa).reduce((a, f) => a + cats().reduce((b, k) => b + yIdx().reduce((c, i) => c + f[k][i], 0), 0), 0);
+  const yrTxt = state.year === 'both' ? 'Jan 2025 to Oct 2026' : state.year === '2026' ? 'Jan to Oct 2026' : '2025';
+  $('sumTitle').textContent = label(state.cat) + ', ' + yrTxt;
+  $('sumN').textContent = fmt(all);
+  $('sumSub').textContent = `${fmt(placed)} on the map (${pct(placed / Math.max(1, all))}), ${fmt(fsaN)} known only by postal area (${pct(fsaN / Math.max(1, all))}).`;
+  $('split').innerHTML = `<i style="width:${placed / Math.max(1, all) * 100}%;background:var(--blue)"></i><i style="flex:1;background:#c4c8cf"></i>`;
+  const tt = state.cat === 'all' ? '' : 'Mostly: ' + D.topTypes[state.cat].slice(0, 3).map(t => esc(t[0])).join(', ') + '.';
+  $('types').innerHTML = tt;
+
+  const f = Object.entries(D.fsa).map(([a, v]) => [a, cats().reduce((b, k) => b + yIdx().reduce((c, i) => c + v[k][i], 0), 0)]);
+  const fmax = Math.max(1, ...f.map(v => v[1]));
+  $('fsaBars').innerHTML = f.map(([a, n]) => `<div class="r"><span>${esc(a)}</span><span class="t"><i style="width:${n / fmax * 100}%"></i></span><span class="n">${fmt(n)}</span></div>`).join('');
+
+  const mv = D.months.map((m, j) => cats().reduce((a, k) => a + D.monthly[k][j], 0));
+  const mmax = Math.max(1, ...mv);
+  $('months').innerHTML = D.months.map((m, j) => {
+    const dim = state.year !== 'both' && !m.startsWith(state.year);
+    return `<div class="${dim ? 'dim' : ''}" data-j="${j}" style="height:${mv[j] / mmax * 100}%"></div>`;
+  }).join('');
+  $('mTitle').textContent = 'Month by month, ' + (state.cat === 'all' ? 'all requests' : label(state.cat).toLowerCase());
+  const nM = D.months.length, j26 = D.months.indexOf('2026-01');
+  $('axis').innerHTML = `<span style="left:0">Jan 2025</span><span style="left:${(j26 + 0.5) / nM * 100}%;transform:translateX(-50%)">Jan 2026</span><span style="right:0">Oct 2026</span>`;
+  for (const el of $('months').children) {
+    const j = +el.dataset.j, d = new Date(D.months[j] + '-15');
+    const name = d.toLocaleString('en-CA', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+    el.onmousemove = e => showTip(e, `${name}: ${fmt(mv[j])} requests`);
+    el.onmouseleave = hideTip;
+  }
+
+  const top = order.slice(-8).reverse();
+  $('top').innerHTML = top.map(([n, d], i) => `<li><button class="row" data-i="${dots.indexOf(d)}"><span>${esc(d.it.name)}<small>${esc(d.it.nb)}</small></span><span>${fmt(n)}</span></button></li>`).join('') || '<li class="sub">No on-map requests in this view.</li>';
+  for (const b of $('top').querySelectorAll('button')) b.onclick = () => { const d = dots[+b.dataset.i]; map.flyTo(d.m.getLatLng(), 16, {duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.8}); setTimeout(() => d.m.openTooltip(), 850); };
+  drawNb();
+}
+
+function drawNb() {
+  if (!state.nb) return;
+  const ins = dots.filter(d => d.it.nb === state.nb);
+  const by = D.cats.map(c => [c.label, ins.reduce((a, d) => a + (d.it.c[c.key] ? yIdx().reduce((b, i) => b + d.it.c[c.key][i], 0) : 0), 0)]).filter(v => v[1] > 0).sort((a, b) => b[1] - a[1]);
+  const total = by.reduce((a, v) => a + v[1], 0), max = Math.max(1, ...by.map(v => v[1]));
+  const nb = D.nbhds.find(n => n.name === state.nb);
+  $('nbTitle').textContent = state.nb;
+  $('nbHint').textContent = `${fmt(total)} on-map requests at ${ins.length} intersections` + (nb.share_in_ward < 0.9 ? `. Only ${Math.round(nb.share_in_ward * 100)}% of this neighbourhood is in Ward 24.` : '.');
+  $('nbBars').innerHTML = by.map(([l, n]) => `<div class="r"><span>${esc(l)}</span><span class="t"><i style="width:${n / max * 100}%"></i></span><span class="n">${fmt(n)}</span></div>`).join('');
+}
+
+function selectNb(name) {
+  state.nb = state.nb === name ? null : name;
+  for (const [n, l] of Object.entries(nbLayers)) l.setStyle(n === state.nb ? {color: '#c8371e', weight: 2.4, dashArray: null, fillColor: '#c8371e', fillOpacity: 0.05} : {color: '#9aa1ab', weight: 1, dashArray: '3 4', fillOpacity: 0});
+  if (!state.nb) { $('nbTitle').textContent = 'Neighbourhoods'; $('nbHint').textContent = 'Click a neighbourhood on the map to see its on-map requests by type.'; $('nbBars').innerHTML = ''; }
+  drawNb();
+}
+
+function render() {
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.k === state.cat);
+  for (const b of $('years').children) b.setAttribute('aria-pressed', b.dataset.y === state.year);
+  drawSide(drawDots());
+}
+
+function controls() {
+  const list = [{key: 'all', label: 'All'}, ...D.cats];
+  $('chips').innerHTML = list.map(c => `<button class="chip" data-k="${esc(c.key)}">${esc(c.label)}</button>`).join('');
+  for (const b of $('chips').children) b.onclick = () => { state.cat = b.dataset.k; render(); };
+  $('years').innerHTML = [['both', 'Both years'], ['2025', '2025'], ['2026', '2026 to Oct']].map(([y, l]) => `<button data-y="${y}">${l}</button>`).join('');
+  for (const b of $('years').children) b.onclick = () => { state.year = b.dataset.y; render(); };
+}
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d;
+  $('loading').remove();
+  const t = D.tiers;
+  $('lede').textContent = `${fmt(t.w24_requests)} 311 requests in Ward 24 (Scarborough-Guildwood), January 2025 to October 2026. ${fmt(t.w24_point_placed)} were filed at a street intersection and appear as dots. The other ${pct(t.w24_tier_share.fsa_only)} are known only by postal area.`;
+  controls(); buildMap(); render();
+}).catch(e => { $('loading').textContent = 'Could not load the map data.'; console.error(e); });
+}
+</script>
+</body>
+</html>

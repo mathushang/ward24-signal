@@ -24,6 +24,8 @@ DATASETS = {
     "intersection-file-city-of-toronto": ["Centreline Intersection - 4326.csv"],
     "neighbourhoods": ["Neighbourhoods - 4326.geojson"],
     "neighbourhood-profiles": ["neighbourhood-profiles-2021-158-model"],
+    # street lines for map context (the artifact viewer blocks remote map tiles)
+    "toronto-centreline-tcl": ["Centreline - Version 2 - 4326.gpkg"],
 }
 
 
