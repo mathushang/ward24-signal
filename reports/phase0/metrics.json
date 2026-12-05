@@ -1,0 +1,69 @@
+{
+  "period": [
+    "2025-01-01",
+    "2026-10-31"
+  ],
+  "city_requests": 969993,
+  "centreline_intersections_current": 46283,
+  "city_tier_share": {
+    "fsa_only": 0.8264,
+    "intersection": 0.1722,
+    "none": 0.0014
+  },
+  "city_geocode_status": {
+    "matched": 0.9306,
+    "no_match": 0.0457,
+    "ambiguous": 0.0237
+  },
+  "city_ward_consistent_share": 0.9997,
+  "w24_requests": 29412,
+  "w24_by_year": {
+    "2025": 15439,
+    "2026": 13973
+  },
+  "w24_tier_count": {
+    "fsa_only": 25495,
+    "intersection": 3892,
+    "none": 25
+  },
+  "w24_tier_share": {
+    "fsa_only": 0.8668,
+    "intersection": 0.1323,
+    "none": 0.0008
+  },
+  "w24_fsa_counts": {
+    "M1E": 8514,
+    "M1G": 8321,
+    "M1H": 5138,
+    "M1J": 2627,
+    "M1M": 855,
+    "M1C": 31,
+    "M1P": 9
+  },
+  "w24_geocode_status": {
+    "matched": 3737,
+    "no_match": 80,
+    "ambiguous": 75
+  },
+  "w24_ward_consistent_share": 1.0,
+  "w24_point_placed": 3737,
+  "w24_point_placed_share": 0.1271,
+  "w24_distinct_intersections": 466,
+  "w24_area_km2": 26.12,
+  "w24_intersections_in_ward": 903,
+  "w24_intersection_nn_spacing_m": {
+    "median": 81,
+    "p90": 135
+  },
+  "w24_top20_types_with_<5pct_placed": 13,
+  "w24_neighbourhoods_overlapping": 6,
+  "w24_neighbourhoods_mostly_inside": 4,
+  "city_ward_fsa_cells": 176,
+  "city_ward_fsa_cells_ge_500": 134,
+  "w24_ward_fsa_cells_ge_500": 5,
+  "intersection_share_by_ward_range": [
+    0.125,
+    0.327
+  ],
+  "intersection_share_w24": 0.132
+}

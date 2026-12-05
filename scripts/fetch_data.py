@@ -11,11 +11,19 @@ import requests
 BASE = "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/"
 RAW = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
 
-# Dataset ids on open.toronto.ca. Confirm on the portal if a lookup fails.
+# Dataset ids on open.toronto.ca (all three verified against package_show, Dec 2026).
+# Each entry lists resource-name substrings; a resource is downloaded if its name
+# contains any of them (case-insensitive).
 DATASETS = {
-    "311-service-requests-customer-initiated": ["2025", "2026"],
-    "city-wards": ["4326", "geojson"],
-    "ward-profiles-25-ward-model": ["xlsx", "Ward Profiles"],
+    "311-service-requests-customer-initiated": ["Requests 2025", "Requests 2026", "readme"],
+    "city-wards": ["City Wards Data - 4326.geojson"],
+    "ward-profiles-25-ward-model": ["WardProfiles", "WardNames"],
+    # Phase 0 additions: geocode 311 intersections, and the 158-neighbourhood
+    # fallback geography with its 2021 census profile (StatCan's own site
+    # refuses automated downloads, so DA boundaries are not fetched here).
+    "intersection-file-city-of-toronto": ["Centreline Intersection - 4326.csv"],
+    "neighbourhoods": ["Neighbourhoods - 4326.geojson"],
+    "neighbourhood-profiles": ["neighbourhood-profiles-2021-158-model"],
 }
 
 
@@ -48,10 +56,10 @@ def main():
             print(f"  - {name} [{fmt}] datastore={res.get('datastore_active')}")
             if args.list:
                 continue
-            haystack = f"{name} {fmt}".lower()
-            if any(k.lower() in haystack for k in keywords):
+            if any(k.lower() in name.lower() for k in keywords):
                 ext = fmt if fmt else "bin"
-                dest = RAW / f"{dataset_id}__{name}.{ext}".replace(" ", "_")
+                stem = name[: -len(ext) - 1] if name.lower().endswith("." + ext) else name
+                dest = RAW / f"{dataset_id}__{stem}.{ext}".replace(" ", "_")
                 if dest.exists():
                     print(f"    already have {dest.name}")
                     continue

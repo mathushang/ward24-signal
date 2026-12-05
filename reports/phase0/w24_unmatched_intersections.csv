@@ -1,0 +1,16 @@
+street1,street2,geo_status,n
+401 C E 401 X E,Morningside Ave,no_match,28
+Bushby Dr Mccowan N Ramp,Grangeway Ave,no_match,13
+Amberjack Blvd,Bellamy Rd N,ambiguous,13
+Botany Hill Rd,Orton Park Rd,ambiguous,12
+Highcastle Rd,Oakmeadow Blvd,ambiguous,11
+Highway 401 C E,Neilson Rd,no_match,9
+Highway 401 C E,Markham Rd,no_match,8
+Guildwood Park Trl,Guildwood Pkwy,ambiguous,8
+Livingston Rd,Toynbee Trl,ambiguous,7
+Highway 401 X E,Markham Rd,no_match,6
+Ladysbridge Dr,Orton Park Rd,ambiguous,6
+Pandora Crcl,Sedgemount Dr,ambiguous,4
+Hiscock Blvd,Janray Dr,ambiguous,3
+West Highland Creek Trl,Landfair Cres,no_match,3
+Craggview Dr,Weir Cres,ambiguous,3

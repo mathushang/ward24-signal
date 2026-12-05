@@ -11,11 +11,13 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/fetch_data.py --list   # see what's available
 python scripts/fetch_data.py          # download Phase 0 data
+python scripts/phase0_precision.py    # location precision metrics
+python scripts/phase0_map.py          # Ward 24 density map
 ```
 
 ## Status
 
-- [ ] Phase 0: go/no-go on 311 location precision
+- [x] Phase 0: go/no-go on 311 location precision. No-go on DAs, go on ward-by-FSA cells and neighbourhoods. See `reports/phase0/README.md`.
 - [ ] Phase 1: twin benchmark and silent-need maps
 - [ ] Phase 2: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
