@@ -1,0 +1,13 @@
+cell,request_group,requests,per_1000_renter_hh_yr,twin_median,twin_p25,twin_p75,position,per_1000_residents_yr,twin_median_per_resident,position_per_resident,expected_requests_at_twin_median,estimate
+24-M1J,heat and cooling,23,5.17,4.3,2.69,5.68,in line with twins,0.82,0.69,in line with twins,19.1,True
+24-M1H,heat and cooling,17,3.18,2.79,2.23,4.0,in line with twins,0.42,0.51,in line with twins,14.9,True
+24-M1E,heat and cooling,33,3.49,5.62,4.47,6.39,below twins,0.55,0.86,below twins,53.1,True
+24-M1G,heat and cooling,45,4.28,3.82,2.69,5.26,in line with twins,0.79,0.84,in line with twins,40.2,True
+24-M1J,garbage storage,1,0.22,0.73,0.36,1.25,below twins,0.04,0.11,below twins,3.2,True
+24-M1H,garbage storage,2,0.37,0.87,0.41,1.08,below twins,0.05,0.13,below twins,4.6,True
+24-M1E,garbage storage,9,0.95,0.83,0.72,1.77,in line with twins,0.15,0.14,in line with twins,7.9,True
+24-M1G,garbage storage,8,0.76,0.71,0.27,1.25,in line with twins,0.14,0.14,in line with twins,7.5,True
+24-M1J,"property standards (incl. pests, common areas, security)",289,65.0,37.72,28.76,41.97,above twins,10.35,6.04,above twins,167.7,True
+24-M1H,"property standards (incl. pests, common areas, security)",180,33.68,30.71,27.24,38.01,in line with twins,4.48,5.11,below twins,164.1,True
+24-M1E,"property standards (incl. pests, common areas, security)",425,44.97,47.79,40.79,53.52,in line with twins,7.02,7.72,below twins,451.6,True
+24-M1G,"property standards (incl. pests, common areas, security)",354,33.67,37.38,30.09,43.73,in line with twins,6.22,7.2,below twins,393.0,True

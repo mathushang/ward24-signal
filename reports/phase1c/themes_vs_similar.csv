@@ -1,0 +1,73 @@
+building,theme,score_1_to_3,percentile_among_similar_city,similar_city_median,similar_twin_area_median,weak
+M1J building A,pests,3.0,53,3.0,3.0,False
+M1J building A,elevators,2.5,9,3.0,3.0,True
+M1J building A,security and lighting,2.6,8,3.0,3.0,True
+M1J building A,common areas,2.58,31,2.73,2.7,False
+M1J building A,garbage,2.33,19,3.0,2.88,False
+M1J building A,mechanical and electrical,2.5,22,3.0,3.0,False
+M1J building A,exterior and grounds,2.5,26,2.7,2.67,False
+M1J building A,"plans, logs and notices",2.75,15,3.0,3.0,False
+M1J building B,pests,3.0,53,3.0,3.0,False
+M1J building B,elevators,3.0,58,3.0,3.0,False
+M1J building B,security and lighting,2.0,1,3.0,3.0,True
+M1J building B,common areas,2.08,5,2.73,2.7,True
+M1J building B,garbage,2.67,36,3.0,2.88,False
+M1J building B,mechanical and electrical,2.0,7,3.0,3.0,True
+M1J building B,exterior and grounds,1.82,1,2.7,2.67,True
+M1J building B,"plans, logs and notices",2.62,10,3.0,3.0,True
+M1J building C,pests,3.0,53,3.0,3.0,False
+M1J building C,elevators,2.5,9,3.0,3.0,True
+M1J building C,security and lighting,1.75,0,3.0,3.0,True
+M1J building C,common areas,2.33,12,2.73,2.7,False
+M1J building C,garbage,2.0,9,3.0,2.88,True
+M1J building C,mechanical and electrical,2.0,7,3.0,3.0,True
+M1J building C,exterior and grounds,2.4,18,2.7,2.67,False
+M1J building C,"plans, logs and notices",2.25,4,3.0,3.0,True
+M1J building D,pests,2.5,5,3.0,3.0,True
+M1J building D,elevators,3.0,58,3.0,3.0,False
+M1J building D,security and lighting,2.25,2,3.0,3.0,True
+M1J building D,common areas,2.17,7,2.73,2.7,True
+M1J building D,garbage,2.33,19,3.0,2.88,False
+M1J building D,mechanical and electrical,2.0,7,3.0,3.0,True
+M1J building D,exterior and grounds,2.36,15,2.7,2.67,False
+M1J building D,"plans, logs and notices",3.0,64,3.0,3.0,False
+M1J building E,pests,3.0,53,3.0,3.0,False
+M1J building E,elevators,3.0,58,3.0,3.0,False
+M1J building E,security and lighting,2.75,13,3.0,3.0,False
+M1J building E,common areas,2.42,18,2.73,2.7,False
+M1J building E,garbage,2.0,9,3.0,2.88,True
+M1J building E,mechanical and electrical,2.0,7,3.0,3.0,True
+M1J building E,exterior and grounds,2.3,11,2.7,2.67,False
+M1J building E,"plans, logs and notices",3.0,64,3.0,3.0,False
+M1H building A,pests,2.5,5,3.0,3.0,True
+M1H building A,elevators,3.0,58,3.0,3.0,False
+M1H building A,security and lighting,2.4,3,3.0,3.0,True
+M1H building A,common areas,1.91,2,2.73,2.77,True
+M1H building A,garbage,1.0,1,3.0,3.0,True
+M1H building A,mechanical and electrical,2.0,7,3.0,3.0,True
+M1H building A,exterior and grounds,2.33,14,2.7,2.7,False
+M1H building A,"plans, logs and notices",2.75,15,3.0,3.0,False
+M1H building B,pests,3.0,53,3.0,3.0,False
+M1H building B,elevators,3.0,58,3.0,3.0,False
+M1H building B,security and lighting,2.4,3,3.0,3.0,True
+M1H building B,common areas,2.69,45,2.73,2.77,False
+M1H building B,garbage,2.33,19,3.0,3.0,False
+M1H building B,mechanical and electrical,2.5,22,3.0,3.0,False
+M1H building B,exterior and grounds,2.4,18,2.7,2.7,False
+M1H building B,"plans, logs and notices",3.0,64,3.0,3.0,False
+M1H building C,pests,3.0,53,3.0,3.0,False
+M1H building C,elevators,3.0,58,3.0,3.0,False
+M1H building C,security and lighting,2.8,26,3.0,3.0,False
+M1H building C,common areas,2.58,31,2.73,2.77,False
+M1H building C,garbage,2.0,9,3.0,3.0,True
+M1H building C,mechanical and electrical,3.0,66,3.0,3.0,False
+M1H building C,exterior and grounds,2.33,14,2.7,2.7,False
+M1H building C,"plans, logs and notices",2.38,5,3.0,3.0,True
+M1H building D,pests,3.0,53,3.0,3.0,False
+M1H building D,elevators,2.5,9,3.0,3.0,True
+M1H building D,security and lighting,3.0,68,3.0,3.0,False
+M1H building D,common areas,2.5,22,2.73,2.77,False
+M1H building D,garbage,1.67,3,3.0,3.0,True
+M1H building D,mechanical and electrical,2.5,22,3.0,3.0,False
+M1H building D,exterior and grounds,2.6,37,2.7,2.7,False
+M1H building D,"plans, logs and notices",2.62,10,3.0,3.0,True

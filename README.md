@@ -17,6 +17,7 @@ python scripts/phase1_census.py       # census profiles (needs StatCan files in 
 python scripts/phase1_twins.py        # twins and 311 rates
 python scripts/phase1_map.py          # Phase 1 map
 python scripts/phase1b_explain.py     # Phase 1b: what explains the gaps
+python scripts/phase1c_test.py        # Phase 1c: stress test of the M1J lead
 ```
 
 ## Status
@@ -24,6 +25,7 @@ python scripts/phase1b_explain.py     # Phase 1b: what explains the gaps
 - [x] Phase 0: go/no-go on 311 location precision. No-go on DAs, go on ward-by-FSA cells and neighbourhoods. See `reports/phase0/README.md`.
 - [x] Phase 1: twin benchmark. M1E and M1J report about 20% less to 311 than their census twins (estimate). See `reports/phase1/README.md`.
 - [x] Phase 1b: M1E gap mostly explained by its mix of places (likely fewer problems); M1J likely under-reporting in rental buildings (estimate, not yet checked in person). See `reports/phase1b/README.md`.
+- [x] Phase 1c: stress test. M1J buildings are weak and worsening, but residents report them (1.7x twins on property standards, estimate): not silent need. M1J overall: can't tell yet. See `reports/phase1c/README.md`.
 - [ ] Phase 2: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
 - [ ] Phase 4: monthly refresh and outreach

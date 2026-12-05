@@ -1,5 +1,7 @@
 # Phase 1b: are M1E and M1J under-reporting, or do they just have fewer problems?
 
+> **Update, Phase 1c:** the M1J rental-building verdict below is revised to "not under-reporting: residents report, problems persist", and M1J overall to "can't tell yet". M1J files about 1.7 times its twins' rate of property-standards complaints. Most M1H buildings flagged here are in the City's green band. See `reports/phase1c/README.md`.
+
 **All rates and comparisons on this page are estimates.** Every number comes from `metrics.json`, `w24_parts.csv` or `cell_vs_twins.csv`, produced by `scripts/phase1b_explain.py`. Not for publication yet: nothing here has been checked in person.
 
 ## Verdicts

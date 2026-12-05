@@ -1,0 +1,593 @@
+{
+  "note": "All rates and comparisons are ESTIMATES. Buildings are anonymised (A, B, C...) in committed files.",
+  "city_buildings": 3611,
+  "city_score_quartiles": [
+    88.0,
+    92.0,
+    96.0
+  ],
+  "city_band_shares": {
+    "green: satisfactory": 0.848,
+    "yellow: needs improvement": 0.146,
+    "red: needs significant improvement": 0.006
+  },
+  "city_share_with_reactive_deduction": 0.124,
+  "audit_rule": "bottom 2.5 percent of buildings evaluated that year (toronto.ca audits page)",
+  "city_proactive_change_median": 3.0,
+  "city_share_proactive_declined": 0.347,
+  "M1J_similar_buildings": {
+    "definition": "private, built 1955 to 1985, 8+ storeys",
+    "city": 820,
+    "in_twin_areas": 106
+  },
+  "M1J_weak_themes": {
+    "M1J building A": [
+      "elevators",
+      "security and lighting"
+    ],
+    "M1J building B": [
+      "security and lighting",
+      "common areas",
+      "mechanical and electrical",
+      "exterior and grounds",
+      "plans, logs and notices"
+    ],
+    "M1J building C": [
+      "elevators",
+      "security and lighting",
+      "garbage",
+      "mechanical and electrical",
+      "plans, logs and notices"
+    ],
+    "M1J building D": [
+      "pests",
+      "security and lighting",
+      "common areas",
+      "mechanical and electrical"
+    ],
+    "M1J building E": [
+      "garbage",
+      "mechanical and electrical"
+    ]
+  },
+  "M1J_weak_theme_counts": {
+    "security and lighting": 4,
+    "mechanical and electrical": 4,
+    "elevators": 2,
+    "common areas": 2,
+    "plans, logs and notices": 2,
+    "garbage": 2,
+    "exterior and grounds": 1,
+    "pests": 1
+  },
+  "M1J_similar_items_scored_1_median": 1.0,
+  "M1H_similar_buildings": {
+    "definition": "private, built 1955 to 1985, 8+ storeys",
+    "city": 820,
+    "in_twin_areas": 95
+  },
+  "M1H_weak_themes": {
+    "M1H building A": [
+      "pests",
+      "security and lighting",
+      "common areas",
+      "garbage",
+      "mechanical and electrical"
+    ],
+    "M1H building B": [
+      "security and lighting"
+    ],
+    "M1H building C": [
+      "garbage",
+      "plans, logs and notices"
+    ],
+    "M1H building D": [
+      "elevators",
+      "garbage",
+      "plans, logs and notices"
+    ]
+  },
+  "M1H_weak_theme_counts": {
+    "garbage": 3,
+    "security and lighting": 2,
+    "plans, logs and notices": 2,
+    "pests": 1,
+    "common areas": 1,
+    "mechanical and electrical": 1,
+    "elevators": 1
+  },
+  "M1H_similar_items_scored_1_median": 1.0,
+  "buildings": {
+    "M1J": [
+      {
+        "building": "M1J building A",
+        "score": 70.0,
+        "proactive": 86.0,
+        "reactive": -16,
+        "city_band": "yellow: needs improvement",
+        "proactive_band": "green: satisfactory",
+        "percentile_all_buildings": 1,
+        "percentile_in_eval_year": 0,
+        "previous_score": 86.0,
+        "previous_proactive": 86.0,
+        "proactive_change": 0.0,
+        "proactive_change_percentile_city": 35,
+        "percentile_history_2017_to_now": [
+          79.0,
+          45.0,
+          16.0,
+          35.0,
+          0.0
+        ],
+        "items_scored_1": 5,
+        "weak_themes": [
+          "elevators",
+          "security and lighting"
+        ]
+      },
+      {
+        "building": "M1J building B",
+        "score": 73.0,
+        "proactive": 74.0,
+        "reactive": -1,
+        "city_band": "yellow: needs improvement",
+        "proactive_band": "yellow: needs improvement",
+        "percentile_all_buildings": 2,
+        "percentile_in_eval_year": 1,
+        "previous_score": 80.0,
+        "previous_proactive": 80.0,
+        "proactive_change": -6.0,
+        "proactive_change_percentile_city": 15,
+        "percentile_history_2017_to_now": [
+          4.0,
+          18.0,
+          66.0,
+          52.0,
+          17.0,
+          1.0
+        ],
+        "items_scored_1": 13,
+        "weak_themes": [
+          "security and lighting",
+          "common areas",
+          "mechanical and electrical",
+          "exterior and grounds",
+          "plans, logs and notices"
+        ]
+      },
+      {
+        "building": "M1J building C",
+        "score": 73.0,
+        "proactive": 74.0,
+        "reactive": -1,
+        "city_band": "yellow: needs improvement",
+        "proactive_band": "yellow: needs improvement",
+        "percentile_all_buildings": 2,
+        "percentile_in_eval_year": 1,
+        "previous_score": 79.0,
+        "previous_proactive": 79.0,
+        "proactive_change": -5.0,
+        "proactive_change_percentile_city": 17,
+        "percentile_history_2017_to_now": [
+          2.0,
+          7.0,
+          12.0,
+          15.0,
+          1.0
+        ],
+        "items_scored_1": 12,
+        "weak_themes": [
+          "elevators",
+          "security and lighting",
+          "garbage",
+          "mechanical and electrical",
+          "plans, logs and notices"
+        ]
+      },
+      {
+        "building": "M1J building D",
+        "score": 79.0,
+        "proactive": 79.0,
+        "reactive": 0,
+        "city_band": "yellow: needs improvement",
+        "proactive_band": "yellow: needs improvement",
+        "percentile_all_buildings": 6,
+        "percentile_in_eval_year": 7,
+        "previous_score": 74.0,
+        "previous_proactive": 74.0,
+        "proactive_change": 5.0,
+        "proactive_change_percentile_city": 56,
+        "percentile_history_2017_to_now": [
+          29.0,
+          27.0,
+          37.0,
+          74.0,
+          6.0,
+          7.0
+        ],
+        "items_scored_1": 5,
+        "weak_themes": [
+          "pests",
+          "security and lighting",
+          "common areas",
+          "mechanical and electrical"
+        ]
+      },
+      {
+        "building": "M1J building E",
+        "score": 84.0,
+        "proactive": 84.0,
+        "reactive": 0,
+        "city_band": "yellow: needs improvement",
+        "proactive_band": "yellow: needs improvement",
+        "percentile_all_buildings": 14,
+        "percentile_in_eval_year": 14,
+        "previous_score": 93.0,
+        "previous_proactive": 93.0,
+        "proactive_change": -9.0,
+        "proactive_change_percentile_city": 9,
+        "percentile_history_2017_to_now": [
+          55.0,
+          49.0,
+          70.0,
+          75.0,
+          14.0
+        ],
+        "items_scored_1": 1,
+        "weak_themes": [
+          "garbage",
+          "mechanical and electrical"
+        ]
+      }
+    ],
+    "M1H": [
+      {
+        "building": "M1H building A",
+        "score": 79.0,
+        "proactive": 79.0,
+        "reactive": 0,
+        "city_band": "yellow: needs improvement",
+        "proactive_band": "yellow: needs improvement",
+        "percentile_all_buildings": 6,
+        "percentile_in_eval_year": 7,
+        "previous_score": 79.0,
+        "previous_proactive": 79.0,
+        "proactive_change": 0.0,
+        "proactive_change_percentile_city": 35,
+        "percentile_history_2017_to_now": [
+          39.0,
+          24.0,
+          62.0,
+          73.0,
+          44.0,
+          14.0,
+          7.0
+        ],
+        "items_scored_1": 7,
+        "weak_themes": [
+          "pests",
+          "security and lighting",
+          "common areas",
+          "garbage",
+          "mechanical and electrical"
+        ]
+      },
+      {
+        "building": "M1H building B",
+        "score": 85.0,
+        "proactive": 85.0,
+        "reactive": 0,
+        "city_band": "green: satisfactory",
+        "proactive_band": "green: satisfactory",
+        "percentile_all_buildings": 17,
+        "percentile_in_eval_year": 16,
+        "previous_score": 92.0,
+        "previous_proactive": 92.0,
+        "proactive_change": -7.0,
+        "proactive_change_percentile_city": 13,
+        "percentile_history_2017_to_now": [
+          30.0,
+          18.0,
+          78.0,
+          57.0,
+          69.0,
+          16.0
+        ],
+        "items_scored_1": 3,
+        "weak_themes": [
+          "security and lighting"
+        ]
+      },
+      {
+        "building": "M1H building C",
+        "score": 86.0,
+        "proactive": 86.0,
+        "reactive": 0,
+        "city_band": "green: satisfactory",
+        "proactive_band": "green: satisfactory",
+        "percentile_all_buildings": 19,
+        "percentile_in_eval_year": 20,
+        "previous_score": 87.0,
+        "previous_proactive": 87.0,
+        "proactive_change": -1.0,
+        "proactive_change_percentile_city": 31,
+        "percentile_history_2017_to_now": [
+          1.0,
+          21.0,
+          75.0,
+          63.0,
+          39.0,
+          20.0
+        ],
+        "items_scored_1": 5,
+        "weak_themes": [
+          "garbage",
+          "plans, logs and notices"
+        ]
+      },
+      {
+        "building": "M1H building D",
+        "score": 86.0,
+        "proactive": 87.0,
+        "reactive": -1,
+        "city_band": "green: satisfactory",
+        "proactive_band": "green: satisfactory",
+        "percentile_all_buildings": 19,
+        "percentile_in_eval_year": 19,
+        "previous_score": 78.0,
+        "previous_proactive": 78.0,
+        "proactive_change": 9.0,
+        "proactive_change_percentile_city": 71,
+        "percentile_history_2017_to_now": [
+          33.0,
+          5.0,
+          22.0,
+          12.0,
+          19.0
+        ],
+        "items_scored_1": 2,
+        "weak_themes": [
+          "elevators",
+          "garbage",
+          "plans, logs and notices"
+        ]
+      }
+    ]
+  },
+  "matched_311": [
+    {
+      "cell": "24-M1J",
+      "request_group": "heat and cooling",
+      "requests": 23,
+      "per_1000_renter_hh_yr": 5.17,
+      "twin_median": 4.3,
+      "twin_p25": 2.69,
+      "twin_p75": 5.68,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 0.82,
+      "twin_median_per_resident": 0.69,
+      "position_per_resident": "in line with twins",
+      "expected_requests_at_twin_median": 19.1,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1H",
+      "request_group": "heat and cooling",
+      "requests": 17,
+      "per_1000_renter_hh_yr": 3.18,
+      "twin_median": 2.79,
+      "twin_p25": 2.23,
+      "twin_p75": 4.0,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 0.42,
+      "twin_median_per_resident": 0.51,
+      "position_per_resident": "in line with twins",
+      "expected_requests_at_twin_median": 14.9,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1E",
+      "request_group": "heat and cooling",
+      "requests": 33,
+      "per_1000_renter_hh_yr": 3.49,
+      "twin_median": 5.62,
+      "twin_p25": 4.47,
+      "twin_p75": 6.39,
+      "position": "below twins",
+      "per_1000_residents_yr": 0.55,
+      "twin_median_per_resident": 0.86,
+      "position_per_resident": "below twins",
+      "expected_requests_at_twin_median": 53.1,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1G",
+      "request_group": "heat and cooling",
+      "requests": 45,
+      "per_1000_renter_hh_yr": 4.28,
+      "twin_median": 3.82,
+      "twin_p25": 2.69,
+      "twin_p75": 5.26,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 0.79,
+      "twin_median_per_resident": 0.84,
+      "position_per_resident": "in line with twins",
+      "expected_requests_at_twin_median": 40.2,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1J",
+      "request_group": "garbage storage",
+      "requests": 1,
+      "per_1000_renter_hh_yr": 0.22,
+      "twin_median": 0.73,
+      "twin_p25": 0.36,
+      "twin_p75": 1.25,
+      "position": "below twins",
+      "per_1000_residents_yr": 0.04,
+      "twin_median_per_resident": 0.11,
+      "position_per_resident": "below twins",
+      "expected_requests_at_twin_median": 3.2,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1H",
+      "request_group": "garbage storage",
+      "requests": 2,
+      "per_1000_renter_hh_yr": 0.37,
+      "twin_median": 0.87,
+      "twin_p25": 0.41,
+      "twin_p75": 1.08,
+      "position": "below twins",
+      "per_1000_residents_yr": 0.05,
+      "twin_median_per_resident": 0.13,
+      "position_per_resident": "below twins",
+      "expected_requests_at_twin_median": 4.6,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1E",
+      "request_group": "garbage storage",
+      "requests": 9,
+      "per_1000_renter_hh_yr": 0.95,
+      "twin_median": 0.83,
+      "twin_p25": 0.72,
+      "twin_p75": 1.77,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 0.15,
+      "twin_median_per_resident": 0.14,
+      "position_per_resident": "in line with twins",
+      "expected_requests_at_twin_median": 7.9,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1G",
+      "request_group": "garbage storage",
+      "requests": 8,
+      "per_1000_renter_hh_yr": 0.76,
+      "twin_median": 0.71,
+      "twin_p25": 0.27,
+      "twin_p75": 1.25,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 0.14,
+      "twin_median_per_resident": 0.14,
+      "position_per_resident": "in line with twins",
+      "expected_requests_at_twin_median": 7.5,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1J",
+      "request_group": "property standards (incl. pests, common areas, security)",
+      "requests": 289,
+      "per_1000_renter_hh_yr": 65.0,
+      "twin_median": 37.72,
+      "twin_p25": 28.76,
+      "twin_p75": 41.97,
+      "position": "above twins",
+      "per_1000_residents_yr": 10.35,
+      "twin_median_per_resident": 6.04,
+      "position_per_resident": "above twins",
+      "expected_requests_at_twin_median": 167.7,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1H",
+      "request_group": "property standards (incl. pests, common areas, security)",
+      "requests": 180,
+      "per_1000_renter_hh_yr": 33.68,
+      "twin_median": 30.71,
+      "twin_p25": 27.24,
+      "twin_p75": 38.01,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 4.48,
+      "twin_median_per_resident": 5.11,
+      "position_per_resident": "below twins",
+      "expected_requests_at_twin_median": 164.1,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1E",
+      "request_group": "property standards (incl. pests, common areas, security)",
+      "requests": 425,
+      "per_1000_renter_hh_yr": 44.97,
+      "twin_median": 47.79,
+      "twin_p25": 40.79,
+      "twin_p75": 53.52,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 7.02,
+      "twin_median_per_resident": 7.72,
+      "position_per_resident": "below twins",
+      "expected_requests_at_twin_median": 451.6,
+      "estimate": true
+    },
+    {
+      "cell": "24-M1G",
+      "request_group": "property standards (incl. pests, common areas, security)",
+      "requests": 354,
+      "per_1000_renter_hh_yr": 33.67,
+      "twin_median": 37.38,
+      "twin_p25": 30.09,
+      "twin_p75": 43.73,
+      "position": "in line with twins",
+      "per_1000_residents_yr": 6.22,
+      "twin_median_per_resident": 7.2,
+      "position_per_resident": "below twins",
+      "expected_requests_at_twin_median": 393.0,
+      "estimate": true
+    }
+  ],
+  "m1j_disproof": {
+    "D1_ordinary_buildings: all five at or above the city median": false,
+    "D2_no_weak_theme: no building has a theme in the bottom tenth of similar buildings": false,
+    "D3_improving: most units in buildings whose inspection score rose": false,
+    "D4_residents_not_quiet: matched 311 types at or above twins for every weak theme with a 311 match": false,
+    "D5_deductions_show_reporting: most low-score units are low because of City orders, not the inspection": false
+  },
+  "m1j_summary": {
+    "units": 990,
+    "units_yellow_band": 990,
+    "units_with_weak_theme": 990,
+    "units_inspection_score_declined": 515,
+    "weak_311_groups_tested": [
+      "garbage storage",
+      "property standards (incl. pests, common areas, security)"
+    ],
+    "positions": {
+      "heat and cooling": "in line with twins",
+      "garbage storage": "below twins",
+      "property standards (incl. pests, common areas, security)": "above twins"
+    }
+  },
+  "m1g_collisions": 1316,
+  "m1g_share_at_top_10_spots": 0.628,
+  "m1g_roads": {
+    "share_of_collisions_within_100m_of_highway": {
+      "value": 0.011,
+      "twin_median": 0.005,
+      "twin_p25": 0.0,
+      "twin_p75": 0.113,
+      "position": "in line with twins"
+    },
+    "road_311_per_100_collisions_excluding_highway": {
+      "value": 155.914,
+      "twin_median": 270.147,
+      "twin_p25": 233.171,
+      "twin_p75": 322.189,
+      "position": "below twins"
+    },
+    "road_311_per_10km_road_yr": {
+      "value": 214.755,
+      "twin_median": 199.745,
+      "twin_p25": 155.737,
+      "twin_p75": 207.915,
+      "position": "above twins"
+    },
+    "collisions_excluding_highway_per_10km_road_yr": {
+      "value": 137.74,
+      "twin_median": 68.441,
+      "twin_p25": 58.703,
+      "twin_p75": 88.019,
+      "position": "above twins"
+    }
+  }
+}

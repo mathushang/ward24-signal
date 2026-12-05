@@ -27,7 +27,8 @@ DATASETS = {
     # street lines for map context (the artifact viewer blocks remote map tiles)
     "toronto-centreline-tcl": ["Centreline - Version 2 - 4326.gpkg"],
     # Phase 1b: building condition and road safety context
-    "apartment-building-evaluation": ["Apartment Building Evaluations 2023 - current.csv"],
+    "apartment-building-evaluation": ["Apartment Building Evaluations 2023 - current.csv",
+                                      "Pre-2023 Apartment Building Evaluations.csv"],
     "police-annual-statistical-report-traffic-collisions": ["Traffic Collisions - 2952.csv"],
 }
 
