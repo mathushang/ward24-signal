@@ -1,7 +1,7 @@
 {
   "meta": {
     "type": "editorial",
-    "note": "Written by the project volunteer, not computed. Headline picks follow lens agreement from scorecard.json. Every number is a placeholder filled at page load from scorecard.json or findings.json, so each figure traces to its script. 'Who owns it' cites a source. 'Possible next steps' are suggestions, not data.",
+    "note": "Written by the project volunteer, not computed. Headline picks follow lens agreement from scorecard.json. Every number is a placeholder filled at page load from scorecard.json or findings.json, so each figure traces to its script. 'Who owns it' cites a source. 'Questions the office could ask' are a resident's suggestions, not data, and are phrased as questions or options, never instructions.",
     "edited": "2026-12-05",
     "placeholders": "{{sc:ROW_ID:field.path|fmt}} reads dashboard/scorecard.json; {{f:FINDING_ID:evidence_key|fmt}} reads dashboard/findings.json (evidence_key is the evidence text with spaces as underscores, or ev0, ev1...). fmt: int, inv (100 minus a percentile), pct, pctabs, r0 (whole number), r1 (one decimal), d1, d2, km, sqft. {{ratio:ROW_ID}} gives plain words for value/expected, e.g. 'about half'. Plain rounding is used in headline and finding text; full precision is shown only in the evidence panel."
   },
@@ -91,14 +91,24 @@
       ],
       "why": "About {{f:1b-1c-M1J-buildings:ev0|int}} rental homes are in buildings rated 'needs improvement', in an area of about {{sc:housing_yellow_red:M1J:residents_2021|int}} residents (estimates, 2021 Census). The City scores common areas, security and building systems, which every tenant uses.",
       "owner": {
-        "text": "RentSafeTO, the City's apartment building standards program, enforced by bylaw officers. Building-standards complaints go to Municipal Licensing & Standards.",
-        "source": "City of Toronto Open Data, Apartment Building Evaluation dataset description; 311 Service Requests (division field)",
-        "url": "https://open.toronto.ca/dataset/apartment-building-evaluation/"
+        "text": "RentSafeTO, the City's apartment building standards program. Its bylaw (Toronto Municipal Code Chapter 354) places it with the Executive Director of Municipal Licensing & Standards.",
+        "source": "City of Toronto, RentSafeTO: Apartment Building Standards (program page)",
+        "url": "https://www.toronto.ca/community-people/housing-shelter/apartment-building-standards/",
+        "secondary": [
+          {
+            "source": "Toronto Municipal Code Chapter 354, Apartment Buildings (bylaw)",
+            "url": "https://www.toronto.ca/legdocs/municode/toronto-code-354.pdf"
+          },
+          {
+            "source": "City of Toronto Open Data, Apartment Building Evaluation (dataset description)",
+            "url": "https://open.toronto.ca/dataset/apartment-building-evaluation/"
+          }
+        ]
       },
       "suggestions": [
-        "Ask Municipal Licensing & Standards how RentSafeTO follow-up is scheduled for buildings that moved down a band between cycles, and how M1J compares.",
-        "Request a briefing on what tenants can expect after a building-standards complaint, and in which languages that is explained.",
-        "Hold or support a tenant information session in M1J with RentSafeTO staff."
+        "Could the office ask Municipal Licensing & Standards how RentSafeTO decides follow-up for apartment buildings that drop a colour band between evaluation cycles, and how many such buildings are in M1J?",
+        "Could the office ask Municipal Licensing & Standards in which languages RentSafeTO explains to tenants how to file a building-standards complaint and what happens next?",
+        "One option: the office could ask RentSafeTO staff whether they would take part in a tenant information session in M1J."
       ],
       "change_mind": "If the next RentSafeTO cycle shows these buildings back in the green band, or if new evaluations show the M1J share back near similar places.",
       "limits": [
@@ -135,9 +145,8 @@
         "url": "https://tpl.ca/wp-content/uploads/sites/164/2025/05/14-service-delivery-model-2024-update_combined.pdf"
       },
       "suggestions": [
-        "Ask Toronto Public Library how the West Hill and Morningside parts of M1E rank in its facilities planning.",
-        "Ask whether bookmobile stops or extended hours have been considered for the area.",
-        "Raise branch capacity in the next library capital budget discussion."
+        "Could the office ask Toronto Public Library how the West Hill and Morningside parts of M1E rank in its facilities planning, and whether a larger branch for that area is in its capital plan?",
+        "Could the office ask Toronto Public Library whether a bookmobile stop, or longer hours at the branch nearest M1E, has been considered?"
       ],
       "change_mind": "If transit travel times put M1E inside the range of similar places, or if the gap does not hold with a different number of twins.",
       "limits": [
@@ -172,9 +181,7 @@
         "url": "https://tpsb.ca/wp-content/uploads/2026/09/The-TPSB-Strategic-Plan-for-Policing-in-Toronto.pdf"
       },
       "suggestions": [
-        "Ask the local police division for its view of the 2025 to 2026 rise against the longer decline.",
-        "Ask the City which community safety programs operate in M1G and M1J.",
-        "Revisit when full-year 2026 data is published before drawing conclusions."
+        "Could the office ask the local Toronto Police division how it reads the 2025 to 2026 rise in reported robberies in M1G and M1J against the longer decline since 2014?"
       ],
       "change_mind": "M1G becomes 'real but small' if full-year 2026 falls under 1.25 times similar places. M1J becomes 'likely chance' if 2026 returns to the rate of similar places.",
       "limits": [
@@ -207,8 +214,7 @@
         "url": "https://tpsb.ca/wp-content/uploads/2026/09/The-TPSB-Strategic-Plan-for-Policing-in-Toronto.pdf"
       },
       "suggestions": [
-        "Ask the local police division whether the recent M1J pattern is known and what prevention advice is available.",
-        "Share prevention information with residents and property managers in the area."
+        "Could the office ask the local Toronto Police division whether it has noticed the recent rise in auto theft in M1J, and what prevention advice it gives residents and property managers?"
       ],
       "change_mind": "If 2026 returns below similar places, matching the ten-year picture, this becomes 'likely chance'.",
       "limits": [
@@ -233,13 +239,19 @@
       ],
       "why": "These are collisions where someone died or was seriously hurt. M1E is Ward 24's largest area, about {{sc:ksi_per_100k:M1E:residents_2021|int}} residents (estimate, 2021 Census).",
       "owner": {
-        "text": "City of Toronto Transportation Services, through the Vision Zero Road Safety Plan.",
-        "source": "Road Safety Plan 2017 to 2021, staff report PW14.1, Transportation Services (June 2016)",
-        "url": "https://www.toronto.ca/wp-content/uploads/2017/12/8b9f-VisionZero-RoadSafetyPlan-StaffReport-10-Jun-2016.pdf"
+        "text": "City of Toronto Transportation Services, which leads the Vision Zero Road Safety Plan (Vision Zero 2.0, adopted 2019, with regular update reports to Council).",
+        "source": "Updates on Vision Zero Road Safety Initiatives, staff report from the General Manager, Transportation Services, to the Infrastructure and Environment Committee (June 2026, 2026.IE30.2)",
+        "url": "https://www.toronto.ca/legdocs/mmis/2026/ie/bgrd/backgroundfile-287756.pdf",
+        "secondary": [
+          {
+            "source": "City of Toronto, Vision Zero Plan Overview (lists the plan and its updates)",
+            "url": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-safety/vision-zero/vision-zero-plan-overview/"
+          }
+        ]
       },
       "suggestions": [
-        "Ask Transportation Services for M1E's Vision Zero measures and how they are tracked.",
-        "Ask what baseline year the plan's 20% reduction goal uses."
+        "Could the office ask Transportation Services which Vision Zero measures are in place or planned in M1E, and how results there are tracked?",
+        "The current plan states a goal of zero but no interim target. Could the office ask Transportation Services whether it tracks an interim target for serious-injury collisions, and how M1E compares?"
       ],
       "change_mind": "If 2026 and later years return to the 2016 to 2020 level, this stops being a watch item.",
       "limits": [
@@ -275,8 +287,8 @@
         "url": "https://open.toronto.ca/dataset/311-service-requests-customer-initiated/"
       },
       "suggestions": [
-        "Ask Toronto Water whether it has area-level data on sewer backups or basement flooding in M1J.",
-        "Ask 311 Toronto about outreach in languages spoken in M1J."
+        "Could the office ask Toronto Water whether it holds area-level data on sewer backups or basement flooding in M1J since 2023?",
+        "Could the office ask 311 Toronto which languages its service is offered in, and whether it has done any outreach in M1J?"
       ],
       "change_mind": "Independent water or sewer data showing M1J at the level of similar places would make this 'likely fewer problems'.",
       "limits": [
@@ -312,8 +324,7 @@
         "url": "https://tpsb.ca/wp-content/uploads/2026/09/The-TPSB-Strategic-Plan-for-Policing-in-Toronto.pdf"
       },
       "suggestions": [
-        "Share what is working with neighbourhood groups and the local police division.",
-        "Keep tracking in each refresh, so a reversal is noticed early."
+        "Could the office ask the local Toronto Police division what it sees behind the lower break-in rates in M1E, M1H and M1J?"
       ],
       "change_mind": "If future years move back to the level of similar places.",
       "limits": [
@@ -350,8 +361,7 @@
         "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-107775.pdf"
       },
       "suggestions": [
-        "Ask Parks and Recreation for program waitlists at Ward 24 centres, since closeness does not guarantee a spot.",
-        "Promote centre programs alongside other City information."
+        "Could the office ask Parks and Recreation for program registration waitlists at the community recreation centres serving Ward 24, since being close does not guarantee a spot?"
       ],
       "change_mind": "Distance does not change quickly; program data showing long waitlists would add a different story.",
       "limits": [
@@ -530,8 +540,8 @@
     },
     {
       "topic": "Road safety",
-      "question": "What baseline year does the Vision Zero goal of 20% fewer fatal and serious-injury collisions use, and how is Ward 24 tracking against it?",
-      "why": "The published goal does not state its baseline."
+      "question": "Vision Zero 2.0 states a goal of zero deaths and serious injuries but no interim target. Does Transportation Services track progress against any interim target, and how is Ward 24 doing?",
+      "why": "The 2016 plan's goal of 20% fewer serious-injury collisions did not state a baseline, and the current plan sets no interim number."
     },
     {
       "topic": "Water and sewers",

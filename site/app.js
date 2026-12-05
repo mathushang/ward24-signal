@@ -266,8 +266,10 @@
         <div class="block"><h4>Limits</h4>${lim ? `<ul>${lim}</ul>` : "<p>See 'What we can't see'.</p>"}<p class="src">Data: ${esc(f.date)}</p></div>`;
     if (full && f.why) {
       more += `<div class="block"><h4>Why it matters</h4><p>${esc(resolve(f.why))}</p></div>`;
-      if (f.owner) more += `<div class="block"><h4>Who owns it</h4><p>${esc(f.owner.text)}</p><p class="src">Source: <a href="${esc(f.owner.url)}">${esc(f.owner.source)}</a></p></div>`;
-      if (f.suggestions && f.suggestions.length) more += `<div class="block suggest"><h4>Suggestions, not data</h4><ul>${f.suggestions.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
+      if (f.owner) more += `<div class="block"><h4>Who owns it</h4><p>${esc(f.owner.text)}</p><p class="src">Source: <a href="${esc(f.owner.url)}">${esc(f.owner.source)}</a></p>${(f.owner.secondary || []).map((x) => `<p class="src">Also: <a href="${esc(x.url)}">${esc(x.source)}</a></p>`).join("")}</div>`;
+      if (f.suggestions && f.suggestions.length) more += `<div class="block suggest"><h4>Questions the office could ask</h4>
+        <p class="tag">Suggestions, not data. Written by a resident, not an adviser.</p>
+        <ul>${f.suggestions.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
       if (f.change_mind) more += `<div class="block"><h4>What would change our mind</h4><p>${esc(f.change_mind)}</p></div>`;
     }
     more += "</div>";
@@ -277,7 +279,7 @@
       <p class="short">${esc(resolve(f.short))}</p>
       <p class="small muted">${esc(f.verdict)}</p>
       ${rows ? `<div class="rowlinks">${rows}</div>` : ""}
-      <details ${full ? "" : ""}><summary>${full ? "Evidence, why it matters and next steps" : "Evidence and limits"}</summary>${more}</details>
+      <details ${full ? "" : ""}><summary>${full ? "Evidence, why it matters and questions to ask" : "Evidence and limits"}</summary>${more}</details>
     </article>`;
   }
   function perFor(id, r) {
