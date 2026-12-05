@@ -30,6 +30,17 @@ DATASETS = {
     "apartment-building-evaluation": ["Apartment Building Evaluations 2023 - current.csv",
                                       "Pre-2023 Apartment Building Evaluations.csv"],
     "police-annual-statistical-report-traffic-collisions": ["Traffic Collisions - 2952.csv"],
+    # Phase 2: ward-wide scan
+    "motor-vehicle-collisions-involving-killed-or-seriously-injured-persons": ["KSI Data - 2952.csv"],
+    "major-crime-indicators": ["Community Safety Indicators.csv"],
+    "street-tree-data": ["Street Tree Data - 2952.csv"],
+    "library-branch-general-information": ["tpl-branch-general-information - 2952.csv"],
+    "parks-and-recreation-facilities": ["Parks and Recreation Facilities - 2952.csv"],
+    "licensed-child-care-centres": ["Child care centres - 2952.csv"],
+    "green-spaces": ["Green Spaces - 2952.gpkg"],
+    "budget-capital-budget-plan-by-ward-10-yr-approved": ["2026-2035-capital-budget-and-plan-details"],
+    "basement-flooding-by-ward": ["basement-flooding-by-ward"],
+    "ttc-bus-delay-data": ["TTC Bus Delay Data since 2025.csv"],
 }
 
 

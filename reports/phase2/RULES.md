@@ -41,4 +41,8 @@ Capital spending is only published by ward, so it cannot use cell twins. Ward 24
 
 ## Changes after seeing data
 
-(none yet)
+1. **Zero values.** When an area's value is zero, "size" cannot be computed. This happened once: M1M has no child care centre inside it. That row stays in the scorecard and the ranked list but gets no size rank. The rules had not anticipated a zero.
+2. **Residents rank.** Planned as a rank of each row's population. Shown instead as a simple 1-to-5 order of area size, because rows from the same area tie anyway. No result changes.
+3. **Labels.** The City division named "311" (the contact centre's own requests) is labelled "311 contact centre".
+
+No measure, threshold, twin setting or direction was changed after results were seen.

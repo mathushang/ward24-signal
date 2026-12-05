@@ -37,7 +37,7 @@ TORONTO_DGUID_PREFIX = "2021S05123520"  # DA level (S0512), Toronto census divis
 # Census Profile characteristic ids (2021, DA product 98-401-X2021006).
 CHARS = {
     1: "pop",
-    8: "age_total", 24: "age_65plus",
+    8: "age_total", 10: "age_0_4", 24: "age_65plus",
     41: "dw_total", 47: "dw_highrise",            # apartment, 5+ storeys
     335: "lim_total", 340: "lim_low",              # LIM-AT low income, persons in private hh
     383: "lang_total", 387: "lang_neither",        # knows neither English nor French

@@ -1,0 +1,211 @@
+{
+  "note": "All values are ESTIMATES. Rules: reports/phase2/RULES.md.",
+  "crime_period": [
+    "2025-01-01",
+    "2026-09-30"
+  ],
+  "crime_months": 21,
+  "ksi_period": [
+    2016,
+    2025
+  ],
+  "ksi_collisions_city": 3286,
+  "libraries": 100,
+  "rec_centres": 280,
+  "parks": 1630,
+  "child_care_centres": 1105,
+  "street_trees": 688335,
+  "measures": {
+    "ksi_per_100k": {
+      "domain": "Road safety",
+      "label": "Killed or seriously injured collisions, per 100,000 residents a year",
+      "direction": "worse_high",
+      "quality": "strong",
+      "unit": "per 100,000 a year"
+    },
+    "ksi_per_100km": {
+      "domain": "Road safety",
+      "label": "Killed or seriously injured collisions, per 100 km of road a year",
+      "direction": "worse_high",
+      "quality": "strong",
+      "unit": "per 100 km a year"
+    },
+    "crime_assault": {
+      "domain": "Crime",
+      "label": "Assault, reported, per 1,000 residents a year",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "per 1,000 a year"
+    },
+    "crime_break_and_enter": {
+      "domain": "Crime",
+      "label": "Break and Enter, reported, per 1,000 residents a year",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "per 1,000 a year"
+    },
+    "crime_auto_theft": {
+      "domain": "Crime",
+      "label": "Auto Theft, reported, per 1,000 residents a year",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "per 1,000 a year"
+    },
+    "crime_robbery": {
+      "domain": "Crime",
+      "label": "Robbery, reported, per 1,000 residents a year",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "per 1,000 a year"
+    },
+    "crime_theft_over": {
+      "domain": "Crime",
+      "label": "Theft Over, reported, per 1,000 residents a year",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "per 1,000 a year"
+    },
+    "housing_yellow_red": {
+      "domain": "Housing",
+      "label": "Rental units in 'needs improvement' or worse buildings, % of renter households",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "%"
+    },
+    "311_total": {
+      "domain": "City services (311)",
+      "label": "All 311 requests, per 1,000 residents a year",
+      "direction": "neutral",
+      "quality": "strong",
+      "unit": "per 1,000 a year"
+    },
+    "311_transportation": {
+      "domain": "City services (311)",
+      "label": "311 requests to Transportation Services, per 1,000 residents a year",
+      "direction": "neutral",
+      "quality": "strong",
+      "unit": "per 1,000 a year"
+    },
+    "311_solid": {
+      "domain": "City services (311)",
+      "label": "311 requests to Solid Waste Management Services, per 1,000 residents a year",
+      "direction": "neutral",
+      "quality": "strong",
+      "unit": "per 1,000 a year"
+    },
+    "311_municipal": {
+      "domain": "City services (311)",
+      "label": "311 requests to Municipal Licensing & Standards, per 1,000 residents a year",
+      "direction": "neutral",
+      "quality": "strong",
+      "unit": "per 1,000 a year"
+    },
+    "311_environment": {
+      "domain": "City services (311)",
+      "label": "311 requests to Environment, Climate & Forestry, per 1,000 residents a year",
+      "direction": "neutral",
+      "quality": "strong",
+      "unit": "per 1,000 a year"
+    },
+    "311_toronto": {
+      "domain": "City services (311)",
+      "label": "311 requests to Toronto Water, per 1,000 residents a year",
+      "direction": "neutral",
+      "quality": "strong",
+      "unit": "per 1,000 a year"
+    },
+    "311_311": {
+      "domain": "City services (311)",
+      "label": "311 requests to 311, per 1,000 residents a year",
+      "direction": "neutral",
+      "quality": "strong",
+      "unit": "per 1,000 a year"
+    },
+    "street_trees": {
+      "domain": "Environment",
+      "label": "City street trees per km of road",
+      "direction": "better_high",
+      "quality": "usable",
+      "unit": "per km"
+    },
+    "dist_library": {
+      "domain": "Access",
+      "label": "Distance to nearest library branch, km (straight line, population-weighted)",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "km"
+    },
+    "dist_rec_centre": {
+      "domain": "Access",
+      "label": "Distance to nearest community recreation centre, km (straight line, population-weighted)",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "km"
+    },
+    "dist_park": {
+      "domain": "Access",
+      "label": "Distance to nearest City park, km (straight line, population-weighted)",
+      "direction": "worse_high",
+      "quality": "usable",
+      "unit": "km"
+    },
+    "child_care": {
+      "domain": "Access",
+      "label": "Licensed child care spaces (infant to preschool) per 100 children aged 0 to 4",
+      "direction": "better_high",
+      "quality": "usable",
+      "unit": "per 100 children"
+    }
+  },
+  "rows": 100,
+  "ranked_rows": 39,
+  "capital": {
+    "ward_specific_share_of_plan": 0.127,
+    "ward24_capital_per_resident": 171,
+    "k3": {
+      "twin_wards": [
+        21,
+        1,
+        15
+      ],
+      "twin_median": 1146,
+      "p25": 755,
+      "p75": 1418,
+      "position": "below range",
+      "gap": -0.851
+    },
+    "k5": {
+      "twin_wards": [
+        21,
+        1,
+        15,
+        20,
+        5
+      ],
+      "twin_median": 974,
+      "p25": 446,
+      "p75": 1146,
+      "position": "below range",
+      "gap": -0.825
+    },
+    "k10": {
+      "twin_wards": [
+        21,
+        1,
+        15,
+        20,
+        5,
+        7,
+        6,
+        16,
+        11,
+        3
+      ],
+      "twin_median": 1594,
+      "p25": 1017,
+      "p75": 2230,
+      "position": "below range",
+      "gap": -0.893
+    }
+  }
+}
