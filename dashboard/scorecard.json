@@ -26,7 +26,7 @@
         8.8417,
         15.2354
       ],
-      "gap": -0.465,
+      "gap": -0.4654,
       "unit": "per 100,000 a year",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -102,7 +102,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100k:M1G",
@@ -118,7 +120,7 @@
         6.6792,
         12.9395
       ],
-      "gap": 0.292,
+      "gap": 0.2917,
       "unit": "per 100,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -194,7 +196,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100k:M1H",
@@ -210,7 +214,7 @@
         9.0563,
         13.4466
       ],
-      "gap": -0.175,
+      "gap": -0.1753,
       "unit": "per 100,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -286,7 +290,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100k:M1J",
@@ -378,7 +384,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100k:M1M",
@@ -394,7 +402,7 @@
         5.9478,
         9.1525
       ],
-      "gap": 2.03,
+      "gap": 2.0305,
       "unit": "per 100,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": true,
@@ -470,7 +478,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100km:M1E",
@@ -486,7 +496,7 @@
         3.4945,
         5.8994
       ],
-      "gap": -0.37,
+      "gap": -0.3705,
       "unit": "per 100 km a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -562,7 +572,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100km:M1G",
@@ -578,7 +590,7 @@
         3.5898,
         7.2453
       ],
-      "gap": 0.202,
+      "gap": 0.2023,
       "unit": "per 100 km a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -654,7 +666,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100km:M1H",
@@ -746,7 +760,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100km:M1J",
@@ -762,7 +778,7 @@
         3.7875,
         7.1959
       ],
-      "gap": 0.262,
+      "gap": 0.2617,
       "unit": "per 100 km a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -838,7 +854,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "ksi_per_100km:M1M",
@@ -854,7 +872,7 @@
         1.405,
         2.4058
       ],
-      "gap": 2.177,
+      "gap": 2.1774,
       "unit": "per 100 km a year",
       "direction": "about the same",
       "robust_5_10_20_twins": true,
@@ -930,7 +948,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Collisions 2016 to 2025",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_assault:M1E",
@@ -946,7 +966,7 @@
         6.7753,
         8.5806
       ],
-      "gap": 0.13,
+      "gap": 0.1297,
       "unit": "per 1,000 a year",
       "direction": "worse",
       "robust_5_10_20_twins": true,
@@ -1017,7 +1037,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_assault:M1G",
@@ -1033,7 +1055,7 @@
         5.972,
         10.2171
       ],
-      "gap": -0.048,
+      "gap": -0.0478,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -1104,7 +1126,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_assault:M1H",
@@ -1120,7 +1144,7 @@
         5.5929,
         8.4743
       ],
-      "gap": -0.285,
+      "gap": -0.2854,
       "unit": "per 1,000 a year",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -1191,7 +1215,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_assault:M1J",
@@ -1207,7 +1233,7 @@
         4.8976,
         8.4752
       ],
-      "gap": -0.228,
+      "gap": -0.2281,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -1278,7 +1304,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_assault:M1M",
@@ -1294,7 +1322,7 @@
         2.7005,
         3.7904
       ],
-      "gap": -0.158,
+      "gap": -0.1577,
       "unit": "per 1,000 a year",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -1365,7 +1393,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_break_and_enter:M1E",
@@ -1381,7 +1411,7 @@
         1.5456,
         2.185
       ],
-      "gap": -0.398,
+      "gap": -0.3981,
       "unit": "per 1,000 a year",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -1452,7 +1482,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point better"
+      "agreement_note": "3 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_break_and_enter:M1G",
@@ -1468,7 +1500,7 @@
         1.2793,
         2.0562
       ],
-      "gap": 0.183,
+      "gap": 0.1832,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -1539,7 +1571,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_break_and_enter:M1H",
@@ -1555,7 +1589,7 @@
         1.5148,
         1.9991
       ],
-      "gap": -0.425,
+      "gap": -0.4252,
       "unit": "per 1,000 a year",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -1626,7 +1660,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point better"
+      "agreement_note": "3 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_break_and_enter:M1J",
@@ -1642,7 +1678,7 @@
         1.3043,
         2.5863
       ],
-      "gap": -0.359,
+      "gap": -0.3591,
       "unit": "per 1,000 a year",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -1713,7 +1749,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point better"
+      "agreement_note": "3 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_break_and_enter:M1M",
@@ -1729,7 +1767,7 @@
         2.4149,
         2.9871
       ],
-      "gap": -0.167,
+      "gap": -0.1674,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -1800,7 +1838,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_auto_theft:M1E",
@@ -1887,7 +1927,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_auto_theft:M1G",
@@ -1903,7 +1945,7 @@
         2.0081,
         2.8008
       ],
-      "gap": 0.213,
+      "gap": 0.2129,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -1974,7 +2016,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_auto_theft:M1H",
@@ -1990,7 +2034,7 @@
         1.9145,
         4.1577
       ],
-      "gap": -0.206,
+      "gap": -0.2061,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -2061,7 +2105,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_auto_theft:M1J",
@@ -2077,7 +2123,7 @@
         1.1868,
         2.2638
       ],
-      "gap": 0.495,
+      "gap": 0.4954,
       "unit": "per 1,000 a year",
       "direction": "worse",
       "robust_5_10_20_twins": true,
@@ -2148,7 +2194,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_auto_theft:M1M",
@@ -2235,7 +2283,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point worse"
+      "agreement_note": "3 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_robbery:M1E",
@@ -2251,7 +2301,7 @@
         0.5163,
         0.8398
       ],
-      "gap": -0.134,
+      "gap": -0.1341,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -2322,7 +2372,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_robbery:M1G",
@@ -2338,7 +2390,7 @@
         0.4109,
         0.8446
       ],
-      "gap": 0.357,
+      "gap": 0.3573,
       "unit": "per 1,000 a year",
       "direction": "worse",
       "robust_5_10_20_twins": true,
@@ -2409,7 +2461,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_robbery:M1H",
@@ -2425,7 +2479,7 @@
         0.5067,
         1.0432
       ],
-      "gap": 0.277,
+      "gap": 0.2767,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -2496,7 +2550,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_robbery:M1J",
@@ -2512,7 +2568,7 @@
         0.3037,
         0.7775
       ],
-      "gap": 0.935,
+      "gap": 0.9346,
       "unit": "per 1,000 a year",
       "direction": "worse",
       "robust_5_10_20_twins": true,
@@ -2583,7 +2639,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_robbery:M1M",
@@ -2599,7 +2657,7 @@
         0.4138,
         0.5211
       ],
-      "gap": -0.432,
+      "gap": -0.4316,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -2670,7 +2728,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_theft_over:M1E",
@@ -2686,7 +2746,7 @@
         0.4436,
         0.8163
       ],
-      "gap": -0.285,
+      "gap": -0.2849,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -2757,7 +2817,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_theft_over:M1G",
@@ -2844,7 +2906,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_theft_over:M1H",
@@ -2860,7 +2924,7 @@
         0.6835,
         0.9051
       ],
-      "gap": -0.411,
+      "gap": -0.4106,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -2931,7 +2995,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_theft_over:M1J",
@@ -2947,7 +3013,7 @@
         0.4318,
         0.6759
       ],
-      "gap": -0.327,
+      "gap": -0.3269,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -3018,7 +3084,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "crime_theft_over:M1M",
@@ -3105,7 +3173,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Reported Jan 2025 to Sep 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "housing_yellow_red:M1E",
@@ -3121,7 +3191,7 @@
         1.8609,
         14.2778
       ],
-      "gap": -0.17,
+      "gap": -0.1704,
       "unit": "%",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -3197,7 +3267,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Latest RentSafeTO evaluations, 2023 to 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "housing_yellow_red:M1G",
@@ -3213,7 +3285,7 @@
         2.9991,
         17.0548
       ],
-      "gap": 0.234,
+      "gap": 0.2337,
       "unit": "%",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -3289,7 +3361,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": true,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "Latest RentSafeTO evaluations, 2023 to 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "housing_yellow_red:M1H",
@@ -3305,7 +3379,7 @@
         0.5052,
         5.9704
       ],
-      "gap": -0.532,
+      "gap": -0.5321,
       "unit": "%",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -3381,7 +3455,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Latest RentSafeTO evaluations, 2023 to 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "housing_yellow_red:M1J",
@@ -3397,7 +3473,7 @@
         1.7579,
         9.6325
       ],
-      "gap": 8.794,
+      "gap": 8.7936,
       "unit": "%",
       "direction": "worse",
       "robust_5_10_20_twins": true,
@@ -3473,7 +3549,9 @@
       "lenses_available": 4,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "4 of 4 lenses point worse"
+      "agreement_note": "4 of 4 lenses point worse",
+      "data_period": "Latest RentSafeTO evaluations, 2023 to 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "housing_yellow_red:M1M",
@@ -3565,7 +3643,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "Latest RentSafeTO evaluations, 2023 to 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_total:M1E",
@@ -3581,7 +3661,7 @@
         147.7127,
         203.2312
       ],
-      "gap": -0.055,
+      "gap": -0.0546,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -3657,7 +3737,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_total:M1G",
@@ -3673,7 +3755,7 @@
         121.7541,
         191.0346
       ],
-      "gap": 0.078,
+      "gap": 0.0784,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -3749,7 +3831,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_total:M1H",
@@ -3765,7 +3849,7 @@
         118.8541,
         177.9233
       ],
-      "gap": -0.025,
+      "gap": -0.0252,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -3841,7 +3925,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_total:M1J",
@@ -3857,7 +3943,7 @@
         134.3472,
         178.2975
       ],
-      "gap": -0.339,
+      "gap": -0.3389,
       "unit": "per 1,000 a year",
       "direction": "lower",
       "robust_5_10_20_twins": true,
@@ -3933,7 +4019,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point lower"
+      "agreement_note": "2 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_total:M1M",
@@ -3949,7 +4037,7 @@
         197.405,
         276.1322
       ],
-      "gap": 0.016,
+      "gap": 0.0157,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4025,7 +4113,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_transportation:M1E",
@@ -4041,7 +4131,7 @@
         39.1424,
         58.5926
       ],
-      "gap": -0.124,
+      "gap": -0.1242,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4117,7 +4207,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_transportation:M1G",
@@ -4133,7 +4225,7 @@
         33.5764,
         52.9621
       ],
-      "gap": 0.091,
+      "gap": 0.0915,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4209,7 +4301,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_transportation:M1H",
@@ -4225,7 +4319,7 @@
         29.0452,
         48.5014
       ],
-      "gap": -0.15,
+      "gap": -0.1499,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4301,7 +4395,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_transportation:M1J",
@@ -4393,7 +4489,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point lower"
+      "agreement_note": "2 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_transportation:M1M",
@@ -4409,7 +4507,7 @@
         61.4856,
         82.1171
       ],
-      "gap": -0.211,
+      "gap": -0.2113,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4485,7 +4583,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_solid:M1E",
@@ -4501,7 +4601,7 @@
         43.629,
         64.5563
       ],
-      "gap": -0.023,
+      "gap": -0.0233,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4577,7 +4677,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_solid:M1G",
@@ -4593,7 +4695,7 @@
         34.2635,
         56.0944
       ],
-      "gap": 0.124,
+      "gap": 0.1245,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4669,7 +4771,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_solid:M1H",
@@ -4761,7 +4865,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_solid:M1J",
@@ -4777,7 +4883,7 @@
         33.8981,
         53.8185
       ],
-      "gap": -0.233,
+      "gap": -0.2329,
       "unit": "per 1,000 a year",
       "direction": "lower",
       "robust_5_10_20_twins": true,
@@ -4853,7 +4959,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point lower"
+      "agreement_note": "2 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_solid:M1M",
@@ -4869,7 +4977,7 @@
         51.9114,
         88.0813
       ],
-      "gap": 0.055,
+      "gap": 0.0553,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -4945,7 +5053,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point higher"
+      "agreement_note": "2 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_municipal:M1E",
@@ -4961,7 +5071,7 @@
         35.5823,
         45.8144
       ],
-      "gap": 0.093,
+      "gap": 0.0933,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -5037,7 +5147,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_municipal:M1G",
@@ -5053,7 +5165,7 @@
         32.3634,
         49.3729
       ],
-      "gap": 0.079,
+      "gap": 0.0787,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -5129,7 +5241,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_municipal:M1H",
@@ -5145,7 +5259,7 @@
         34.2428,
         43.0778
       ],
-      "gap": -0.022,
+      "gap": -0.0218,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -5221,7 +5335,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_municipal:M1J",
@@ -5237,7 +5353,7 @@
         30.0822,
         44.4896
       ],
-      "gap": -0.112,
+      "gap": -0.1116,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -5313,7 +5429,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_municipal:M1M",
@@ -5329,7 +5447,7 @@
         38.3269,
         43.0593
       ],
-      "gap": 0.62,
+      "gap": 0.6204,
       "unit": "per 1,000 a year",
       "direction": "higher",
       "robust_5_10_20_twins": true,
@@ -5405,7 +5523,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point higher"
+      "agreement_note": "3 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_environment:M1E",
@@ -5421,7 +5541,7 @@
         12.0862,
         17.5112
       ],
-      "gap": -0.097,
+      "gap": -0.0973,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -5497,7 +5617,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_environment:M1G",
@@ -5513,7 +5635,7 @@
         8.994,
         13.158
       ],
-      "gap": 0.097,
+      "gap": 0.0967,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -5589,7 +5711,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_environment:M1H",
@@ -5605,7 +5729,7 @@
         9.6312,
         11.9732
       ],
-      "gap": 0.28,
+      "gap": 0.2797,
       "unit": "per 1,000 a year",
       "direction": "higher",
       "robust_5_10_20_twins": true,
@@ -5681,7 +5805,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_environment:M1J",
@@ -5697,7 +5823,7 @@
         9.8392,
         14.2638
       ],
-      "gap": -0.422,
+      "gap": -0.4223,
       "unit": "per 1,000 a year",
       "direction": "lower",
       "robust_5_10_20_twins": true,
@@ -5773,7 +5899,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point lower"
+      "agreement_note": "2 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_environment:M1M",
@@ -5789,7 +5917,7 @@
         23.9396,
         34.5455
       ],
-      "gap": -0.294,
+      "gap": -0.2937,
       "unit": "per 1,000 a year",
       "direction": "lower",
       "robust_5_10_20_twins": true,
@@ -5865,7 +5993,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point lower"
+      "agreement_note": "1 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_toronto:M1E",
@@ -5957,7 +6087,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_toronto:M1G",
@@ -5973,7 +6105,7 @@
         9.7093,
         16.1071
       ],
-      "gap": 0.064,
+      "gap": 0.0638,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -6049,7 +6181,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_toronto:M1H",
@@ -6065,7 +6199,7 @@
         10.1586,
         15.8693
       ],
-      "gap": -0.141,
+      "gap": -0.1407,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -6141,7 +6275,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point higher"
+      "agreement_note": "1 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_toronto:M1J",
@@ -6157,7 +6293,7 @@
         10.1777,
         15.4221
       ],
-      "gap": -0.458,
+      "gap": -0.4582,
       "unit": "per 1,000 a year",
       "direction": "lower",
       "robust_5_10_20_twins": true,
@@ -6233,7 +6369,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point lower"
+      "agreement_note": "2 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_toronto:M1M",
@@ -6249,7 +6387,7 @@
         17.7239,
         25.5388
       ],
-      "gap": -0.16,
+      "gap": -0.1602,
       "unit": "per 1,000 a year",
       "direction": "lower",
       "robust_5_10_20_twins": true,
@@ -6325,7 +6463,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point lower"
+      "agreement_note": "1 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_311:M1E",
@@ -6341,7 +6481,7 @@
         1.3176,
         2.5182
       ],
-      "gap": 0.418,
+      "gap": 0.4176,
       "unit": "per 1,000 a year",
       "direction": "higher",
       "robust_5_10_20_twins": true,
@@ -6417,7 +6557,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point higher"
+      "agreement_note": "3 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_311:M1G",
@@ -6433,7 +6575,7 @@
         1.0479,
         2.3626
       ],
-      "gap": 0.778,
+      "gap": 0.7777,
       "unit": "per 1,000 a year",
       "direction": "higher",
       "robust_5_10_20_twins": true,
@@ -6509,7 +6651,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point higher"
+      "agreement_note": "3 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_311:M1H",
@@ -6525,7 +6669,7 @@
         0.953,
         1.8106
       ],
-      "gap": 0.496,
+      "gap": 0.4956,
       "unit": "per 1,000 a year",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -6601,7 +6745,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point lower"
+      "agreement_note": "1 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_311:M1J",
@@ -6617,7 +6763,7 @@
         0.9578,
         1.7364
       ],
-      "gap": -0.261,
+      "gap": -0.2607,
       "unit": "per 1,000 a year",
       "direction": "lower",
       "robust_5_10_20_twins": true,
@@ -6693,7 +6839,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point lower"
+      "agreement_note": "2 of 4 lenses point lower",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "311_311:M1M",
@@ -6709,7 +6857,7 @@
         1.9476,
         3.0934
       ],
-      "gap": 0.556,
+      "gap": 0.5558,
       "unit": "per 1,000 a year",
       "direction": "higher",
       "robust_5_10_20_twins": true,
@@ -6785,7 +6933,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point higher"
+      "agreement_note": "2 of 4 lenses point higher",
+      "data_period": "Requests Jan 2025 to Oct 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "street_trees:M1E",
@@ -6801,7 +6951,7 @@
         80.9253,
         110.4734
       ],
-      "gap": 0.243,
+      "gap": 0.2427,
       "unit": "per km",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -6869,7 +7019,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "City street tree inventory, Dec 2026 extract",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "street_trees:M1G",
@@ -6885,7 +7037,7 @@
         74.1183,
         94.4582
       ],
-      "gap": 0.32,
+      "gap": 0.3201,
       "unit": "per km",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -6953,7 +7105,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "City street tree inventory, Dec 2026 extract",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "street_trees:M1H",
@@ -6969,7 +7123,7 @@
         78.7376,
         110.3704
       ],
-      "gap": 0.143,
+      "gap": 0.1426,
       "unit": "per km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -7037,7 +7191,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "City street tree inventory, Dec 2026 extract",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "street_trees:M1J",
@@ -7053,7 +7209,7 @@
         79.3753,
         105.3782
       ],
-      "gap": 0.077,
+      "gap": 0.0768,
       "unit": "per km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -7121,7 +7277,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "City street tree inventory, Dec 2026 extract",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "street_trees:M1M",
@@ -7137,7 +7295,7 @@
         93.8466,
         114.1776
       ],
-      "gap": -0.442,
+      "gap": -0.4421,
       "unit": "per km",
       "direction": "worse",
       "robust_5_10_20_twins": true,
@@ -7205,7 +7363,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "City street tree inventory, Dec 2026 extract",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_library:M1E",
@@ -7221,7 +7381,7 @@
         0.8831,
         1.1179
       ],
-      "gap": 0.448,
+      "gap": 0.4475,
       "unit": "km",
       "direction": "worse",
       "robust_5_10_20_twins": true,
@@ -7294,7 +7454,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_library:M1G",
@@ -7383,7 +7545,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_library:M1H",
@@ -7399,7 +7563,7 @@
         1.0098,
         1.838
       ],
-      "gap": -0.039,
+      "gap": -0.0386,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -7472,7 +7636,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_library:M1J",
@@ -7561,7 +7727,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_library:M1M",
@@ -7577,7 +7745,7 @@
         0.9392,
         1.3815
       ],
-      "gap": 0.235,
+      "gap": 0.2354,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -7650,7 +7818,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_rec_centre:M1E",
@@ -7666,7 +7836,7 @@
         0.6021,
         0.7223
       ],
-      "gap": -0.181,
+      "gap": -0.1812,
       "unit": "km",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -7739,7 +7909,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point better"
+      "agreement_note": "3 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_rec_centre:M1G",
@@ -7755,7 +7927,7 @@
         0.5572,
         0.7039
       ],
-      "gap": -0.211,
+      "gap": -0.2114,
       "unit": "km",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -7828,7 +8000,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point better"
+      "agreement_note": "3 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_rec_centre:M1H",
@@ -7844,7 +8018,7 @@
         0.5737,
         0.7743
       ],
-      "gap": 0.029,
+      "gap": 0.0293,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -7917,7 +8091,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_rec_centre:M1J",
@@ -7933,7 +8109,7 @@
         0.5604,
         0.7625
       ],
-      "gap": -0.355,
+      "gap": -0.3547,
       "unit": "km",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -8006,7 +8182,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point better"
+      "agreement_note": "3 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_rec_centre:M1M",
@@ -8022,7 +8200,7 @@
         0.7575,
         0.7973
       ],
-      "gap": -0.434,
+      "gap": -0.4336,
       "unit": "km",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -8095,7 +8273,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point better"
+      "agreement_note": "3 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_park:M1E",
@@ -8111,7 +8291,7 @@
         0.1491,
         0.1767
       ],
-      "gap": -0.04,
+      "gap": -0.0399,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -8179,7 +8359,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_park:M1G",
@@ -8195,7 +8377,7 @@
         0.1356,
         0.1697
       ],
-      "gap": 0.009,
+      "gap": 0.0094,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -8263,7 +8445,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_park:M1H",
@@ -8279,7 +8463,7 @@
         0.1322,
         0.197
       ],
-      "gap": 0.379,
+      "gap": 0.3793,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -8347,7 +8531,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": true,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_park:M1J",
@@ -8363,7 +8549,7 @@
         0.1367,
         0.184
       ],
-      "gap": 0.165,
+      "gap": 0.1649,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -8431,7 +8617,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "dist_park:M1M",
@@ -8447,7 +8635,7 @@
         0.1622,
         0.2201
       ],
-      "gap": -0.053,
+      "gap": -0.0534,
       "unit": "km",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -8515,7 +8703,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "child_care:M1E",
@@ -8531,7 +8721,7 @@
         21.0786,
         35.7375
       ],
-      "gap": 0.398,
+      "gap": 0.3976,
       "unit": "per 100 children",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -8604,7 +8794,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "child_care:M1G",
@@ -8620,7 +8812,7 @@
         17.6012,
         31.0936
       ],
-      "gap": -0.041,
+      "gap": -0.0407,
       "unit": "per 100 children",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -8693,7 +8885,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": true,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "child_care:M1H",
@@ -8782,7 +8976,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": true,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "child_care:M1J",
@@ -8798,7 +8994,7 @@
         23.9891,
         39.2948
       ],
-      "gap": 0.37,
+      "gap": 0.3702,
       "unit": "per 100 children",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -8871,7 +9067,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": true,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "child_care:M1M",
@@ -8960,7 +9158,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point worse"
+      "agreement_note": "3 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "walk_library:M1E",
@@ -9049,7 +9249,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "walk_library:M1G",
@@ -9138,7 +9340,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "walk_library:M1H",
@@ -9227,7 +9431,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "walk_library:M1J",
@@ -9316,7 +9522,9 @@
       "lenses_available": 0,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "no lens shows a difference"
+      "agreement_note": "no lens shows a difference",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "walk_library:M1M",
@@ -9405,7 +9613,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": true,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_hours:M1E",
@@ -9494,7 +9704,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_hours:M1G",
@@ -9583,7 +9795,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_hours:M1H",
@@ -9672,7 +9886,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_hours:M1J",
@@ -9761,7 +9977,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_hours:M1M",
@@ -9850,7 +10068,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point worse"
+      "agreement_note": "2 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_size:M1E",
@@ -9939,7 +10159,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point worse"
+      "agreement_note": "3 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_size:M1G",
@@ -10028,7 +10250,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_size:M1H",
@@ -10117,7 +10341,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_size:M1J",
@@ -10206,7 +10432,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point better"
+      "agreement_note": "1 of 4 lenses point better",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "library_size:M1M",
@@ -10295,7 +10523,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "3 of 4 lenses point worse"
+      "agreement_note": "3 of 4 lenses point worse",
+      "data_period": "Facility lists as of Dec 2026",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "canopy_2018:M1E",
@@ -10311,7 +10541,7 @@
         0.2253,
         0.296
       ],
-      "gap": 0.481,
+      "gap": 0.4811,
       "unit": "share",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -10384,7 +10614,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "2018 Land Cover study (about 8 years old)",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "canopy_2018:M1G",
@@ -10400,7 +10632,7 @@
         0.2064,
         0.2561
       ],
-      "gap": 0.524,
+      "gap": 0.5241,
       "unit": "share",
       "direction": "better",
       "robust_5_10_20_twins": true,
@@ -10473,7 +10705,9 @@
       "lenses_available": 3,
       "lenses_disagreeing": 1,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "2018 Land Cover study (about 8 years old)",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "canopy_2018:M1H",
@@ -10489,7 +10723,7 @@
         0.1753,
         0.2483
       ],
-      "gap": -0.067,
+      "gap": -0.0673,
       "unit": "share",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -10562,7 +10796,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": true,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "2018 Land Cover study (about 8 years old)",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "canopy_2018:M1J",
@@ -10578,7 +10814,7 @@
         0.1789,
         0.3393
       ],
-      "gap": 0.445,
+      "gap": 0.4452,
       "unit": "share",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -10651,7 +10887,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 1,
       "shared_gap": true,
-      "agreement_note": "lenses disagree"
+      "agreement_note": "lenses disagree",
+      "data_period": "2018 Land Cover study (about 8 years old)",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "canopy_2018:M1M",
@@ -10667,7 +10905,7 @@
         0.3183,
         0.4595
       ],
-      "gap": 0.21,
+      "gap": 0.2103,
       "unit": "share",
       "direction": "about the same",
       "robust_5_10_20_twins": false,
@@ -10740,7 +10978,9 @@
       "lenses_available": 2,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "2 of 4 lenses point better"
+      "agreement_note": "2 of 4 lenses point better",
+      "data_period": "2018 Land Cover study (about 8 years old)",
+      "residents_source": "Statistics Canada 2021 Census"
     },
     {
       "id": "capital_per_resident:ward24",
@@ -10825,7 +11065,9 @@
       "lenses_available": 1,
       "lenses_disagreeing": 0,
       "shared_gap": false,
-      "agreement_note": "1 of 4 lenses point worse"
+      "agreement_note": "1 of 4 lenses point worse",
+      "data_period": "2026 to 2035 capital plan",
+      "residents_source": "Statistics Canada 2021 Census"
     }
   ]
 }

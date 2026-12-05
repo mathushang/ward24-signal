@@ -1,0 +1,45 @@
+# Monthly refresh of the Ward 24 Signal dashboard data.
+# Manual-only for now (workflow_dispatch). To make it monthly later, add:
+#   schedule:
+#     - cron: "0 12 5 * *"
+# It does not push commits and does not publish anywhere: results are uploaded as a run artifact to review.
+#
+# Prerequisite: Statistics Canada files and the 2018 canopy file cannot be downloaded automatically
+# (see scripts/refresh.py). Until they are made available to the runner, this job stops with a clear message
+# listing what is missing.
+name: Refresh dashboard data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the pipeline
+        run: python scripts/refresh.py
+
+      - name: Upload refreshed data for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-refresh
+          path: |
+            dashboard/
+            site/data/
+            reports/
+          if-no-files-found: warn

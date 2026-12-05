@@ -25,6 +25,18 @@ python scripts/build_dashboard.py     # dashboard/*.json
 python scripts/phase4_lenses.py && python scripts/phase4_rank.py && python scripts/build_dashboard.py  # Phase 4 lenses
 ```
 
+## Dashboard (local preview)
+
+The insights dashboard is a static site in `site/` (plain HTML, CSS and JavaScript, Leaflet bundled, no build step, no tracking). It reads `site/data/`, a copy of `dashboard/*.json`. It must be served, not opened as a file:
+
+```bash
+python3 -m http.server 8024 --directory site
+```
+
+Then open http://localhost:8024. It is not published anywhere yet.
+
+To rebuild the data: `python scripts/refresh.py` (full pipeline; needs the manual Statistics Canada and 2018 canopy downloads listed in that script) or `python scripts/refresh.py --dashboard-only` (rebuild JSON from the existing reports). Each refresh archives the previous edition in `dashboard/editions/` so "What changed" can compare. A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs the same refresh, manual trigger only, and uploads the result for review without pushing or publishing.
+
 ## Status
 
 - [x] Phase 0: go/no-go on 311 location precision. No-go on DAs, go on ward-by-FSA cells and neighbourhoods. See `reports/phase0/README.md`.
@@ -34,6 +46,7 @@ python scripts/phase4_lenses.py && python scripts/phase4_rank.py && python scrip
 - [x] Phase 2: ward-wide scan across road safety, crime, housing, 311, environment, access and capital. M1J carries the most and largest gaps (rental-building condition, robbery, low 311 use); M1E has about half the expected serious collisions (estimates). See `reports/phase2/README.md`.
 - [x] Phase 3: tested the top Phase 2 signals. M1G robbery is a solid gap; M1J robbery and auto theft are real but localised; M1E library access is real but modest (M1G's was an artefact of straight-line distance); M1E and M1G have far more tree canopy than similar places (2018 data). Dashboard data in `dashboard/`. See `reports/phase3/README.md`.
 - [x] Phase 4: four lenses per row (twins, whole city, official standard, trend) with an agreement count and shared-gap flags. M1J rental buildings is the only 4-of-4 finding; robbery signals weaken on 12-year trends; M1E's serious-collision advantage is shrinking. See `reports/phase4/README.md`.
+- [x] Phase 5: insights dashboard in `site/` (headline findings, scorecard with four-lens dots, ward map filter, findings with why it matters, owners and clearly labelled suggestions, questions for City staff, limits). Local preview only.
 - [ ] Phase 2b: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
 - [ ] Phase 4: monthly refresh and outreach

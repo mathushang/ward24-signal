@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "type": "editorial",
+    "note": "Written by the project volunteer, not computed. Headline picks follow lens agreement from scorecard.json. Every number is a placeholder filled at page load from scorecard.json or findings.json, so each figure traces to its script. 'Who owns it' cites a source. 'Possible next steps' are suggestions, not data.",
+    "edited": "2026-12-05",
+    "placeholders": "{{sc:ROW_ID:field.path|fmt}} reads dashboard/scorecard.json; {{f:FINDING_ID:evidence_key|fmt}} reads dashboard/findings.json (evidence_key is the evidence text with spaces as underscores, or ev0, ev1...). fmt: int, inv (100 minus a percentile), pct, pctabs, d1, d2, km, sqft."
+  },
+  "headline": [
+    {
+      "finding": "P1",
+      "row": "housing_yellow_red:M1J"
+    },
+    {
+      "finding": "P2",
+      "row": "library_size:M1E"
+    },
+    {
+      "finding": "S1",
+      "row": "crime_break_and_enter:M1E"
+    },
+    {
+      "finding": "S2",
+      "row": "dist_rec_centre:M1J"
+    }
+  ],
+  "groups": [
+    {
+      "key": "problems",
+      "title": "Clear problems",
+      "intro": "Several lenses agree, and the result held up when tested.",
+      "findings": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "key": "watch",
+      "title": "Watch",
+      "intro": "Real signals that are mixed, recent or not yet explained.",
+      "findings": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ]
+    },
+    {
+      "key": "strengths",
+      "title": "Strengths",
+      "intro": "Where Ward 24 areas do better than places like them.",
+      "findings": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "key": "shared",
+      "title": "Shared or citywide gaps",
+      "intro": "Ward 24 looks like places like it, but those places trail the city or an official target.",
+      "findings": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ]
+    }
+  ],
+  "findings": {
+    "P1": {
+      "title": "M1J rental buildings are in worse condition than almost anywhere in Toronto, and getting worse",
+      "short": "M1J has about {{sc:housing_yellow_red:M1J:value|d1}} rental homes per 100 renter households in buildings the City rates 'needs improvement', against about {{sc:housing_yellow_red:M1J:expected|d1}} in similar places.",
+      "status": "worse",
+      "area": "M1J",
+      "rows": [
+        "housing_yellow_red:M1J"
+      ],
+      "findings_refs": [
+        "1b-1c-M1J-buildings",
+        "4-agree-housing_yellow_red:M1J"
+      ],
+      "verdict": "Clear problem: 4 of 4 lenses agree",
+      "evidence": [
+        "Higher than its census twins: {{sc:housing_yellow_red:M1J:value|d1}} vs {{sc:housing_yellow_red:M1J:expected|d1}} per 100 renter households.",
+        "City-wide: higher than about {{sc:housing_yellow_red:M1J:lenses.city.percentile_among_cells|int}}% of Toronto areas.",
+        "Standard: below the City's RentSafeTO 'satisfactory' band (85 and up).",
+        "Trend: rose from about {{sc:housing_yellow_red:M1J:lenses.trend.early|d1}} to {{sc:housing_yellow_red:M1J:lenses.trend.late|d1}} between the first and latest evaluation cycles.",
+        "Residents are not silent: building-standards complaints run above similar places (Phase 1c)."
+      ],
+      "why": "About {{f:1b-1c-M1J-buildings:ev0|int}} rental homes are in buildings rated 'needs improvement', in an area of about {{sc:housing_yellow_red:M1J:residents_2021|int}} residents (estimates, 2021 Census). The City scores common areas, security and building systems, which every tenant uses.",
+      "owner": {
+        "text": "RentSafeTO, the City's apartment building standards program, enforced by bylaw officers. Building-standards complaints go to Municipal Licensing & Standards.",
+        "source": "City of Toronto Open Data, Apartment Building Evaluation dataset description; 311 Service Requests (division field)",
+        "url": "https://open.toronto.ca/dataset/apartment-building-evaluation/"
+      },
+      "suggestions": [
+        "Ask Municipal Licensing & Standards how RentSafeTO follow-up is scheduled for buildings that moved down a band between cycles, and how M1J compares.",
+        "Request a briefing on what tenants can expect after a building-standards complaint, and in which languages that is explained.",
+        "Hold or support a tenant information session in M1J with RentSafeTO staff."
+      ],
+      "change_mind": "If the next RentSafeTO cycle shows these buildings back in the green band, or if new evaluations show the M1J share back near similar places.",
+      "limits": [
+        "Rests on five buildings.",
+        "RentSafeTO scores common areas and systems, not the inside of units.",
+        "Rental units are compared with renter households, which are not the same count."
+      ],
+      "date": "Latest RentSafeTO evaluations 2023 to 2026; checked 5 Dec 2026"
+    },
+    "P2": {
+      "title": "Many M1E residents are far from a library, and the nearest branch is small",
+      "short": "The library nearest most M1E residents averages about {{sc:library_size:M1E:value|sqft}} sq ft, against about {{sc:library_size:M1E:expected|sqft}} for similar places.",
+      "status": "worse",
+      "area": "M1E",
+      "rows": [
+        "library_size:M1E",
+        "walk_library:M1E",
+        "library_hours:M1E"
+      ],
+      "findings_refs": [
+        "3-M1E-library",
+        "4-agree-library_size:M1E"
+      ],
+      "verdict": "Clear problem: 3 of 4 lenses agree on branch size",
+      "evidence": [
+        "Branch size: smaller than twins, in the city's smallest fifth, and below Toronto Public Library's 10,000 sq ft guideline for a neighbourhood branch.",
+        "Walking distance: about {{sc:walk_library:M1E:value|km}} km on average, against about {{sc:walk_library:M1E:expected|km}} km for similar places.",
+        "Hours: in the city's lowest quarter, but above the library's 40-hour guideline."
+      ],
+      "why": "About {{f:3-M1E-library:residents_beyond_1_5km|int}} M1E residents live more than 1.5 km on foot from any branch (estimate, 2021 Census). Most are in the West Hill and Morningside parts of M1E.",
+      "owner": {
+        "text": "Toronto Public Library Board, which sets branch locations, sizes and hours.",
+        "source": "Toronto Public Library, Service Delivery Model 2024 Update (staff report to the TPL Board, Oct 2023)",
+        "url": "https://tpl.ca/wp-content/uploads/sites/164/2025/05/14-service-delivery-model-2024-update_combined.pdf"
+      },
+      "suggestions": [
+        "Ask Toronto Public Library how the West Hill and Morningside parts of M1E rank in its facilities planning.",
+        "Ask whether bookmobile stops or extended hours have been considered for the area.",
+        "Raise branch capacity in the next library capital budget discussion."
+      ],
+      "change_mind": "If transit travel times put M1E inside the range of similar places, or if the gap does not hold with a different number of twins.",
+      "limits": [
+        "Walking distance runs from the centre of each census block along streets and trails, not door to door.",
+        "Bus travel time was not measured."
+      ],
+      "date": "Library list as of Dec 2026; checked 5 Dec 2026"
+    },
+    "W1": {
+      "title": "Robbery is higher than similar places in M1G and M1J, but has fallen over 12 years",
+      "short": "M1G had {{f:3-M1G-robbery:observed|int}} reported robberies in 21 months, against about {{f:3-M1G-robbery:expected|int}} expected; the long-run rate fell about {{sc:crime_robbery:M1G:lenses.trend.own_change|pctabs}}.",
+      "status": "watch",
+      "area": "M1G, M1J",
+      "rows": [
+        "crime_robbery:M1G",
+        "crime_robbery:M1J"
+      ],
+      "findings_refs": [
+        "3-M1G-robbery",
+        "3-M1J-robbery"
+      ],
+      "verdict": "Watch: 2 lenses say worse, 1 says improving",
+      "evidence": [
+        "M1G: {{f:3-M1G-robbery:observed|int}} reported vs about {{f:3-M1G-robbery:expected|int}} expected (Jan 2025 to Sep 2026). Spread across the area, not one spot.",
+        "M1J: {{f:3-M1J-robbery:observed|int}} reported vs about {{f:3-M1J-robbery:expected|int}} expected. Much of the recent excess is at one location.",
+        "Both rates fell between 2014 to 2019 and 2020 to 2025 (M1G about {{sc:crime_robbery:M1G:lenses.trend.own_change|pctabs}}, M1J about {{sc:crime_robbery:M1J:lenses.trend.own_change|pctabs}})."
+      ],
+      "why": "Robbery involves force or threat against a person. The areas are home to about {{sc:crime_robbery:M1G:residents_2021|int}} (M1G) and {{sc:crime_robbery:M1J:residents_2021|int}} (M1J) residents (estimates, 2021 Census).",
+      "owner": {
+        "text": "Toronto Police Service, governed by the Toronto Police Service Board. The City supports prevention through community safety programs.",
+        "source": "Toronto Police Service Board, Strategic Plan for Policing in Toronto 2026 to 2030",
+        "url": "https://tpsb.ca/wp-content/uploads/2026/09/The-TPSB-Strategic-Plan-for-Policing-in-Toronto.pdf"
+      },
+      "suggestions": [
+        "Ask the local police division for its view of the 2025 to 2026 rise against the longer decline.",
+        "Ask the City which community safety programs operate in M1G and M1J.",
+        "Revisit when full-year 2026 data is published before drawing conclusions."
+      ],
+      "change_mind": "M1G becomes 'real but small' if full-year 2026 falls under 1.25 times similar places. M1J becomes 'likely chance' if 2026 returns to the rate of similar places.",
+      "limits": [
+        "Reported incidents only.",
+        "Police place each incident at the nearest intersection."
+      ],
+      "date": "Reported Jan 2025 to Sep 2026, trends 2014 to 2025"
+    },
+    "W2": {
+      "title": "Auto theft in M1J rose recently, at a few locations",
+      "short": "M1J had {{f:3-M1J-auto-theft:observed|int}} reported auto thefts in 21 months, against about {{f:3-M1J-auto-theft:expected|int}} expected, but over ten years it is below similar places.",
+      "status": "watch",
+      "area": "M1J",
+      "rows": [
+        "crime_auto_theft:M1J"
+      ],
+      "findings_refs": [
+        "3-M1J-auto-theft"
+      ],
+      "verdict": "Watch: a recent rise, concentrated",
+      "evidence": [
+        "Recent: {{f:3-M1J-auto-theft:observed|int}} vs about {{f:3-M1J-auto-theft:expected|int}} expected.",
+        "Ten years (2016 to 2025): {{f:3-M1J-auto-theft:ten_year_gap|pct}} against similar places.",
+        "Half of recent thefts were at three locations, more often in apartment settings than in similar places."
+      ],
+      "why": "Vehicle theft costs households directly and through insurance. M1J has about {{sc:crime_auto_theft:M1J:residents_2021|int}} residents (estimate, 2021 Census).",
+      "owner": {
+        "text": "Toronto Police Service, governed by the Toronto Police Service Board.",
+        "source": "Toronto Police Service Board, Strategic Plan for Policing in Toronto 2026 to 2030",
+        "url": "https://tpsb.ca/wp-content/uploads/2026/09/The-TPSB-Strategic-Plan-for-Policing-in-Toronto.pdf"
+      },
+      "suggestions": [
+        "Ask the local police division whether the recent M1J pattern is known and what prevention advice is available.",
+        "Share prevention information with residents and property managers in the area."
+      ],
+      "change_mind": "If 2026 returns below similar places, matching the ten-year picture, this becomes 'likely chance'.",
+      "limits": [
+        "Reported incidents only.",
+        "Locations are not shown on this site."
+      ],
+      "date": "Reported Jan 2025 to Sep 2026"
+    },
+    "W3": {
+      "title": "M1E's road safety advantage is shrinking",
+      "short": "M1E still has far fewer serious-injury collisions per resident than similar places, but its own rate rose about {{sc:ksi_per_100k:M1E:lenses.trend.own_change|pctabs}}.",
+      "status": "watch",
+      "area": "M1E",
+      "rows": [
+        "ksi_per_100k:M1E"
+      ],
+      "findings_refs": [],
+      "verdict": "Watch: a strength that is narrowing",
+      "evidence": [
+        "{{sc:ksi_per_100k:M1E:value|d1}} collisions with someone killed or seriously injured per 100,000 residents a year, against about {{sc:ksi_per_100k:M1E:expected|d1}} for similar places (2016 to 2025).",
+        "Own rate: about {{sc:ksi_per_100k:M1E:lenses.trend.early|d1}} in 2016 to 2020, about {{sc:ksi_per_100k:M1E:lenses.trend.late|d1}} in 2021 to 2025."
+      ],
+      "why": "These are collisions where someone died or was seriously hurt. M1E is Ward 24's largest area, about {{sc:ksi_per_100k:M1E:residents_2021|int}} residents (estimate, 2021 Census).",
+      "owner": {
+        "text": "City of Toronto Transportation Services, through the Vision Zero Road Safety Plan.",
+        "source": "Road Safety Plan 2017 to 2021, staff report PW14.1, Transportation Services (June 2016)",
+        "url": "https://www.toronto.ca/wp-content/uploads/2017/12/8b9f-VisionZero-RoadSafetyPlan-StaffReport-10-Jun-2016.pdf"
+      },
+      "suggestions": [
+        "Ask Transportation Services for M1E's Vision Zero measures and how they are tracked.",
+        "Ask what baseline year the plan's 20% reduction goal uses."
+      ],
+      "change_mind": "If 2026 and later years return to the 2016 to 2020 level, this stops being a watch item.",
+      "limits": [
+        "Small numbers of collisions per area.",
+        "Same 2021 population used for both periods."
+      ],
+      "date": "Collisions 2016 to 2025"
+    },
+    "W4": {
+      "title": "M1J residents file far fewer 311 requests, and for water and sewers we cannot tell why",
+      "short": "M1J files about {{sc:311_total:M1J:gap|pctabs}} fewer 311 requests than similar places, and about {{sc:311_toronto:M1J:gap|pctabs}} fewer about water and sewers.",
+      "status": "watch",
+      "area": "M1J",
+      "rows": [
+        "311_total:M1J",
+        "311_toronto:M1J",
+        "311_transportation:M1J"
+      ],
+      "findings_refs": [
+        "1b-M1J-low-311",
+        "1b-1c-M1J-buildings"
+      ],
+      "verdict": "Watch: can't tell yet",
+      "evidence": [
+        "Roads: fewer requests likely reflect fewer collisions, so likely fewer problems.",
+        "Buildings: residents do report building problems (Phase 1c).",
+        "Water and sewers: no public data measures these problems apart from 311."
+      ],
+      "why": "If problems go unreported, they may not be fixed. M1J has about {{sc:311_total:M1J:residents_2021|int}} residents (estimate, 2021 Census).",
+      "owner": {
+        "text": "311 Toronto for reporting; Toronto Water for sewer and water service.",
+        "source": "City of Toronto Open Data, 311 Service Requests (division field)",
+        "url": "https://open.toronto.ca/dataset/311-service-requests-customer-initiated/"
+      },
+      "suggestions": [
+        "Ask Toronto Water whether it has area-level data on sewer backups or basement flooding in M1J.",
+        "Ask 311 Toronto about outreach in languages spoken in M1J."
+      ],
+      "change_mind": "Independent water or sewer data showing M1J at the level of similar places would make this 'likely fewer problems'.",
+      "limits": [
+        "311 counts requests, not problems.",
+        "87% of requests carry only a postal code."
+      ],
+      "date": "Requests Jan 2025 to Oct 2026"
+    },
+    "S1": {
+      "title": "Fewer break-ins than similar places in M1E, M1H and M1J",
+      "short": "Break and enter runs about {{sc:crime_break_and_enter:M1E:gap|pctabs}} below similar places in M1E, {{sc:crime_break_and_enter:M1H:gap|pctabs}} in M1H and {{sc:crime_break_and_enter:M1J:gap|pctabs}} in M1J.",
+      "status": "better",
+      "area": "M1E, M1H, M1J",
+      "rows": [
+        "crime_break_and_enter:M1E",
+        "crime_break_and_enter:M1H",
+        "crime_break_and_enter:M1J"
+      ],
+      "findings_refs": [
+        "4-agree-crime_break_and_enter:M1E",
+        "4-agree-crime_break_and_enter:M1H",
+        "4-agree-crime_break_and_enter:M1J"
+      ],
+      "verdict": "Strength: 3 of 4 lenses agree in each area",
+      "evidence": [
+        "Lower than twins and in the city's lower quarter in all three.",
+        "Rates fell between 2014 to 2019 and 2020 to 2025."
+      ],
+      "why": "Covers about {{sc:crime_break_and_enter:M1E:residents_2021|int}}, {{sc:crime_break_and_enter:M1H:residents_2021|int}} and {{sc:crime_break_and_enter:M1J:residents_2021|int}} residents (estimates, 2021 Census).",
+      "owner": {
+        "text": "Toronto Police Service, governed by the Toronto Police Service Board.",
+        "source": "Toronto Police Service Board, Strategic Plan for Policing in Toronto 2026 to 2030",
+        "url": "https://tpsb.ca/wp-content/uploads/2026/09/The-TPSB-Strategic-Plan-for-Policing-in-Toronto.pdf"
+      },
+      "suggestions": [
+        "Share what is working with neighbourhood groups and the local police division.",
+        "Keep tracking in each refresh, so a reversal is noticed early."
+      ],
+      "change_mind": "If future years move back to the level of similar places.",
+      "limits": [
+        "Reported incidents only."
+      ],
+      "date": "Reported Jan 2025 to Sep 2026, trends 2014 to 2025"
+    },
+    "S2": {
+      "title": "Recreation centres are closer than in similar places",
+      "short": "In M1E, M1G, M1J and M1M, residents live closer to a City community recreation centre than in similar places, and all are within the City's 2 km standard.",
+      "status": "better",
+      "area": "M1E, M1G, M1J, M1M",
+      "rows": [
+        "dist_rec_centre:M1E",
+        "dist_rec_centre:M1G",
+        "dist_rec_centre:M1J",
+        "dist_rec_centre:M1M"
+      ],
+      "findings_refs": [
+        "4-agree-dist_rec_centre:M1E",
+        "4-agree-dist_rec_centre:M1G",
+        "4-agree-dist_rec_centre:M1J",
+        "4-agree-dist_rec_centre:M1M"
+      ],
+      "verdict": "Strength: 3 of 4 lenses agree",
+      "evidence": [
+        "Average straight-line distance in M1J about {{sc:dist_rec_centre:M1J:value|km}} km, against about {{sc:dist_rec_centre:M1J:expected|km}} km for similar places.",
+        "Within the City's 2.0 km service radius in every Ward 24 area."
+      ],
+      "why": "Recreation centres host programs for children, youth, seniors and newcomers. Distance is only one part of access; programs and fees matter too.",
+      "owner": {
+        "text": "City of Toronto Parks and Recreation.",
+        "source": "Parks and Recreation Facilities Master Plan 2019 to 2038 (EX28.2, 2017)",
+        "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-107775.pdf"
+      },
+      "suggestions": [
+        "Ask Parks and Recreation for program waitlists at Ward 24 centres, since closeness does not guarantee a spot.",
+        "Promote centre programs alongside other City information."
+      ],
+      "change_mind": "Distance does not change quickly; program data showing long waitlists would add a different story.",
+      "limits": [
+        "Straight-line distance, not travel time.",
+        "Measures closeness, not program capacity."
+      ],
+      "date": "Facility list as of Dec 2026"
+    },
+    "S3": {
+      "title": "M1E and M1G have far more tree canopy than similar places (2018 data)",
+      "short": "About {{sc:canopy_2018:M1E:value|pct}} canopy in M1E and {{sc:canopy_2018:M1G:value|pct}} in M1G, against about {{sc:canopy_2018:M1E:expected|pct}} and {{sc:canopy_2018:M1G:expected|pct}} for similar places.",
+      "status": "better",
+      "area": "M1E, M1G",
+      "rows": [
+        "canopy_2018:M1E",
+        "canopy_2018:M1G"
+      ],
+      "findings_refs": [
+        "3-M1E-canopy",
+        "3-M1G-canopy"
+      ],
+      "verdict": "Strength, with a caveat: below the City's 40% target, like 9 in 10 Toronto areas",
+      "evidence": [
+        "Above twins and the city; below the 40% by 2050 target."
+      ],
+      "why": "Tree canopy cools streets in summer and absorbs rainwater.",
+      "owner": {
+        "text": "City of Toronto Urban Forestry (Parks and Recreation).",
+        "source": "Actions to Reaffirm Toronto's Tree Canopy Target, staff report (Nov 2021)",
+        "url": "https://www.toronto.ca/legdocs/mmis/2021/ie/bgrd/backgroundfile-173560.pdf"
+      },
+      "suggestions": [],
+      "change_mind": "Newer canopy data showing losses since 2018.",
+      "limits": [
+        "Data is from 2018, about 8 years old."
+      ],
+      "date": "2018 Land Cover study"
+    },
+    "S4": {
+      "title": "More street trees in M1E and M1G; more child care spaces in M1E",
+      "short": "City street trees per km of road are higher than similar places in M1E and M1G, and M1E has more licensed child care spaces per young child.",
+      "status": "better",
+      "area": "M1E, M1G",
+      "rows": [
+        "street_trees:M1E",
+        "street_trees:M1G",
+        "child_care:M1E"
+      ],
+      "findings_refs": [],
+      "verdict": "Strength: twins and city agree",
+      "evidence": [
+        "Street trees: {{sc:street_trees:M1E:gap|pct}} (M1E) and {{sc:street_trees:M1G:gap|pct}} (M1G) against similar places.",
+        "Child care in M1E: {{sc:child_care:M1E:gap|pct}} against similar places, still under the City's 50% coverage target."
+      ],
+      "why": "",
+      "owner": null,
+      "suggestions": [],
+      "change_mind": "",
+      "limits": [
+        "Street trees counts City-owned trees on road allowances only."
+      ],
+      "date": "Dec 2026 extracts"
+    },
+    "G1": {
+      "title": "M1H: child care and parks trail the city, even though M1H matches similar places",
+      "short": "M1H has fewer child care spaces per young child than about {{sc:child_care:M1H:lenses.city.percentile_among_cells|inv}}% of Toronto areas, and is farther from a park than most.",
+      "status": "shared",
+      "area": "M1H",
+      "rows": [
+        "child_care:M1H",
+        "dist_park:M1H"
+      ],
+      "findings_refs": [
+        "4-shared-child_care:M1H",
+        "4-shared-dist_park:M1H"
+      ],
+      "verdict": "Shared gap: twin matching hides it",
+      "evidence": [
+        "Child care: {{sc:child_care:M1H:lenses.city.gap_vs_city_total|pct}} against the city rate; below the City's 50% coverage target.",
+        "Park distance: farther than about {{sc:dist_park:M1H:lenses.city.percentile_among_cells|int}}% of Toronto areas."
+      ],
+      "limits": [
+        "Families also use child care outside their own area."
+      ],
+      "date": "Facility lists as of Dec 2026"
+    },
+    "G2": {
+      "title": "M1G: rental building condition trails the city",
+      "short": "M1G looks like similar places, but sits above about {{sc:housing_yellow_red:M1G:lenses.city.percentile_among_cells|int}}% of Toronto areas for rental homes in 'needs improvement' buildings, and the gap to the city widened.",
+      "status": "shared",
+      "area": "M1G",
+      "rows": [
+        "housing_yellow_red:M1G"
+      ],
+      "findings_refs": [
+        "4-shared-housing_yellow_red:M1G"
+      ],
+      "verdict": "Shared gap: twin matching hides it",
+      "evidence": [],
+      "limits": [
+        "RentSafeTO covers buildings with 3+ storeys and 10+ units."
+      ],
+      "date": "Latest RentSafeTO evaluations 2023 to 2026"
+    },
+    "G3": {
+      "title": "M1G: serious-injury collisions per km of road are high for Toronto",
+      "short": "M1G matches similar places, but is at the edge of the city's worst quarter, about {{sc:ksi_per_100km:M1G:lenses.city.gap_vs_city_total|pct}} against the city rate. The gap is narrowing.",
+      "status": "shared",
+      "area": "M1G",
+      "rows": [
+        "ksi_per_100km:M1G"
+      ],
+      "findings_refs": [
+        "4-shared-ksi_per_100km:M1G"
+      ],
+      "verdict": "Shared gap, narrowing",
+      "evidence": [],
+      "limits": [
+        "Small numbers of collisions."
+      ],
+      "date": "Collisions 2016 to 2025"
+    },
+    "G4": {
+      "title": "M1E: library hours are in the city's lowest quarter",
+      "short": "The branch nearest M1E residents is open fewer hours than for most of Toronto, though above the library's 40-hour guideline.",
+      "status": "shared",
+      "area": "M1E",
+      "rows": [
+        "library_hours:M1E"
+      ],
+      "findings_refs": [
+        "4-shared-library_hours:M1E"
+      ],
+      "verdict": "Shared gap",
+      "evidence": [],
+      "limits": [],
+      "date": "Library list as of Dec 2026"
+    },
+    "G5": {
+      "title": "Citywide shortfalls that Ward 24 shares",
+      "short": "Most of Toronto misses the City's 40% canopy target, its 50% child care coverage target, and has some rental homes in 'needs improvement' buildings. Ward 24 areas do too.",
+      "status": "citywide",
+      "area": "Ward 24",
+      "rows": [
+        "canopy_2018:M1H",
+        "canopy_2018:M1J",
+        "child_care:M1G",
+        "child_care:M1J",
+        "housing_yellow_red:M1E",
+        "housing_yellow_red:M1H"
+      ],
+      "findings_refs": [],
+      "verdict": "Citywide gap, not specific to Ward 24",
+      "evidence": [],
+      "limits": [
+        "See 'What we can't see' for how strict each target is."
+      ],
+      "date": "Various; see each row"
+    }
+  },
+  "questions": [
+    {
+      "topic": "City investment",
+      "question": "What share of the City's 2026 to 2035 capital plan benefits Ward 24, including city-wide programs that are not tagged to a ward?",
+      "why": "Only about 13% of the plan's dollars are tagged to a single ward, so ward totals understate or overstate local investment."
+    },
+    {
+      "topic": "311 response times",
+      "question": "Can 311 Toronto publish completion dates, or median time to close by postal area, for common request types?",
+      "why": "Open data has request dates but no closing dates, so service standards such as pothole repair times cannot be checked locally."
+    },
+    {
+      "topic": "Transit",
+      "question": "What are typical TTC travel and wait times from the West Hill and Morningside parts of M1E to the nearest library and recreation centre?",
+      "why": "Delay data is published by route, which cannot be compared fairly between areas."
+    },
+    {
+      "topic": "Road safety",
+      "question": "What baseline year does the Vision Zero goal of 20% fewer fatal and serious-injury collisions use, and how is Ward 24 tracking against it?",
+      "why": "The published goal does not state its baseline."
+    },
+    {
+      "topic": "Water and sewers",
+      "question": "Does Toronto Water hold area-level data on sewer backups or basement flooding since 2023?",
+      "why": "The public basement flooding file ends in mid-2023 and uses old ward boundaries."
+    },
+    {
+      "topic": "Tree canopy",
+      "question": "Is an update to the 2018 canopy study planned, and will it report by ward?",
+      "why": "The latest public canopy map is from 2018."
+    },
+    {
+      "topic": "Rental buildings",
+      "question": "How does RentSafeTO decide follow-up for buildings that move down a colour band between evaluation cycles?",
+      "why": "Several M1J buildings declined between cycles; the published rules focus on the lowest 2.5% each year."
+    }
+  ],
+  "how_it_works": [
+    {
+      "title": "Twins",
+      "text": "Each Ward 24 postal area is compared with the 10 areas elsewhere in Toronto whose residents are most alike in the 2021 Census: age, renting, building age, high-rises, income, recent immigration and language. Mixed areas are split into parts and each part gets its own twins."
+    },
+    {
+      "title": "Four lenses",
+      "text": "Every result is also checked against the whole city, against an official City target where one exists, and against the area's own trend. The agreement count says how many of the four point the same way."
+    },
+    {
+      "title": "Rules first",
+      "text": "For each phase, the rules for what counts as a gap were written and committed before any Ward 24 result was computed. Any later change is logged."
+    },
+    {
+      "title": "Estimates",
+      "text": "Most figures are estimates: residents come from the 2021 Census, and 311 requests are located only by postal area or nearest intersection."
+    }
+  ],
+  "limits_plain": {
+    "Transit": "We can't compare bus service between areas. The TTC publishes delays by route, and one route crosses many neighbourhoods.",
+    "311 time to resolve": "We can't see how fast the City fixes things. Public 311 data shows when a request was made, but not when it was closed.",
+    "Heat vulnerability": "There is no public map of who is most at risk in heat waves, so heat is not on the scorecard.",
+    "Basement flooding outcomes": "Public basement flooding data stops in mid-2023 and uses old ward boundaries, so we can't use it.",
+    "Tree canopy currency": "The latest public tree canopy map is from 2018. Trees planted or lost since then are not shown.",
+    "City investment detail": "Only about 1 in 8 capital budget dollars is assigned to a single ward, so ward totals say little about real local investment.",
+    "311 location": "Most 311 requests are located only by the first three characters of a postal code, so we can't say anything about a single street.",
+    "Inside apartment units": "City building inspections cover lobbies, halls and building systems, not the inside of people's homes.",
+    "Official standards": "Some City targets are missed by most of Toronto (for example 40% tree canopy), so missing them is not a Ward 24 problem in particular.",
+    "Trends": "Only crime, collisions, 311 and building scores have more than one year of data. Everything else is a single snapshot.",
+    "Population since 2021": "All rates use the 2021 Census. Areas that have grown since then look busier than they really are."
+  }
+}

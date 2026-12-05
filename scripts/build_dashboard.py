@@ -17,7 +17,7 @@ from phase2_chart import SHORT  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 R = ROOT / "reports"
 OUT = ROOT / "dashboard"
-TODAY = "2026-12-05"
+TODAY = dt.date.today().isoformat()
 
 
 def src(script, file, where=None):
@@ -88,7 +88,7 @@ def scorecard(p3):
             "id": f"{r.measure}:{r.area}", "domain": r.domain, "measure": r.measure, "label": SHORT[r.measure],
             "area": r.area, "residents_2021": int(r.residents_2021), "small_area": bool(r.small_area),
             "value": num(r.value), "expected": num(r.expected), "normal_range": [num(r.range_low), num(r.range_high)],
-            "gap": num(r.gap, 3), "unit": r.unit,
+            "gap": num(r.gap, 6), "unit": r.unit,
             "direction": meaning if r.robust and not r.too_few_events else "about the same",
             "robust_5_10_20_twins": bool(r.robust), "data_quality": r.quality, "verdict": verdict,
             "note": note, "estimate": True, "phase": 2,
@@ -123,7 +123,7 @@ def scorecard(p3):
                 "id": f"{mid}:{area}", "domain": domain, "measure": mid, "label": label, "area": area,
                 "residents_2021": int(pops[area]), "small_area": bool(pops[area] < 5000),
                 "value": num(r.value), "expected": num(r.expected), "normal_range": [num(r.range_low), num(r.range_high)],
-                "gap": num(r.gap, 3), "unit": unit, "direction": meaning, "robust_5_10_20_twins": bool(r.robust),
+                "gap": num(r.gap, 6), "unit": unit, "direction": meaning, "robust_5_10_20_twins": bool(r.robust),
                 "data_quality": quality, "verdict": verdict,
                 "note": (f"{area}: {label.lower()} {abs(r.gap):.0%} {'higher' if r.gap > 0 else 'lower'} than similar places "
                          f"with {held(r)} twins, but not with {failed(r)} (estimate"
@@ -311,6 +311,59 @@ def phase4_findings():
     return out
 
 
+def data_period(measure):
+    """Time span each scorecard number covers (read from phase metrics; residents are always 2021 Census)."""
+    p1 = json.loads((R / "phase1" / "metrics.json").read_text())
+    p2 = json.loads((R / "phase2" / "metrics.json").read_text())
+    c0, c1 = p2["crime_period"]
+    k0, k1 = p2["ksi_period"]
+    q0, q1 = p1["period"]
+    month = lambda d: dt.date.fromisoformat(d).strftime("%b %Y")
+    if measure.startswith("crime_"):
+        return f"Reported {month(c0)} to {month(c1)}"
+    if measure.startswith("ksi_"):
+        return f"Collisions {k0} to {k1}"
+    if measure.startswith("311_"):
+        return f"Requests {month(q0)} to {month(q1)}"
+    return {"housing_yellow_red": "Latest RentSafeTO evaluations, 2023 to 2026",
+            "street_trees": "City street tree inventory, Dec 2026 extract",
+            "canopy_2018": "2018 Land Cover study (about 8 years old)",
+            "capital_per_resident": "2026 to 2035 capital plan"}.get(measure, "Facility lists as of Dec 2026")
+
+
+def write_geometry():
+    """Area outlines for the site map: ward-by-postal-area pieces of Ward 24, simplified. No names of streets."""
+    import geopandas as gpd
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from phase1_census import load_fsas
+    raw = ROOT / "data" / "raw"
+    wards = gpd.read_file(raw / "city-wards__City_Wards_Data_-_4326.geojson").to_crs(2952)
+    w24 = wards[wards["AREA_SHORT_CODE"].astype(int) == 24][["geometry"]]
+    cells = gpd.overlay(load_fsas(), w24, how="intersection")
+    cells = cells[cells.area > 0.2e6].rename(columns={"fsa": "area"})
+    cells["geometry"] = cells.geometry.simplify(15)
+    cells[["area", "geometry"]].to_crs(4326).to_file(OUT / "areas.geojson", driver="GeoJSON")
+    w24.assign(geometry=w24.geometry.simplify(15)).to_crs(4326).to_file(OUT / "ward24.geojson", driver="GeoJSON")
+    roads = gpd.read_file(raw / "toronto-centreline-tcl__Centreline_-_Version_2_-_4326.gpkg",
+                          columns=["FEATURE_CODE_DESC"], bbox=tuple(w24.buffer(800).to_crs(4326).total_bounds)).to_crs(2952)
+    roads = roads[roads.FEATURE_CODE_DESC.isin(["Major Arterial", "Expressway"])]
+    roads = gpd.clip(roads, w24.buffer(400))
+    roads["kind"] = roads.FEATURE_CODE_DESC.map({"Major Arterial": "arterial", "Expressway": "expressway"})
+    roads["geometry"] = roads.geometry.simplify(10)
+    roads[["kind", "geometry"]].to_crs(4326).to_file(OUT / "roads.geojson", driver="GeoJSON")
+
+
+def copy_to_site():
+    """The static site reads its own copy so site/ can be served on its own."""
+    import shutil
+    dest = ROOT / "site" / "data"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in ["scorecard.json", "findings.json", "limits.json", "editorial.json", "changes.json",
+              "areas.geojson", "ward24.geojson", "roads.geojson"]:
+        if (OUT / f).exists():
+            shutil.copy(OUT / f, dest / f)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     p3 = json.loads((R / "phase3" / "metrics.json").read_text())
@@ -318,8 +371,14 @@ def main():
             "areas": ["M1E", "M1G", "M1H", "M1J", "M1M"]}
     for name, data in [("scorecard", add_lenses(scorecard(p3))), ("findings", findings(p3) + phase4_findings()),
                        ("limits", limits())]:
+        if name == "scorecard":
+            for r in data:
+                r["data_period"] = data_period(r["measure"])
+                r["residents_source"] = "Statistics Canada 2021 Census"
         (OUT / f"{name}.json").write_text(json.dumps({"meta": meta, "rows": data}, indent=2, ensure_ascii=False))
         print(name, len(data))
+    write_geometry()
+    copy_to_site()
 
 
 if __name__ == "__main__":
