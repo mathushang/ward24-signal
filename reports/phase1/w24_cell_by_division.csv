@@ -1,0 +1,31 @@
+cell,division,rate,twin_median,twin_p25,twin_p75,ratio_to_twin_median,verdict,estimate
+24-M1E,Solid Waste Management Services,50.804,61.615,52.016,73.440,0.825,below twins,True
+24-M1G,Solid Waste Management Services,51.483,44.076,30.306,48.667,1.168,above twins,True
+24-M1H,Solid Waste Management Services,44.330,39.863,34.918,44.141,1.112,above twins,True
+24-M1J,Solid Waste Management Services,32.806,40.523,31.390,46.711,0.810,in line with twins,True
+24-M1M,Solid Waste Management Services,77.093,73.055,51.911,88.081,1.055,in line with twins,True
+24-M1E,Municipal Licensing & Standards,44.842,49.942,39.634,55.119,0.898,in line with twins,True
+24-M1G,Municipal Licensing & Standards,42.528,34.687,28.426,43.387,1.226,in line with twins,True
+24-M1H,Municipal Licensing & Standards,36.908,37.730,34.243,43.078,0.978,in line with twins,True
+24-M1J,Municipal Licensing & Standards,33.128,34.847,28.549,40.966,0.951,in line with twins,True
+24-M1M,Municipal Licensing & Standards,63.560,39.225,38.327,43.059,1.620,above twins,True
+24-M1E,Transportation Services,43.438,57.082,52.324,65.393,0.761,below twins,True
+24-M1G,Transportation Services,41.387,34.014,30.572,46.118,1.217,in line with twins,True
+24-M1H,Transportation Services,34.119,40.137,29.045,48.501,0.850,in line with twins,True
+24-M1J,Transportation Services,21.596,32.275,28.999,42.862,0.669,below twins,True
+24-M1M,Transportation Services,58.243,73.852,61.486,82.117,0.789,below twins,True
+24-M1E,"Environment, Climate & Forestry",12.536,16.477,15.188,17.744,0.761,below twins,True
+24-M1G,"Environment, Climate & Forestry",12.186,8.939,7.868,9.994,1.363,above twins,True
+24-M1H,"Environment, Climate & Forestry",13.847,10.821,9.631,11.973,1.280,above twins,True
+24-M1J,"Environment, Climate & Forestry",6.769,8.939,8.091,10.963,0.757,below twins,True
+24-M1M,"Environment, Climate & Forestry",19.817,28.060,23.940,34.545,0.706,below twins,True
+24-M1E,Toronto Water,10.092,19.287,16.201,23.269,0.523,below twins,True
+24-M1G,Toronto Water,14.223,11.451,7.866,15.198,1.242,in line with twins,True
+24-M1H,Toronto Water,11.132,12.955,10.159,15.869,0.859,in line with twins,True
+24-M1J,Toronto Water,6.876,10.325,7.869,12.545,0.666,below twins,True
+24-M1M,Toronto Water,16.917,20.143,17.724,25.539,0.840,below twins,True
+24-M1E,311,2.808,2.014,1.688,2.455,1.394,above twins,True
+24-M1G,311,3.038,1.733,0.992,2.292,1.753,above twins,True
+24-M1H,311,1.743,1.166,0.953,1.811,1.496,in line with twins,True
+24-M1J,311,0.895,1.277,0.986,2.249,0.701,below twins,True
+24-M1M,311,3.625,2.330,1.948,3.093,1.556,above twins,True

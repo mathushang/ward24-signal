@@ -13,12 +13,15 @@ python scripts/fetch_data.py --list   # see what's available
 python scripts/fetch_data.py          # download Phase 0 data
 python scripts/phase0_precision.py    # location precision metrics
 python scripts/phase0_map.py          # Ward 24 density map
+python scripts/phase1_census.py       # census profiles (needs StatCan files in data/raw)
+python scripts/phase1_twins.py        # twins and 311 rates
+python scripts/phase1_map.py          # Phase 1 map
 ```
 
 ## Status
 
 - [x] Phase 0: go/no-go on 311 location precision. No-go on DAs, go on ward-by-FSA cells and neighbourhoods. See `reports/phase0/README.md`.
-- [ ] Phase 1: twin benchmark and silent-need maps
+- [x] Phase 1: twin benchmark. M1E and M1J report about 20% less to 311 than their census twins (estimate). See `reports/phase1/README.md`.
 - [ ] Phase 2: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
 - [ ] Phase 4: monthly refresh and outreach

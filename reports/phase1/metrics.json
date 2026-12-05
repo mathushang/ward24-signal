@@ -1,0 +1,209 @@
+{
+  "note": "All rates are ESTIMATES: census populations are allocated to cells from dissemination areas, and 311 locations are postal areas or nearest intersections.",
+  "period": [
+    "2025-01-01",
+    "2026-10-31"
+  ],
+  "months": 22,
+  "city_requests": 969993,
+  "city_share_in_a_cell": 0.9847,
+  "w24_requests": 29412,
+  "w24_share_in_a_cell": 0.9939,
+  "w24_requests_by_cell": {
+    "24-M1E": 10049,
+    "24-M1G": 9444,
+    "24-M1H": 5778,
+    "24-M1J": 2878,
+    "24-M1M": 1008,
+    "24-M1C": 66,
+    "24-M1P": 9
+  },
+  "requests_in_cells_without_census_population": 7166,
+  "cell_twin_pool_size": 120,
+  "w24_cells": [
+    {
+      "cell": "24-M1E",
+      "pop": 33025.0,
+      "requests": 10049,
+      "rate": 165.973,
+      "twin_median": 216.2,
+      "twin_p25": 182.216,
+      "twin_p75": 230.567,
+      "ratio_to_twin_median": 0.768,
+      "verdict": "below twins",
+      "small_population_flag": false
+    },
+    {
+      "cell": "24-M1G",
+      "pop": 31064.0,
+      "requests": 9444,
+      "rate": 165.828,
+      "twin_median": 137.32,
+      "twin_p25": 108.113,
+      "twin_p75": 168.957,
+      "ratio_to_twin_median": 1.208,
+      "verdict": "in line with twins",
+      "small_population_flag": false
+    },
+    {
+      "cell": "24-M1H",
+      "pop": 21902.0,
+      "requests": 5778,
+      "rate": 143.897,
+      "twin_median": 147.62,
+      "twin_p25": 118.854,
+      "twin_p75": 177.923,
+      "ratio_to_twin_median": 0.975,
+      "verdict": "in line with twins",
+      "small_population_flag": false
+    },
+    {
+      "cell": "24-M1J",
+      "pop": 15230.0,
+      "requests": 2878,
+      "rate": 103.074,
+      "twin_median": 128.514,
+      "twin_p25": 107.458,
+      "twin_p75": 151.029,
+      "ratio_to_twin_median": 0.802,
+      "verdict": "below twins",
+      "small_population_flag": false
+    },
+    {
+      "cell": "24-M1M",
+      "pop": 2257.0,
+      "requests": 1008,
+      "rate": 243.606,
+      "twin_median": 239.836,
+      "twin_p25": 197.405,
+      "twin_p75": 276.132,
+      "ratio_to_twin_median": 1.016,
+      "verdict": "in line with twins",
+      "small_population_flag": true
+    }
+  ],
+  "city_cell_rate_median": 186.8,
+  "cell_verdict_by_number_of_twins": {
+    "5": {
+      "24-M1E": "below twins",
+      "24-M1G": "above twins",
+      "24-M1H": "in line with twins",
+      "24-M1J": "below twins",
+      "24-M1M": "in line with twins"
+    },
+    "10": {
+      "24-M1E": "below twins",
+      "24-M1G": "in line with twins",
+      "24-M1H": "in line with twins",
+      "24-M1J": "below twins",
+      "24-M1M": "in line with twins"
+    },
+    "20": {
+      "24-M1E": "below twins",
+      "24-M1G": "in line with twins",
+      "24-M1H": "in line with twins",
+      "24-M1J": "below twins",
+      "24-M1M": "in line with twins"
+    }
+  },
+  "w24_cell_population_sensitivity": [
+    {
+      "cell": "24-M1E",
+      "pop_interior_point": 33025.0,
+      "pop_area_weighted": 33090,
+      "rate_area_weighted": 165.6,
+      "verdict_area_weighted": "below twins"
+    },
+    {
+      "cell": "24-M1G",
+      "pop_interior_point": 31064.0,
+      "pop_area_weighted": 31064,
+      "rate_area_weighted": 165.8,
+      "verdict_area_weighted": "in line with twins"
+    },
+    {
+      "cell": "24-M1H",
+      "pop_interior_point": 21902.0,
+      "pop_area_weighted": 21900,
+      "rate_area_weighted": 143.9,
+      "verdict_area_weighted": "in line with twins"
+    },
+    {
+      "cell": "24-M1J",
+      "pop_interior_point": 15230.0,
+      "pop_area_weighted": 15237,
+      "rate_area_weighted": 103.0,
+      "verdict_area_weighted": "below twins"
+    },
+    {
+      "cell": "24-M1M",
+      "pop_interior_point": 2257.0,
+      "pop_area_weighted": 2273,
+      "rate_area_weighted": 241.9,
+      "verdict_area_weighted": "in line with twins"
+    }
+  ],
+  "w24_nbhds": [
+    {
+      "nbhd": "Morningside",
+      "share_of_nbhd_in_ward": 1.0,
+      "rate": 5.899,
+      "twin_median": 9.787,
+      "ratio_to_twin_median": 0.603,
+      "verdict": "below twins"
+    },
+    {
+      "nbhd": "West Hill",
+      "share_of_nbhd_in_ward": 0.307,
+      "rate": 6.881,
+      "twin_median": 9.398,
+      "ratio_to_twin_median": 0.732,
+      "verdict": "in line with twins"
+    },
+    {
+      "nbhd": "Scarborough Village",
+      "share_of_nbhd_in_ward": 0.586,
+      "rate": 8.486,
+      "twin_median": 7.239,
+      "ratio_to_twin_median": 1.172,
+      "verdict": "in line with twins"
+    },
+    {
+      "nbhd": "Guildwood",
+      "share_of_nbhd_in_ward": 0.902,
+      "rate": 4.113,
+      "twin_median": 9.662,
+      "ratio_to_twin_median": 0.426,
+      "verdict": "below twins"
+    },
+    {
+      "nbhd": "Golfdale-Cedarbrae-Woburn",
+      "share_of_nbhd_in_ward": 0.968,
+      "rate": 5.397,
+      "twin_median": 9.565,
+      "ratio_to_twin_median": 0.564,
+      "verdict": "below twins"
+    },
+    {
+      "nbhd": "Woburn North",
+      "share_of_nbhd_in_ward": 1.0,
+      "rate": 10.835,
+      "twin_median": 7.144,
+      "ratio_to_twin_median": 1.517,
+      "verdict": "above twins"
+    }
+  ],
+  "street_types": [
+    "Road Pothole / Road Damage",
+    "Traffic Signal Repair",
+    "Road Plowing Request",
+    "Sidewalk Snow Clearing Required",
+    "Catch Basin - Blocked / Flooding"
+  ],
+  "street_pinned_share_w24": 0.517,
+  "street_pinned_share_ward_median": 0.465,
+  "street_pinned_share_ward_range": [
+    0.38,
+    0.612
+  ]
+}
