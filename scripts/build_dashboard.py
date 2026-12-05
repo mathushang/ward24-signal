@@ -41,11 +41,17 @@ def num(x, nd=4):
     return round(float(x), nd)
 
 
+def times(gap):
+    """Plain multiple for large gaps: 'about 10 times' (whole number from 10 up, one decimal below)."""
+    n = gap + 1
+    return f"about {n:.0f} times" if n >= 9.95 else f"about {n:.1f} times".replace(".0 times", " times")
+
+
 def phrase(gap, meaning):
     if meaning == "about the same":
         return "about the same as similar places"
-    if gap >= 0.9:
-        return f"about {gap + 1:.1f} times similar places" if gap < 9 else f"about {gap + 1:.0f} times similar places"
+    if gap > 2:
+        return f"{times(gap)} similar places"
     word = "higher" if gap > 0 else "lower"
     return f"{abs(gap):.0%} {word} than similar places"
 
@@ -81,7 +87,9 @@ def scorecard(p3):
             verdict = "about the same (screened)"
         note = f"{r.area}: {SHORT[r.measure].lower()} {phrase(r.gap, meaning)} (estimate)."
         if r.measure == "child_care" and r.value == 0:
-            note = f"{r.area}: no licensed child care centre inside this small area; families use nearby centres (estimate)."
+            note = f"{r.area}: no licensed child care spaces inside this small area; families use nearby centres (estimate)."
+        elif r.value == 0:
+            note = f"{r.area}: none in this area ({SHORT[r.measure].lower()}), against some in similar places (estimate)."
         if r.too_few_events:
             note = f"{r.area}: too few events to compare fairly."
         rows.append({
@@ -342,12 +350,23 @@ def write_geometry():
     cells = gpd.overlay(load_fsas(), w24, how="intersection")
     cells = cells[cells.area > 0.2e6].rename(columns={"fsa": "area"})
     cells["geometry"] = cells.geometry.simplify(15)
-    cells[["area", "geometry"]].to_crs(4326).to_file(OUT / "areas.geojson", driver="GeoJSON")
+    # label point: well inside the largest piece of each area, so labels never sit on an edge
+    lab = {}
+    for a, g in cells.groupby("area"):
+        geom = g.geometry.union_all()
+        big = max(getattr(geom, "geoms", [geom]), key=lambda x: x.area)
+        pt = gpd.GeoSeries([big.buffer(-150).representative_point() if not big.buffer(-150).is_empty
+                            else big.representative_point()], crs=2952).to_crs(4326).iloc[0]
+        lab[a] = (round(pt.x, 6), round(pt.y, 6))
+    cells["label_lon"] = cells["area"].map(lambda a: lab[a][0])
+    cells["label_lat"] = cells["area"].map(lambda a: lab[a][1])
+    cells[["area", "label_lon", "label_lat", "geometry"]].to_crs(4326).to_file(OUT / "areas.geojson", driver="GeoJSON")
     w24.assign(geometry=w24.geometry.simplify(15)).to_crs(4326).to_file(OUT / "ward24.geojson", driver="GeoJSON")
     roads = gpd.read_file(raw / "toronto-centreline-tcl__Centreline_-_Version_2_-_4326.gpkg",
                           columns=["FEATURE_CODE_DESC"], bbox=tuple(w24.buffer(800).to_crs(4326).total_bounds)).to_crs(2952)
     roads = roads[roads.FEATURE_CODE_DESC.isin(["Major Arterial", "Expressway"])]
-    roads = gpd.clip(roads, w24.buffer(400))
+    roads = gpd.clip(roads, w24)
+    roads = roads[roads.geom_type.isin(["LineString", "MultiLineString"])]  # clipping can leave stray points
     roads["kind"] = roads.FEATURE_CODE_DESC.map({"Major Arterial": "arterial", "Expressway": "expressway"})
     roads["geometry"] = roads.geometry.simplify(10)
     roads[["kind", "geometry"]].to_crs(4326).to_file(OUT / "roads.geojson", driver="GeoJSON")

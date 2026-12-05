@@ -2574,7 +2574,7 @@
       "robust_5_10_20_twins": true,
       "data_quality": "usable",
       "verdict": "real but small",
-      "note": "M1J: robbery about 1.9 times similar places (estimate).",
+      "note": "M1J: robbery 93% higher than similar places (estimate).",
       "estimate": true,
       "phase": 2,
       "source": {
@@ -3573,7 +3573,7 @@
       "robust_5_10_20_twins": false,
       "data_quality": "usable",
       "verdict": "about the same (screened)",
-      "note": "M1M: rental homes in 'needs improvement' or worse buildings about the same as similar places (estimate).",
+      "note": "M1M: none in this area (rental homes in 'needs improvement' or worse buildings), against some in similar places (estimate).",
       "estimate": true,
       "phase": 2,
       "source": {
@@ -9091,7 +9091,7 @@
       "robust_5_10_20_twins": true,
       "data_quality": "usable",
       "verdict": "screened gap, not yet tested",
-      "note": "M1M: no licensed child care centre inside this small area; families use nearby centres (estimate).",
+      "note": "M1M: no licensed child care spaces inside this small area; families use nearby centres (estimate).",
       "estimate": true,
       "phase": 2,
       "source": {

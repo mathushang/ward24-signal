@@ -30,7 +30,7 @@
   const DIR_WORDS = { worse: "Worse", better: "Better", higher: "Higher", lower: "Lower", mixed: "Mixed", none: "No clear signal" };
 
   let SC = {}, SCROWS = [], FIND = {}, LIMITS = [], ED = {}, CHANGES = null, META = {};
-  let filter = null, layers = {};
+  let filter = null, layers = {}, open311 = false, mapObj = null;
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -48,12 +48,37 @@
       case "d1": return v.toFixed(1);
       case "d2": case "km": return v.toFixed(2);
       case "sqft": return Math.round(v).toLocaleString("en-CA");
+      case "r0": return Math.round(v).toLocaleString("en-CA");
+      case "r1": return (Math.round(v * 10) / 10).toLocaleString("en-CA");
       default: return String(v);
     }
+  }
+  // plain words for a ratio: "about half", "about a third", "about 2.5 times"
+  function ratioWords(r) {
+    if (r == null || isNaN(r)) return "n/a";
+    if (r === 0) return "none of";
+    if (r < 0.9) {
+      const fr = [[0.1, "about a tenth"], [0.2, "about a fifth"], [0.25, "about a quarter"], [1 / 3, "about a third"],
+                  [0.5, "about half"], [2 / 3, "about two thirds"], [0.75, "about three quarters"]];
+      return fr.reduce((a, b) => (Math.abs(b[0] - r) < Math.abs(a[0] - r) ? b : a))[1];
+    }
+    if (r <= 1.1) return "about the same as";
+    if (r < 1.9) return `about ${Math.round((r - 1) * 100)}% more than`;
+    return `about ${timesNum(r)} times`;
+  }
+  function timesNum(n) { return n >= 9.95 ? Math.round(n).toString() : (Math.round(n * 10) / 10).toString(); }
+  function gapText(r) {
+    // grid and headline wording: none / about N times / signed percent
+    if (r.value === 0) return "none";
+    if (r.gap != null && r.gap > 2) return `about ${timesNum(r.gap + 1)}×`;
+    return r.gap == null ? "n/a" : fmt(r.gap, "pct");
   }
   function getPath(obj, path) { return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj); }
   function resolve(text) {
     if (!text) return "";
+    text = text.replace(/\{\{ratio:([^}]+)\}\}/g, (m, id) => {
+      const r = SC[id]; return r ? ratioWords(r.value / r.expected) : "n/a";
+    });
     return text.replace(/\{\{(sc|f):([^:}]+:[^:}]+|[^:}]+):([^|}]+)(?:\|([a-z0-9]+))?\}\}/g, (m, kind, id, path, f) => {
       if (kind === "sc") return fmt(getPath(SC[id], path), f);
       const fd = FIND[id];
@@ -111,11 +136,14 @@
   // ---------- headline
   function renderHeadline() {
     const box = $("#headline-cards");
-    box.innerHTML = ED.headline.map((h) => {
+    const rank = { worse: 0, watch: 1, better: 2 };
+    const items = ED.headline.slice().sort((a, b) => (rank[ED.findings[a.finding].status] ?? 1) - (rank[ED.findings[b.finding].status] ?? 1));
+    box.innerHTML = items.map((h) => {
       const f = ED.findings[h.finding], r = SC[h.row];
+      const kind = f.status === "worse" ? "problem" : f.status === "better" ? "strength" : "watchcard";
       const status = f.status === "worse" ? chip("worse", "Problem") : f.status === "better" ? chip("better", "Strength") : chip("watch", "Watch");
       const agree = r ? `${r.agreement} of 4 checks agree` : "";
-      return `<article class="card hl">
+      return `<article class="card hl ${kind}">
         <div>${status} <span class="chip est">Estimate</span></div>
         <div class="area">${esc(f.area)}</div>
         <p><b>${esc(resolve(f.short))}</b></p>
@@ -133,31 +161,41 @@
     SCROWS.forEach((r) => { if (AREAS.includes(r.area)) pop[r.area] = r.residents_2021; });
     let html = "<thead><tr><th></th>" + cols.map((a) =>
       `<th class="${filter && filter !== a ? "hidden-col" : ""}">${a}<span class="pop">${(pop[a] || 0).toLocaleString("en-CA")} people${pop[a] < 5000 ? "*" : ""}</span></th>`).join("") + "</tr></thead><tbody>";
+    const capRow = () => {
+      const cap = SC["capital_per_resident:ward24"];
+      if (!cap || filter) return "";
+      return `<tr class="dom"><th colspan="${cols.length + 1}">City investment (ward level only, weak data)</th></tr>
+        <tr><th class="rowlabel" scope="row">Capital plan, ward-specific projects<span class="per">dollars per resident, 2026 to 2035</span></th>
+        <td colspan="${cols.length}"><div class="cell wide ${cellClass(cap)}" tabindex="0" role="button" data-id="${esc(cap.id)}">
+        <span class="g">${esc(resolve("Ward 24: about ${{sc:capital_per_resident:ward24:value|r0}} per resident vs about ${{sc:capital_per_resident:ward24:expected|r0}} in similar wards. Only a small share of the plan is tagged to a ward."))}</span></div></td></tr>`;
+    };
     ROWS.forEach(([dom, rows]) => {
-      html += `<tr class="dom"><th colspan="${cols.length + 1}">${esc(dom)}</th></tr>`;
+      const is311 = dom.startsWith("City services");
+      if (is311) {
+        html += capRow();
+        html += `<tr class="dom group311"><th colspan="${cols.length + 1}"><button class="group-toggle" aria-expanded="${open311}">
+          <span class="caret">${open311 ? "▾" : "▸"}</span> ${esc(dom)} <span class="muted">· ${rows.length} rows, more or fewer requests (not good or bad)</span></button></th></tr>`;
+      } else {
+        html += `<tr class="dom"><th colspan="${cols.length + 1}">${esc(dom)}</th></tr>`;
+      }
       rows.forEach(([m, label, per]) => {
-        html += `<tr><th class="rowlabel" scope="row">${esc(label)}<span class="per">${esc(per)}</span></th>`;
+        html += `<tr class="${is311 ? "row311" + (open311 ? "" : " collapsed") : ""}"><th class="rowlabel" scope="row">${esc(label)}<span class="per">${esc(per)}</span></th>`;
         cols.forEach((a) => {
           const r = SC[`${m}:${a}`];
           const hide = filter && filter !== a ? " hidden-col" : "";
           if (!r) { html += `<td class="${hide}"></td>`; return; }
           const cls = cellClass(r);
-          const g = cls === "few" ? "too few" : (r.gap == null ? "n/a" : fmt(r.gap, "pct"));
+          const g = cls === "few" ? "too few" : gapText(r);
           html += `<td class="${hide}"><div class="cell ${cls}" tabindex="0" role="button" data-id="${esc(r.id)}"
-            aria-label="${esc(label)}, ${a}: ${esc(DIR_WORDS[r.agreement_direction] || "similar")}, ${r.agreement} of 4 checks agree">
+            aria-label="${esc(label)}, ${a}: ${esc(g)}, ${esc({ worse: "worse", better: "better", neutral: DIR_WORDS[r.agreement_direction] ? DIR_WORDS[r.agreement_direction].toLowerCase() : "similar", few: "too few events", similar: "similar or mixed" }[cls])}, ${r.agreement} of 4 checks agree">
             <span class="g">${esc(g)}</span>${dotsHTML(r)}</div></td>`;
         });
         html += "</tr>";
       });
     });
-    const cap = SC["capital_per_resident:ward24"];
-    if (cap && !filter) {
-      html += `<tr class="dom"><th colspan="${cols.length + 1}">City investment (ward level only, weak data)</th></tr>
-        <tr><th class="rowlabel" scope="row">Capital plan, ward-specific projects<span class="per">dollars per resident, 2026 to 2035</span></th>
-        <td colspan="${cols.length}"><div class="cell wide ${cellClass(cap)}" tabindex="0" role="button" data-id="${esc(cap.id)}">
-        <span class="g">${esc(resolve("Ward 24: about ${{sc:capital_per_resident:ward24:value|int}} vs ${{sc:capital_per_resident:ward24:expected|int}} in similar wards. Only a small share of the plan is tagged to a ward."))}</span></div></td></tr>`;
-    }
     t.innerHTML = html + "</tbody>";
+    const tg = t.querySelector(".group-toggle");
+    if (tg) tg.addEventListener("click", () => { open311 = !open311; renderGrid(); });
     t.classList.toggle("filtered", !!filter);
     t.querySelectorAll(".cell").forEach((el) => {
       el.addEventListener("click", () => openPanel(el.dataset.id));
@@ -173,30 +211,44 @@
     renderGrid();
     document.querySelectorAll("#map-areas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.area === filter)));
     Object.entries(layers).forEach(([k, l]) => l.setStyle(styleFor(k)));
+    if (filter && layers[filter]) layers[filter].bringToFront();
   }
+  // Soft identity colours for the five areas (deliberately not the red/blue used for worse/better).
+  const AREA_FILL = { M1E: "#bfe3d9", M1G: "#d9d0f0", M1H: "#f4ddb3", M1J: "#cfe5c2", M1M: "#f2cfe0" };
   function styleFor(a) {
-    const on = filter === a;
-    return { color: on ? "#191919" : "#8d929b", weight: on ? 2.5 : 1.2, fillColor: on ? "#cfe0f6" : "#eef0f3", fillOpacity: on ? 0.9 : 0.75 };
+    const on = filter === a, dim = filter && !on;
+    return { color: on ? "#191919" : "#ffffff", weight: on ? 3 : 2, fillColor: AREA_FILL[a] || "#e9ebef",
+             fillOpacity: dim ? 0.35 : 0.95 };
   }
   async function renderMap() {
     const [areas, ward, roads] = await Promise.all(["areas", "ward24", "roads"].map((n) => fetch(`data/${n}.geojson`).then((r) => r.json())));
-    const map = L.map("map", { zoomSnap: 0.1, zoomControl: false, attributionControl: false, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
-    L.geoJSON(roads, { style: (f) => ({ color: "#b9bdc4", weight: f.properties.kind === "expressway" ? 2.5 : 1, interactive: false }) }).addTo(map);
+    // A fixed, non-scrolling map: it always shows the whole ward and nothing else.
+    const map = L.map("map", { zoomSnap: 0, zoomControl: false, attributionControl: false, dragging: false,
+      scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false });
+    mapObj = map;
     const merged = {};
     areas.features.forEach((f) => { (merged[f.properties.area] = merged[f.properties.area] || []).push(f); });
     Object.entries(merged).forEach(([a, feats]) => {
       const layer = L.geoJSON({ type: "FeatureCollection", features: feats }, { style: styleFor(a) }).addTo(map);
       layer.on("click", () => setFilter(a));
-      let big = null;
-      layer.eachLayer((l) => { const b = l.getBounds(); const s = (b.getNorth() - b.getSouth()) * (b.getEast() - b.getWest()); if (!big || s > big.s) big = { l, s }; });
-      big.l.bindTooltip(a, { permanent: true, direction: "center", className: "area-label" });
       layers[a] = layer;
     });
-    const wl = L.geoJSON(ward, { style: { color: "#5b5e66", weight: 2, fill: false, interactive: false } }).addTo(map);
-    const fit = () => { map.invalidateSize(); map.fitBounds(wl.getBounds(), { padding: [8, 8] }); };
+    L.geoJSON(roads, { filter: (f) => /LineString/.test(f.geometry.type), style: (f) => ({ color: "#9aa0a9", opacity: 0.55, weight: f.properties.kind === "expressway" ? 2.5 : 1, interactive: false }) }).addTo(map);
+    const wl = L.geoJSON(ward, { style: { color: "#4a4d55", weight: 2, fill: false, interactive: false } }).addTo(map);
+    // labels at precomputed points well inside each area; clickable too
+    Object.entries(merged).forEach(([a, feats]) => {
+      const p = feats[0].properties;
+      const pop = (SC[`311_total:${a}`] || {}).residents_2021;
+      const icon = L.divIcon({ className: "area-pin", html: `<span>${a}</span>`, iconSize: null });
+      L.marker([p.label_lat, p.label_lon], { icon, keyboard: false, title: pop ? `${a}: ${pop.toLocaleString("en-CA")} residents` : a })
+        .on("click", () => setFilter(a)).addTo(map);
+    });
+    const bounds = wl.getBounds();
+    const fit = () => { map.invalidateSize(false); map.fitBounds(bounds, { padding: [14, 14], animate: false }); };
     fit();
-    window.addEventListener("resize", fit);
-    $("#map-areas").innerHTML = AREAS.map((a) => `<button data-area="${a}" aria-pressed="false">${a}</button>`).join("");
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById("map"));
+    else window.addEventListener("resize", fit);
+    $("#map-areas").innerHTML = AREAS.map((a) => `<button data-area="${a}" aria-pressed="false"><i class="swatch" style="background:${AREA_FILL[a]}"></i>${a}</button>`).join("");
     document.querySelectorAll("#map-areas button").forEach((b) => b.addEventListener("click", () => setFilter(b.dataset.area)));
   }
 
@@ -287,7 +339,7 @@
     const L = r.lenses || {};
     const label = r.measure === "capital_per_resident" ? r.label : labelFor(id);
     let twins = `<p>Ward 24 ${esc(r.area)}: <b>${esc(valueText(r, r.unit || ""))}</b> ${esc(perFor(id, r))}; similar places about ${esc(expText(r, r.expected))}
-      (normal range ${esc(expText(r, (r.normal_range || [])[0]))} to ${esc(expText(r, (r.normal_range || [])[1]))}). Gap ${esc(fmt(r.gap, "pct"))}.</p>
+      (normal range ${esc(expText(r, (r.normal_range || [])[0]))} to ${esc(expText(r, (r.normal_range || [])[1]))}). Gap ${esc(fmt(r.gap, "pct"))}${r.gap > 2 ? ` (about ${timesNum(r.gap + 1)} times)` : ""}${r.value === 0 ? " (none in this area)" : ""}.</p>
       <p>Holds with 5, 10 and 20 twins: ${r.robust_5_10_20_twins ? "yes" : (r.robust_5_10_20_twins === false ? "no" : "n/a")}. Verdict: ${esc(r.verdict)}.</p>`;
     const c = L.city || {};
     let city = c.percentile_among_cells != null ? `<p>Higher than about ${esc(fmt(c.percentile_among_cells, "int"))}% of Toronto areas. City median ${esc(expText(r, c.city_median))}; city-wide rate ${esc(expText(r, c.city_total))}. Gap to the city rate ${esc(fmt(c.gap_vs_city_total, "pct"))}.</p>` : `<p>${esc(c.direction || "Not available")}.</p>`;

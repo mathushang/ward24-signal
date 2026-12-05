@@ -3,7 +3,7 @@
     "type": "editorial",
     "note": "Written by the project volunteer, not computed. Headline picks follow lens agreement from scorecard.json. Every number is a placeholder filled at page load from scorecard.json or findings.json, so each figure traces to its script. 'Who owns it' cites a source. 'Possible next steps' are suggestions, not data.",
     "edited": "2026-12-05",
-    "placeholders": "{{sc:ROW_ID:field.path|fmt}} reads dashboard/scorecard.json; {{f:FINDING_ID:evidence_key|fmt}} reads dashboard/findings.json (evidence_key is the evidence text with spaces as underscores, or ev0, ev1...). fmt: int, inv (100 minus a percentile), pct, pctabs, d1, d2, km, sqft."
+    "placeholders": "{{sc:ROW_ID:field.path|fmt}} reads dashboard/scorecard.json; {{f:FINDING_ID:evidence_key|fmt}} reads dashboard/findings.json (evidence_key is the evidence text with spaces as underscores, or ev0, ev1...). fmt: int, inv (100 minus a percentile), pct, pctabs, r0 (whole number), r1 (one decimal), d1, d2, km, sqft. {{ratio:ROW_ID}} gives plain words for value/expected, e.g. 'about half'. Plain rounding is used in headline and finding text; full precision is shown only in the evidence panel."
   },
   "headline": [
     {
@@ -71,7 +71,7 @@
   "findings": {
     "P1": {
       "title": "M1J rental buildings are in worse condition than almost anywhere in Toronto, and getting worse",
-      "short": "M1J has about {{sc:housing_yellow_red:M1J:value|d1}} rental homes per 100 renter households in buildings the City rates 'needs improvement', against about {{sc:housing_yellow_red:M1J:expected|d1}} in similar places.",
+      "short": "M1J has about {{sc:housing_yellow_red:M1J:value|r0}} rental homes per 100 renter households in buildings the City rates 'needs improvement', against about {{sc:housing_yellow_red:M1J:expected|r0}} in similar places.",
       "status": "worse",
       "area": "M1J",
       "rows": [
@@ -83,10 +83,10 @@
       ],
       "verdict": "Clear problem: 4 of 4 lenses agree",
       "evidence": [
-        "Higher than its census twins: {{sc:housing_yellow_red:M1J:value|d1}} vs {{sc:housing_yellow_red:M1J:expected|d1}} per 100 renter households.",
+        "Higher than its census twins: {{sc:housing_yellow_red:M1J:value|r0}} vs {{sc:housing_yellow_red:M1J:expected|r0}} per 100 renter households.",
         "City-wide: higher than about {{sc:housing_yellow_red:M1J:lenses.city.percentile_among_cells|int}}% of Toronto areas.",
         "Standard: below the City's RentSafeTO 'satisfactory' band (85 and up).",
-        "Trend: rose from about {{sc:housing_yellow_red:M1J:lenses.trend.early|d1}} to {{sc:housing_yellow_red:M1J:lenses.trend.late|d1}} between the first and latest evaluation cycles.",
+        "Trend: rose from about {{sc:housing_yellow_red:M1J:lenses.trend.early|r0}} to {{sc:housing_yellow_red:M1J:lenses.trend.late|r0}} between the first and latest evaluation cycles.",
         "Residents are not silent: building-standards complaints run above similar places (Phase 1c)."
       ],
       "why": "About {{f:1b-1c-M1J-buildings:ev0|int}} rental homes are in buildings rated 'needs improvement', in an area of about {{sc:housing_yellow_red:M1J:residents_2021|int}} residents (estimates, 2021 Census). The City scores common areas, security and building systems, which every tenant uses.",
@@ -110,7 +110,7 @@
     },
     "P2": {
       "title": "Many M1E residents are far from a library, and the nearest branch is small",
-      "short": "The library nearest most M1E residents averages about {{sc:library_size:M1E:value|sqft}} sq ft, against about {{sc:library_size:M1E:expected|sqft}} for similar places.",
+      "short": "The library nearest most M1E residents is {{ratio:library_size:M1E}} the size of the branches near similar places.",
       "status": "worse",
       "area": "M1E",
       "rows": [
@@ -125,7 +125,7 @@
       "verdict": "Clear problem: 3 of 4 lenses agree on branch size",
       "evidence": [
         "Branch size: smaller than twins, in the city's smallest fifth, and below Toronto Public Library's 10,000 sq ft guideline for a neighbourhood branch.",
-        "Walking distance: about {{sc:walk_library:M1E:value|km}} km on average, against about {{sc:walk_library:M1E:expected|km}} km for similar places.",
+        "Walking distance: about {{sc:walk_library:M1E:value|r1}} km on average, against about {{sc:walk_library:M1E:expected|r1}} km for similar places.",
         "Hours: in the city's lowest quarter, but above the library's 40-hour guideline."
       ],
       "why": "About {{f:3-M1E-library:residents_beyond_1_5km|int}} M1E residents live more than 1.5 km on foot from any branch (estimate, 2021 Census). Most are in the West Hill and Morningside parts of M1E.",
@@ -228,8 +228,8 @@
       "findings_refs": [],
       "verdict": "Watch: a strength that is narrowing",
       "evidence": [
-        "{{sc:ksi_per_100k:M1E:value|d1}} collisions with someone killed or seriously injured per 100,000 residents a year, against about {{sc:ksi_per_100k:M1E:expected|d1}} for similar places (2016 to 2025).",
-        "Own rate: about {{sc:ksi_per_100k:M1E:lenses.trend.early|d1}} in 2016 to 2020, about {{sc:ksi_per_100k:M1E:lenses.trend.late|d1}} in 2021 to 2025."
+        "{{sc:ksi_per_100k:M1E:value|r0}} collisions with someone killed or seriously injured per 100,000 residents a year, against about {{sc:ksi_per_100k:M1E:expected|r0}} for similar places (2016 to 2025).",
+        "Own rate: about {{sc:ksi_per_100k:M1E:lenses.trend.early|r0}} in 2016 to 2020, about {{sc:ksi_per_100k:M1E:lenses.trend.late|r0}} in 2021 to 2025."
       ],
       "why": "These are collisions where someone died or was seriously hurt. M1E is Ward 24's largest area, about {{sc:ksi_per_100k:M1E:residents_2021|int}} residents (estimate, 2021 Census).",
       "owner": {
@@ -340,7 +340,7 @@
       ],
       "verdict": "Strength: 3 of 4 lenses agree",
       "evidence": [
-        "Average straight-line distance in M1J about {{sc:dist_rec_centre:M1J:value|km}} km, against about {{sc:dist_rec_centre:M1J:expected|km}} km for similar places.",
+        "Average straight-line distance in M1J about {{sc:dist_rec_centre:M1J:value|r1}} km, against about {{sc:dist_rec_centre:M1J:expected|r1}} km for similar places.",
         "Within the City's 2.0 km service radius in every Ward 24 area."
       ],
       "why": "Recreation centres host programs for children, youth, seniors and newcomers. Distance is only one part of access; programs and fees matter too.",
