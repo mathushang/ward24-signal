@@ -15,7 +15,8 @@ RAW = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
 # Each entry lists resource-name substrings; a resource is downloaded if its name
 # contains any of them (case-insensitive).
 DATASETS = {
-    "311-service-requests-customer-initiated": ["Requests 2025", "Requests 2026", "readme"],
+    "311-service-requests-customer-initiated": ["Requests 2022", "Requests 2023", "Requests 2024", "Requests 2025",
+                                                "Requests 2026", "readme"],
     "city-wards": ["City Wards Data - 4326.geojson"],
     "ward-profiles-25-ward-model": ["WardProfiles", "WardNames"],
     # Phase 0 additions: geocode 311 intersections, and the 158-neighbourhood

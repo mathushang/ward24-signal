@@ -94,4 +94,5 @@ These are called out separately in the report.
 
 ## Changes after seeing data
 
-(none yet)
+1. **Added context, not a lens input.** After seeing that several areas missed the canopy, child care and rental-building standards, we added the share of all Toronto areas (5,000+ residents) that meet each testable standard (`share_of_toronto_cells_meeting_standard` in `metrics.json`). It changes no lens, agreement count, shared-gap flag or rank. It is used in the report to separate city-wide shortfalls from Ward 24 ones.
+2. **New script.** `scripts/phase4_rank.py` writes the re-ranked list using the ordering rule above. No rule changed.

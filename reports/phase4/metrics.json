@@ -1,0 +1,62 @@
+{
+  "note": "All values are ESTIMATES. Rules: reports/phase4/RULES.md.",
+  "share_of_toronto_cells_meeting_standard": {
+    "housing_yellow_red": 0.226,
+    "dist_library": 0.895,
+    "library_hours": 0.935,
+    "library_size": 0.694,
+    "dist_rec_centre": 0.992,
+    "child_care": 0.234,
+    "canopy_2018": 0.105
+  },
+  "city_totals": {
+    "ksi_per_100k": 11.4373,
+    "ksi_per_100km": 4.7129,
+    "crime_assault": 7.5814,
+    "crime_break_and_enter": 2.1184,
+    "crime_auto_theft": 2.3012,
+    "crime_robbery": 0.6816,
+    "crime_theft_over": 0.691,
+    "311_total": 185.0538,
+    "311_transportation": 53.0197,
+    "311_solid": 54.9514,
+    "311_municipal": 43.8447,
+    "311_environment": 14.8287,
+    "311_toronto": 14.4707,
+    "311_311": 2.2093,
+    "housing_yellow_red": 7.588,
+    "street_trees": 100.8228,
+    "child_care": 36.9263,
+    "dist_library": 0.9272,
+    "dist_rec_centre": 0.6461,
+    "dist_park": 0.1677,
+    "walk_library": 1.7107,
+    "library_hours": 59.1663,
+    "library_size": 27871.8374,
+    "canopy_2018": 0.262
+  },
+  "agreement_counts": {
+    "0": 19,
+    "1": 60,
+    "2": 27,
+    "3": 14,
+    "4": 1
+  },
+  "shared_gaps": [
+    "ksi_per_100km:M1G",
+    "housing_yellow_red:M1E",
+    "housing_yellow_red:M1G",
+    "housing_yellow_red:M1H",
+    "dist_library:M1E",
+    "dist_library:M1G",
+    "dist_library:M1M",
+    "dist_park:M1H",
+    "child_care:M1G",
+    "child_care:M1H",
+    "child_care:M1J",
+    "walk_library:M1M",
+    "library_hours:M1E",
+    "canopy_2018:M1H",
+    "canopy_2018:M1J"
+  ]
+}

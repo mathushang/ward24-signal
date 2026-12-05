@@ -61,6 +61,18 @@
       "source": "reports/phase1c/README.md"
     },
     {
+      "domain": "Official standards",
+      "status": "limit",
+      "detail": "Several City targets are missed by most of Toronto (40% canopy by 2050: 10% of areas meet it; 50% child care coverage: 23%; no rental units in yellow-band buildings: 23%), so missing them is not specific to Ward 24. Vision Zero's goal is zero, which every area misses; its 20% reduction goal has no stated baseline. 311 service standards need closing dates the open data lacks.",
+      "source": "reports/phase4/metrics.json"
+    },
+    {
+      "domain": "Trends",
+      "status": "limit",
+      "detail": "Trends exist only for crime (2014-2025), serious collisions (2016-2025), 311 (2022-2026) and RentSafeTO (two evaluation cycles). Street trees, access, child care, library, canopy (2018 only; the 2008 study was not processed) and capital are single snapshots.",
+      "source": "reports/phase4/RULES.md"
+    },
+    {
       "domain": "Population since 2021",
       "status": "limit",
       "detail": "All rates use 2021 Census residents; areas that grew since will look busier than they are.",

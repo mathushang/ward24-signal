@@ -240,8 +240,75 @@ def limits():
         {"domain": "City investment detail", "status": "weak", "detail": "Only about 13% of capital plan dollars are tagged to one ward.", "source": "reports/phase2/metrics.json"},
         {"domain": "311 location", "status": "limit", "detail": "87% of Ward 24 requests carry only a 3-character postal code, so nothing finer than postal area can be said for most request types.", "source": "reports/phase0/README.md"},
         {"domain": "Inside apartment units", "status": "none", "detail": "RentSafeTO evaluates common areas and systems, not units.", "source": "reports/phase1c/README.md"},
+        {"domain": "Official standards", "status": "limit", "detail": "Several City targets are missed by most of Toronto (40% canopy by 2050: 10% of areas meet it; 50% child care coverage: 23%; no rental units in yellow-band buildings: 23%), so missing them is not specific to Ward 24. Vision Zero's goal is zero, which every area misses; its 20% reduction goal has no stated baseline. 311 service standards need closing dates the open data lacks.", "source": "reports/phase4/metrics.json"},
+        {"domain": "Trends", "status": "limit", "detail": "Trends exist only for crime (2014-2025), serious collisions (2016-2025), 311 (2022-2026) and RentSafeTO (two evaluation cycles). Street trees, access, child care, library, canopy (2018 only; the 2008 study was not processed) and capital are single snapshots.", "source": "reports/phase4/RULES.md"},
         {"domain": "Population since 2021", "status": "limit", "detail": "All rates use 2021 Census residents; areas that grew since will look busier than they are.", "source": "reports/phase1/README.md"},
     ]
+
+
+LENS_FIELDS = ["lens_twins", "lens_city", "lens_standard", "lens_trend", "agreement", "agreement_direction",
+               "lenses_available", "lenses_disagreeing", "shared_gap"]
+CITY_FIELDS = ["city_median", "city_p25", "city_p75", "city_total", "gap_vs_city_median", "gap_vs_city_total",
+               "percentile_among_cells"]
+TREND_FIELDS = ["trend_periods", "own_change", "gap_twins_trend", "gap_city_trend"]
+
+
+def add_lenses(rows):
+    """Phase 4: merge the four lenses into each scorecard row (if phase4_lenses.py has run)."""
+    path = R / "phase4" / "lenses.json"
+    if not path.exists():
+        return rows
+    L = {r["id"]: r for r in json.loads(path.read_text())}
+    tr = pd.read_csv(R / "phase4" / "trends.csv").set_index("id") if (R / "phase4" / "trends.csv").exists() else None
+    s4 = src("phase4_lenses.py", "phase4/lenses.json")
+    for r in rows:
+        l_ = L.get(r["id"])
+        if not l_:
+            continue
+        r["lenses"] = {
+            "twins": {"direction": l_["lens_twins"], "source": r["source"]},
+            "city": {"direction": l_["lens_city"], **{k: l_.get(k) for k in CITY_FIELDS},
+                     "source": {**s4, "where": f"id={r['id']}"}},
+            "standard": {"direction": l_["lens_standard"], "meets": l_.get("meets_standard"),
+                         "standard": l_.get("standard"), "source": {**s4, "where": f"id={r['id']}"}},
+            "trend": {"direction": l_["lens_trend"], **{k: l_.get(k) for k in TREND_FIELDS},
+                      "early": None if tr is None or r["id"] not in tr.index else num(tr.at[r["id"], "early"]),
+                      "late": None if tr is None or r["id"] not in tr.index else num(tr.at[r["id"], "late"]),
+                      "source": src("phase4_lenses.py", "phase4/trends.csv", f"id={r['id']}")}}
+        for k in ["agreement", "agreement_direction", "lenses_available", "lenses_disagreeing", "shared_gap"]:
+            r[k] = l_[k]
+        r["agreement_note"] = (f"{l_['agreement']} of 4 lenses point {l_['agreement_direction']}"
+                               if l_["agreement_direction"] not in ("none", "mixed") else
+                               ("lenses disagree" if l_["agreement_direction"] == "mixed" else "no lens shows a difference"))
+    return rows
+
+
+def phase4_findings():
+    path = R / "phase4" / "ranked.csv"
+    if not path.exists():
+        return []
+    rk = pd.read_csv(path)
+    out = []
+    s4 = src("phase4_rank.py", "phase4/ranked.csv")
+    for _, r in rk[rk.agreement >= 3].iterrows():
+        out.append({"id": f"4-agree-{r.id}", "phase": "4", "date": TODAY, "area": r.area,
+                    "question": f"Do the four lenses agree on {r.label.lower()} in {r.area}?",
+                    "verdict": f"{int(r.agreement)} of 4 lenses: {r.agreement_direction}",
+                    "summary": f"Twins {r.lens_twins}, city {r.lens_city}, standard {r.lens_standard}, trend {r.lens_trend} (estimate).",
+                    "evidence": [{"text": "re-ranked position", "value": int(r["rank"]), "source": {**s4, "where": f"id={r.id}"}}],
+                    "limits": (["Small area (under 5,000 residents)."] if r.small_area else []) +
+                              ["Agreement is a count of lenses, not a weighted score."],
+                    "estimate": True})
+    for _, r in rk[rk.shared_gap].iterrows():
+        out.append({"id": f"4-shared-{r.id}", "phase": "4", "date": TODAY, "area": r.area,
+                    "question": f"Is {r.area} behind on {r.label.lower()} even though it matches its twins?",
+                    "verdict": "shared gap (twins hide it)",
+                    "summary": f"Matches its twins, but city lens {r.lens_city} and standard lens {r.lens_standard} (estimate).",
+                    "evidence": [{"text": "percentile among Toronto cells", "value": None if pd.isna(r.percentile_among_cells) else round(r.percentile_among_cells),
+                                  "source": {**s4, "where": f"id={r.id}"}}],
+                    "limits": ["See reports/phase4/README.md for how strict each standard is city-wide."],
+                    "estimate": True})
+    return out
 
 
 def main():
@@ -249,7 +316,8 @@ def main():
     p3 = json.loads((R / "phase3" / "metrics.json").read_text())
     meta = {"generated": TODAY, "estimate": True, "note": "All values are estimates. Built by scripts/build_dashboard.py from reports/.",
             "areas": ["M1E", "M1G", "M1H", "M1J", "M1M"]}
-    for name, data in [("scorecard", scorecard(p3)), ("findings", findings(p3)), ("limits", limits())]:
+    for name, data in [("scorecard", add_lenses(scorecard(p3))), ("findings", findings(p3) + phase4_findings()),
+                       ("limits", limits())]:
         (OUT / f"{name}.json").write_text(json.dumps({"meta": meta, "rows": data}, indent=2, ensure_ascii=False))
         print(name, len(data))
 

@@ -242,6 +242,10 @@ def library_tests(cells, cells_poly, parts, das, nbhd, met):
             "parts": parts_tbl.loc[cell].reset_index().to_dict(orient="records"), "verdict": verdict}
     met["library"] = lib_out
     met["library_network"] = {"walk_classes": WALK_CLASSES, "branches": int(len(lib))}
+    w_ = pts["pop"].clip(lower=1)
+    vals["_pop_weight"] = pts.groupby("cell")["pop"].sum()
+    vals["_city"] = {c: float((pts[c] * w_).sum() / w_.sum()) for c in ["walk_km", "hours", "sqft"]}
+    return vals
 
 
 # ------------------------------------------------------------------ canopy
@@ -271,6 +275,7 @@ def canopy(cells, cells_poly, parts, met):
     met["canopy"] = {"data_year": 2018, "city_canopy_share": round(float((share * cells_poly.set_index("cell").area.groupby(level=0).sum()).sum()
                                                                          / cells_poly.area.sum()), 3),
                      "areas": verdicts}
+    return share, area
 
 
 def main():

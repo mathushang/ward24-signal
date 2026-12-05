@@ -22,6 +22,7 @@ python scripts/phase2_scan.py         # Phase 2: ward-wide scan
 python scripts/phase2_chart.py        # Phase 2 scorecard figure
 python scripts/phase3_test.py         # Phase 3: test top signals (needs 2018 canopy zip, see reports/phase3)
 python scripts/build_dashboard.py     # dashboard/*.json
+python scripts/phase4_lenses.py && python scripts/phase4_rank.py && python scripts/build_dashboard.py  # Phase 4 lenses
 ```
 
 ## Status
@@ -32,6 +33,7 @@ python scripts/build_dashboard.py     # dashboard/*.json
 - [x] Phase 1c: stress test. M1J buildings are weak and worsening, but residents report them (1.7x twins on property standards, estimate): not silent need. M1J overall: can't tell yet. See `reports/phase1c/README.md`.
 - [x] Phase 2: ward-wide scan across road safety, crime, housing, 311, environment, access and capital. M1J carries the most and largest gaps (rental-building condition, robbery, low 311 use); M1E has about half the expected serious collisions (estimates). See `reports/phase2/README.md`.
 - [x] Phase 3: tested the top Phase 2 signals. M1G robbery is a solid gap; M1J robbery and auto theft are real but localised; M1E library access is real but modest (M1G's was an artefact of straight-line distance); M1E and M1G have far more tree canopy than similar places (2018 data). Dashboard data in `dashboard/`. See `reports/phase3/README.md`.
+- [x] Phase 4: four lenses per row (twins, whole city, official standard, trend) with an agreement count and shared-gap flags. M1J rental buildings is the only 4-of-4 finding; robbery signals weaken on 12-year trends; M1E's serious-collision advantage is shrinking. See `reports/phase4/README.md`.
 - [ ] Phase 2b: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
 - [ ] Phase 4: monthly refresh and outreach

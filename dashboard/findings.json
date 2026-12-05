@@ -868,6 +868,731 @@
         "Canopy data is from 2018."
       ],
       "estimate": true
+    },
+    {
+      "id": "4-agree-housing_yellow_red:M1J",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Do the four lenses agree on rental homes in 'needs improvement' or worse buildings in M1J?",
+      "verdict": "4 of 4 lenses: worse",
+      "summary": "Twins worse, city worse, standard worse, trend worse (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 1,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=housing_yellow_red:M1J"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-library_size:M1M",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1M",
+      "question": "Do the four lenses agree on size of nearest library in M1M?",
+      "verdict": "3 of 4 lenses: worse",
+      "summary": "Twins worse, city worse, standard worse, trend one year only (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 2,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=library_size:M1M"
+          }
+        }
+      ],
+      "limits": [
+        "Small area (under 5,000 residents).",
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-library_size:M1E",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Do the four lenses agree on size of nearest library in M1E?",
+      "verdict": "3 of 4 lenses: worse",
+      "summary": "Twins worse, city worse, standard worse, trend one year only (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 3,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=library_size:M1E"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-311_311:M1G",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Do the four lenses agree on 311 contact centre in M1G?",
+      "verdict": "3 of 4 lenses: higher",
+      "summary": "Twins higher, city higher, standard standard exists, not measurable here, trend higher (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 4,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=311_311:M1G"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-dist_rec_centre:M1M",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1M",
+      "question": "Do the four lenses agree on distance to a recreation centre in M1M?",
+      "verdict": "3 of 4 lenses: better",
+      "summary": "Twins better, city better, standard better, trend one year only (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 5,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_rec_centre:M1M"
+          }
+        }
+      ],
+      "limits": [
+        "Small area (under 5,000 residents).",
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-crime_break_and_enter:M1H",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1H",
+      "question": "Do the four lenses agree on break and enter in M1H?",
+      "verdict": "3 of 4 lenses: better",
+      "summary": "Twins better, city better, standard no standard, trend better (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 6,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=crime_break_and_enter:M1H"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-crime_break_and_enter:M1E",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Do the four lenses agree on break and enter in M1E?",
+      "verdict": "3 of 4 lenses: better",
+      "summary": "Twins better, city better, standard no standard, trend better (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 7,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=crime_break_and_enter:M1E"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-311_municipal:M1M",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1M",
+      "question": "Do the four lenses agree on bylaw (licensing and standards) in M1M?",
+      "verdict": "3 of 4 lenses: higher",
+      "summary": "Twins higher, city higher, standard standard exists, not measurable here, trend higher (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 8,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=311_municipal:M1M"
+          }
+        }
+      ],
+      "limits": [
+        "Small area (under 5,000 residents).",
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-crime_break_and_enter:M1J",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Do the four lenses agree on break and enter in M1J?",
+      "verdict": "3 of 4 lenses: better",
+      "summary": "Twins better, city better, standard no standard, trend better (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 9,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=crime_break_and_enter:M1J"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-dist_rec_centre:M1J",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Do the four lenses agree on distance to a recreation centre in M1J?",
+      "verdict": "3 of 4 lenses: better",
+      "summary": "Twins better, city better, standard better, trend one year only (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 10,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_rec_centre:M1J"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-311_311:M1E",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Do the four lenses agree on 311 contact centre in M1E?",
+      "verdict": "3 of 4 lenses: higher",
+      "summary": "Twins higher, city higher, standard standard exists, not measurable here, trend higher (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 11,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=311_311:M1E"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-crime_auto_theft:M1M",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1M",
+      "question": "Do the four lenses agree on auto theft in M1M?",
+      "verdict": "3 of 4 lenses: worse",
+      "summary": "Twins worse, city worse, standard no standard, trend worse (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 12,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=crime_auto_theft:M1M"
+          }
+        }
+      ],
+      "limits": [
+        "Small area (under 5,000 residents).",
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-dist_rec_centre:M1G",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Do the four lenses agree on distance to a recreation centre in M1G?",
+      "verdict": "3 of 4 lenses: better",
+      "summary": "Twins better, city better, standard better, trend one year only (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 13,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_rec_centre:M1G"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-dist_rec_centre:M1E",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Do the four lenses agree on distance to a recreation centre in M1E?",
+      "verdict": "3 of 4 lenses: better",
+      "summary": "Twins better, city better, standard better, trend one year only (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 14,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_rec_centre:M1E"
+          }
+        }
+      ],
+      "limits": [
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-agree-child_care:M1M",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1M",
+      "question": "Do the four lenses agree on child care spaces per child aged 0 to 4 in M1M?",
+      "verdict": "3 of 4 lenses: worse",
+      "summary": "Twins worse, city worse, standard worse, trend one year only (estimate).",
+      "evidence": [
+        {
+          "text": "re-ranked position",
+          "value": 15,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=child_care:M1M"
+          }
+        }
+      ],
+      "limits": [
+        "Small area (under 5,000 residents).",
+        "Agreement is a count of lenses, not a weighted score."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-child_care:M1H",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1H",
+      "question": "Is M1H behind on child care spaces per child aged 0 to 4 even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 17,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=child_care:M1H"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-housing_yellow_red:M1G",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Is M1G behind on rental homes in 'needs improvement' or worse buildings even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 82,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=housing_yellow_red:M1G"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-housing_yellow_red:M1H",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1H",
+      "question": "Is M1H behind on rental homes in 'needs improvement' or worse buildings even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens neutral and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 34,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=housing_yellow_red:M1H"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-dist_library:M1G",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Is M1G behind on distance to a library even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens better (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 86,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_library:M1G"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-dist_library:M1E",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Is M1E behind on distance to a library even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens better (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 88,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_library:M1E"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-canopy_2018:M1J",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Is M1J behind on tree canopy share of land (2018 data) even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens better and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 77,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=canopy_2018:M1J"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-dist_park:M1H",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1H",
+      "question": "Is M1H behind on distance to a park even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens no standard (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 83,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_park:M1H"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-child_care:M1J",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Is M1J behind on child care spaces per child aged 0 to 4 even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens neutral and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 60,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=child_care:M1J"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-dist_library:M1M",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1M",
+      "question": "Is M1M behind on distance to a library even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens better (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 84,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=dist_library:M1M"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-housing_yellow_red:M1E",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Is M1E behind on rental homes in 'needs improvement' or worse buildings even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens neutral and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 69,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=housing_yellow_red:M1E"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-ksi_per_100km:M1G",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Is M1G behind on killed/seriously injured collisions, per km of road even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens not discriminating (goal is zero) (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 75,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=ksi_per_100km:M1G"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-library_hours:M1E",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Is M1E behind on weekly hours of nearest library even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens better (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 21,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=library_hours:M1E"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-canopy_2018:M1H",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1H",
+      "question": "Is M1H behind on tree canopy share of land (2018 data) even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens neutral and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 33,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=canopy_2018:M1H"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-walk_library:M1M",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1M",
+      "question": "Is M1M behind on walking distance to a library even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens worse and standard lens see straight-line row (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 80,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=walk_library:M1M"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "4-shared-child_care:M1G",
+      "phase": "4",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Is M1G behind on child care spaces per child aged 0 to 4 even though it matches its twins?",
+      "verdict": "shared gap (twins hide it)",
+      "summary": "Matches its twins, but city lens neutral and standard lens worse (estimate).",
+      "evidence": [
+        {
+          "text": "percentile among Toronto cells",
+          "value": 29,
+          "source": {
+            "script": "scripts/phase4_rank.py",
+            "file": "reports/phase4/ranked.csv",
+            "where": "id=child_care:M1G"
+          }
+        }
+      ],
+      "limits": [
+        "See reports/phase4/README.md for how strict each standard is city-wide."
+      ],
+      "estimate": true
     }
   ]
 }

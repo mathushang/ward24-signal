@@ -50,9 +50,9 @@ STREET_TYPES = [
 ]
 
 
-def place_requests():
+def place_requests(years=(2025, 2026)):
     """Every 311 request with a ward-by-FSA cell and, where possible, a neighbourhood."""
-    df = load_311()
+    df = load_311(years)
     df["tier"] = np.select(
         [df.street1.notna() & df.street2.notna(), df.fsa.str.match(r"^M\d[A-Z]$", na=False)],
         ["intersection", "fsa_only"], "none")

@@ -1,0 +1,16 @@
+rank,id,label,area,agreement,agreement_direction,lenses_available,lenses_disagreeing,lens_twins,lens_city,lens_standard,lens_trend,gap,percentile_among_cells,gap_vs_city_total,meets_standard,own_change,gap_twins_trend,gap_city_trend,shared_gap,verdict,residents_2021,small_area,data_quality
+31,child_care:M1H,Child care spaces per child aged 0 to 4,M1H,2,worse,2,0,neutral,worse,worse,one year only,-0.246,17.339,-0.432,0.000,,,,True,about the same (screened),21902,False,usable
+36,housing_yellow_red:M1G,Rental homes in 'needs improvement' or worse buildings,M1G,2,worse,2,0,neutral,worse,worse,neutral,0.234,81.855,0.818,0.000,-0.055,flipped,widening,True,about the same (screened),31064,False,usable
+44,housing_yellow_red:M1H,Rental homes in 'needs improvement' or worse buildings,M1H,1,mixed,2,1,neutral,neutral,worse,better,-0.532,34.274,-0.783,0.000,-0.866,flipped,widening,True,about the same (screened),21902,False,usable
+49,dist_library:M1G,Distance to a library,M1G,1,mixed,2,1,neutral,worse,better,one year only,0.516,85.887,0.444,1.000,,,,True,superseded by walking distance (Phase 3),31064,False,usable
+53,dist_library:M1E,Distance to a library,M1E,1,mixed,2,1,neutral,worse,better,one year only,0.448,87.500,0.526,1.000,,,,True,superseded by walking distance (Phase 3),33025,False,usable
+54,canopy_2018:M1J,Tree canopy share of land (2018 data),M1J,1,mixed,2,1,neutral,better,worse,one year only,0.445,77.016,0.327,0.000,,,,True,about the same,15230,False,usable
+60,dist_park:M1H,Distance to a park,M1H,1,worse,1,0,neutral,worse,no standard,one year only,0.379,83.468,0.271,,,,,True,about the same (screened),21902,False,usable
+61,child_care:M1J,Child care spaces per child aged 0 to 4,M1J,1,worse,1,0,neutral,neutral,worse,one year only,0.370,60.081,0.043,0.000,,,,True,about the same (screened),15230,False,usable
+69,dist_library:M1M,Distance to a library,M1M,1,mixed,2,1,neutral,worse,better,one year only,0.235,83.871,0.424,1.000,,,,True,superseded by walking distance (Phase 3),2257,True,usable
+72,housing_yellow_red:M1E,Rental homes in 'needs improvement' or worse buildings,M1E,1,mixed,2,1,neutral,neutral,worse,better,-0.170,68.952,-0.036,0.000,-0.491,stable,flipped,True,about the same (screened),33025,False,usable
+73,ksi_per_100km:M1G,"Killed/seriously injured collisions, per km of road",M1G,1,mixed,2,1,neutral,worse,not discriminating (goal is zero),better,0.202,75.403,0.448,,-0.464,narrowing,narrowing,True,about the same (screened),31064,False,strong
+82,library_hours:M1E,Weekly hours of nearest library,M1E,1,mixed,2,1,neutral,worse,better,one year only,-0.123,20.564,-0.074,1.000,,,,True,about the same (screened),33025,False,usable
+92,canopy_2018:M1H,Tree canopy share of land (2018 data),M1H,1,worse,1,0,neutral,neutral,worse,one year only,-0.067,32.661,-0.283,0.000,,,,True,about the same,21902,False,usable
+93,walk_library:M1M,Walking distance to a library,M1M,1,worse,1,0,neutral,worse,see straight-line row,one year only,0.065,79.839,0.306,,,,,True,about the same (screened),2257,True,usable
+96,child_care:M1G,Child care spaces per child aged 0 to 4,M1G,1,worse,1,0,neutral,neutral,worse,one year only,-0.041,28.629,-0.343,0.000,,,,True,about the same (screened),31064,False,usable
