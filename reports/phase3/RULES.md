@@ -57,4 +57,4 @@ Each verdict states the result that would move it, e.g. "a 2027 drop back to the
 
 ## Changes after seeing data
 
-(none yet)
+None to the tests or verdict rules. Two wording fixes in the dashboard builder: notes for gaps that hold with only some twin counts now say which counts, and rows already tested in Phases 1b and 1c point to those findings instead of reading "not yet tested".

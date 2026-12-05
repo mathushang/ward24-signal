@@ -1,0 +1,37 @@
+signal,year,area_rate_per_1000,twin_expected_per_1000,ratio,estimate
+M1J robbery,2014,1.182,0.853,1.386,True
+M1J robbery,2015,1.182,0.717,1.648,True
+M1J robbery,2016,0.919,0.971,0.946,True
+M1J robbery,2017,1.379,0.663,2.08,True
+M1J robbery,2018,0.722,0.64,1.128,True
+M1J robbery,2019,1.116,0.648,1.724,True
+M1J robbery,2020,1.051,0.557,1.885,True
+M1J robbery,2021,0.328,0.503,0.652,True
+M1J robbery,2022,0.328,0.516,0.636,True
+M1J robbery,2023,0.854,0.614,1.39,True
+M1J robbery,2024,0.591,0.598,0.988,True
+M1J robbery,2025,0.919,0.494,1.86,True
+M1G robbery,2014,1.61,1.333,1.208,True
+M1G robbery,2015,1.867,1.253,1.49,True
+M1G robbery,2016,1.352,1.232,1.098,True
+M1G robbery,2017,2.221,1.31,1.696,True
+M1G robbery,2018,1.416,0.978,1.448,True
+M1G robbery,2019,1.288,0.937,1.375,True
+M1G robbery,2020,0.934,0.77,1.213,True
+M1G robbery,2021,0.644,0.628,1.025,True
+M1G robbery,2022,0.805,0.678,1.188,True
+M1G robbery,2023,0.74,0.884,0.838,True
+M1G robbery,2024,0.901,0.905,0.996,True
+M1G robbery,2025,0.773,0.651,1.187,True
+M1J auto theft,2014,1.182,0.921,1.284,True
+M1J auto theft,2015,0.919,0.923,0.996,True
+M1J auto theft,2016,0.46,0.845,0.544,True
+M1J auto theft,2017,1.576,0.864,1.824,True
+M1J auto theft,2018,1.116,1.161,0.962,True
+M1J auto theft,2019,0.591,1.239,0.477,True
+M1J auto theft,2020,1.313,1.556,0.844,True
+M1J auto theft,2021,0.919,1.627,0.565,True
+M1J auto theft,2022,1.379,2.389,0.577,True
+M1J auto theft,2023,2.232,3.212,0.695,True
+M1J auto theft,2024,2.626,2.436,1.078,True
+M1J auto theft,2025,2.232,1.837,1.215,True

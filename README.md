@@ -20,6 +20,8 @@ python scripts/phase1b_explain.py     # Phase 1b: what explains the gaps
 python scripts/phase1c_test.py        # Phase 1c: stress test of the M1J lead
 python scripts/phase2_scan.py         # Phase 2: ward-wide scan
 python scripts/phase2_chart.py        # Phase 2 scorecard figure
+python scripts/phase3_test.py         # Phase 3: test top signals (needs 2018 canopy zip, see reports/phase3)
+python scripts/build_dashboard.py     # dashboard/*.json
 ```
 
 ## Status
@@ -29,6 +31,7 @@ python scripts/phase2_chart.py        # Phase 2 scorecard figure
 - [x] Phase 1b: M1E gap mostly explained by its mix of places (likely fewer problems); M1J likely under-reporting in rental buildings (estimate, not yet checked in person). See `reports/phase1b/README.md`.
 - [x] Phase 1c: stress test. M1J buildings are weak and worsening, but residents report them (1.7x twins on property standards, estimate): not silent need. M1J overall: can't tell yet. See `reports/phase1c/README.md`.
 - [x] Phase 2: ward-wide scan across road safety, crime, housing, 311, environment, access and capital. M1J carries the most and largest gaps (rental-building condition, robbery, low 311 use); M1E has about half the expected serious collisions (estimates). See `reports/phase2/README.md`.
+- [x] Phase 3: tested the top Phase 2 signals. M1G robbery is a solid gap; M1J robbery and auto theft are real but localised; M1E library access is real but modest (M1G's was an artefact of straight-line distance); M1E and M1G have far more tree canopy than similar places (2018 data). Dashboard data in `dashboard/`. See `reports/phase3/README.md`.
 - [ ] Phase 2b: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
 - [ ] Phase 4: monthly refresh and outreach

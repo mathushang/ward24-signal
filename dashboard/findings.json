@@ -1,0 +1,873 @@
+{
+  "meta": {
+    "generated": "2026-12-05",
+    "estimate": true,
+    "note": "All values are estimates. Built by scripts/build_dashboard.py from reports/.",
+    "areas": [
+      "M1E",
+      "M1G",
+      "M1H",
+      "M1J",
+      "M1M"
+    ]
+  },
+  "rows": [
+    {
+      "id": "1b-M1E-low-311",
+      "phase": "1b",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Does M1E report less to 311 than similar places?",
+      "verdict": "likely fewer problems",
+      "summary": "The low 311 rate mostly disappears when each part of M1E is compared with places like it.",
+      "evidence": [
+        {
+          "text": "Actual vs part-by-part expected 311 rate per 1,000 a year",
+          "value": 166.0,
+          "expected": 175.6,
+          "source": {
+            "script": "scripts/phase1b_explain.py",
+            "file": "reports/phase1b/metrics.json",
+            "where": "blend_test.24-M1E"
+          }
+        }
+      ],
+      "limits": [
+        "87% of requests carry only a postal code and cannot be split inside M1E."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "1b-1c-M1J-buildings",
+      "phase": "1b, revised 1c",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Are M1J renters under-reporting building problems?",
+      "verdict": "not under-reporting: residents report, problems persist",
+      "summary": "M1J's apartment buildings score in the City's 'needs improvement' band and most declined, but property-standards complaints run above similar places.",
+      "evidence": [
+        {
+          "text": "Units in 'needs improvement' buildings",
+          "value": 990,
+          "source": {
+            "script": "scripts/phase1c_test.py",
+            "file": "reports/phase1c/metrics.json",
+            "where": "m1j_summary"
+          }
+        },
+        {
+          "text": "Property-standards 311 position vs twins",
+          "value": "above twins",
+          "source": {
+            "script": "scripts/phase1c_test.py",
+            "file": "reports/phase1c/matched_311.csv"
+          }
+        }
+      ],
+      "limits": [
+        "Rests on 5 buildings.",
+        "311 cannot be tied to a building."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "1b-M1J-low-311",
+      "phase": "1b, revised 1c",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Why does M1J file fewer 311 requests than similar places?",
+      "verdict": "can't tell yet",
+      "summary": "Roads: likely fewer problems (fewer collisions). Buildings: residents do report. Water and sewers: no independent check.",
+      "evidence": [
+        {
+          "text": "Actual vs part-by-part expected 311 rate per 1,000 a year",
+          "value": 103.1,
+          "expected": 155.9,
+          "source": {
+            "script": "scripts/phase1b_explain.py",
+            "file": "reports/phase1b/metrics.json",
+            "where": "blend_test.24-M1J"
+          }
+        }
+      ],
+      "limits": [
+        "No open data measures water and sewer problems apart from 311."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "1c-M1G-roads",
+      "phase": "1c",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Does M1G under-report road problems?",
+      "verdict": "likely not: heavy traffic, not quiet residents",
+      "summary": "M1G has about twice the collisions per km of road of similar places and already files more road requests per km.",
+      "evidence": [
+        {
+          "text": "share of collisions within 100m of highway",
+          "value": 0.011,
+          "expected": 0.005,
+          "source": {
+            "script": "scripts/phase1c_test.py",
+            "file": "reports/phase1c/metrics.json",
+            "where": "m1g_roads.share_of_collisions_within_100m_of_highway"
+          }
+        },
+        {
+          "text": "road 311 per 100 collisions excluding highway",
+          "value": 155.914,
+          "expected": 270.147,
+          "source": {
+            "script": "scripts/phase1c_test.py",
+            "file": "reports/phase1c/metrics.json",
+            "where": "m1g_roads.road_311_per_100_collisions_excluding_highway"
+          }
+        },
+        {
+          "text": "road 311 per 10km road yr",
+          "value": 214.755,
+          "expected": 199.745,
+          "source": {
+            "script": "scripts/phase1c_test.py",
+            "file": "reports/phase1c/metrics.json",
+            "where": "m1g_roads.road_311_per_10km_road_yr"
+          }
+        },
+        {
+          "text": "collisions excluding highway per 10km road yr",
+          "value": 137.74,
+          "expected": 68.441,
+          "source": {
+            "script": "scripts/phase1c_test.py",
+            "file": "reports/phase1c/metrics.json",
+            "where": "m1g_roads.collisions_excluding_highway_per_10km_road_yr"
+          }
+        }
+      ],
+      "limits": [
+        "Concentration of collisions was not compared with twins."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "1c-M1H-buildings",
+      "phase": "1c",
+      "date": "2026-12-05",
+      "area": "M1H",
+      "question": "Does M1H under-report building problems?",
+      "verdict": "likely not",
+      "summary": "Three of four flagged buildings are in the City's green band; complaints are in line with similar places.",
+      "evidence": [
+        {
+          "text": "Buildings checked",
+          "value": 4,
+          "source": {
+            "script": "scripts/phase1c_test.py",
+            "file": "reports/phase1c/metrics.json",
+            "where": "buildings.M1H"
+          }
+        }
+      ],
+      "limits": [
+        "RentSafeTO covers common areas, not units."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "3-M1J-robbery",
+      "phase": "3",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Is M1J's robbery rate really above similar places?",
+      "verdict": "real but small",
+      "summary": "24 reported in 21 months vs about 12.4 expected; trend flat; same side of twins in 67% of years; localised (estimate).",
+      "evidence": [
+        {
+          "text": "observed",
+          "value": 24,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.observed"
+          }
+        },
+        {
+          "text": "expected",
+          "value": 12.4,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.expected"
+          }
+        },
+        {
+          "text": "gap",
+          "value": 0.935,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.gap"
+          }
+        },
+        {
+          "text": "poisson p",
+          "value": 0.0022,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.poisson_p"
+          }
+        },
+        {
+          "text": "ten year gap",
+          "value": 0.373,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.ten_year_gap"
+          }
+        },
+        {
+          "text": "ten year poisson p",
+          "value": 0.0004,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.ten_year_poisson_p"
+          }
+        },
+        {
+          "text": "years same side share",
+          "value": 0.67,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.years_same_side_share"
+          }
+        },
+        {
+          "text": "trend",
+          "value": "flat",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.trend"
+          }
+        },
+        {
+          "text": "top1 share",
+          "value": 0.292,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.top1_share"
+          }
+        },
+        {
+          "text": "twin median top1 share",
+          "value": 0.182,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.twin_median_top1_share"
+          }
+        },
+        {
+          "text": "localised",
+          "value": true,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J robbery.localised"
+          }
+        }
+      ],
+      "limits": [
+        "Police move locations to the nearest intersection.",
+        "2021 population used for every year."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "3-M1G-robbery",
+      "phase": "3",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Is M1G's robbery rate really above similar places?",
+      "verdict": "solid gap",
+      "summary": "51 reported in 21 months vs about 37.6 expected; trend falling; same side of twins in 83% of years; not localised (estimate).",
+      "evidence": [
+        {
+          "text": "observed",
+          "value": 51,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.observed"
+          }
+        },
+        {
+          "text": "expected",
+          "value": 37.6,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.expected"
+          }
+        },
+        {
+          "text": "gap",
+          "value": 0.357,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.gap"
+          }
+        },
+        {
+          "text": "poisson p",
+          "value": 0.0213,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.poisson_p"
+          }
+        },
+        {
+          "text": "ten year gap",
+          "value": 0.195,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.ten_year_gap"
+          }
+        },
+        {
+          "text": "ten year poisson p",
+          "value": 0.0007,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.ten_year_poisson_p"
+          }
+        },
+        {
+          "text": "years same side share",
+          "value": 0.83,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.years_same_side_share"
+          }
+        },
+        {
+          "text": "trend",
+          "value": "falling",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.trend"
+          }
+        },
+        {
+          "text": "top1 share",
+          "value": 0.098,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.top1_share"
+          }
+        },
+        {
+          "text": "twin median top1 share",
+          "value": 0.187,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.twin_median_top1_share"
+          }
+        },
+        {
+          "text": "localised",
+          "value": false,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1G robbery.localised"
+          }
+        }
+      ],
+      "limits": [
+        "Police move locations to the nearest intersection.",
+        "2021 population used for every year."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "3-M1J-auto-theft",
+      "phase": "3",
+      "date": "2026-12-05",
+      "area": "M1J",
+      "question": "Is M1J's auto theft rate really above similar places?",
+      "verdict": "real but small",
+      "summary": "70 reported in 21 months vs about 46.8 expected; trend flat; same side of twins in 33% of years; localised (estimate).",
+      "evidence": [
+        {
+          "text": "observed",
+          "value": 70,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.observed"
+          }
+        },
+        {
+          "text": "expected",
+          "value": 46.8,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.expected"
+          }
+        },
+        {
+          "text": "gap",
+          "value": 0.495,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.gap"
+          }
+        },
+        {
+          "text": "poisson p",
+          "value": 0.0009,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.poisson_p"
+          }
+        },
+        {
+          "text": "ten year gap",
+          "value": -0.167,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.ten_year_gap"
+          }
+        },
+        {
+          "text": "ten year poisson p",
+          "value": 0.9976,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.ten_year_poisson_p"
+          }
+        },
+        {
+          "text": "years same side share",
+          "value": 0.33,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.years_same_side_share"
+          }
+        },
+        {
+          "text": "trend",
+          "value": "flat",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.trend"
+          }
+        },
+        {
+          "text": "top1 share",
+          "value": 0.214,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.top1_share"
+          }
+        },
+        {
+          "text": "twin median top1 share",
+          "value": 0.102,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.twin_median_top1_share"
+          }
+        },
+        {
+          "text": "localised",
+          "value": true,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "crime.M1J auto theft.localised"
+          }
+        }
+      ],
+      "limits": [
+        "Police move locations to the nearest intersection.",
+        "2021 population used for every year."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "3-M1E-library",
+      "phase": "3",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Is M1E farther from a library than similar places?",
+      "verdict": "real but small",
+      "summary": "Walking distance 2.26 km vs about 1.74 km for similar places; about 26,500 residents live more than 1.5 km walk away (estimate).",
+      "evidence": [
+        {
+          "text": "walk km",
+          "value": 2.26,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.walk_km"
+          }
+        },
+        {
+          "text": "walk expected",
+          "value": 1.74,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.walk_expected"
+          }
+        },
+        {
+          "text": "walk gap",
+          "value": 0.299,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.walk_gap"
+          }
+        },
+        {
+          "text": "walk position",
+          "value": "above range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.walk_position"
+          }
+        },
+        {
+          "text": "hours",
+          "value": 54.8,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.hours"
+          }
+        },
+        {
+          "text": "hours expected",
+          "value": 62.5,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.hours_expected"
+          }
+        },
+        {
+          "text": "hours position",
+          "value": "below range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.hours_position"
+          }
+        },
+        {
+          "text": "sqft",
+          "value": 8390,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.sqft"
+          }
+        },
+        {
+          "text": "sqft expected",
+          "value": 15014,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.sqft_expected"
+          }
+        },
+        {
+          "text": "sqft position",
+          "value": "below range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.sqft_position"
+          }
+        },
+        {
+          "text": "residents beyond 1 5km",
+          "value": 26500,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1E.residents_beyond_1_5km"
+          }
+        }
+      ],
+      "limits": [
+        "Transit travel time not measured.",
+        "Walking uses the street and trail network, not building entrances."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "3-M1G-library",
+      "phase": "3",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Is M1G farther from a library than similar places?",
+      "verdict": "likely chance or data artefact",
+      "summary": "Walking distance 1.98 km vs about 1.7 km for similar places; about 22,600 residents live more than 1.5 km walk away (estimate).",
+      "evidence": [
+        {
+          "text": "walk km",
+          "value": 1.98,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.walk_km"
+          }
+        },
+        {
+          "text": "walk expected",
+          "value": 1.7,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.walk_expected"
+          }
+        },
+        {
+          "text": "walk gap",
+          "value": 0.17,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.walk_gap"
+          }
+        },
+        {
+          "text": "walk position",
+          "value": "in range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.walk_position"
+          }
+        },
+        {
+          "text": "hours",
+          "value": 69.4,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.hours"
+          }
+        },
+        {
+          "text": "hours expected",
+          "value": 64.5,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.hours_expected"
+          }
+        },
+        {
+          "text": "hours position",
+          "value": "in range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.hours_position"
+          }
+        },
+        {
+          "text": "sqft",
+          "value": 26640,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.sqft"
+          }
+        },
+        {
+          "text": "sqft expected",
+          "value": 15697,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.sqft_expected"
+          }
+        },
+        {
+          "text": "sqft position",
+          "value": "in range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.sqft_position"
+          }
+        },
+        {
+          "text": "residents beyond 1 5km",
+          "value": 22600,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "library.M1G.residents_beyond_1_5km"
+          }
+        }
+      ],
+      "limits": [
+        "Transit travel time not measured.",
+        "Walking uses the street and trail network, not building entrances."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "3-M1E-canopy",
+      "phase": "3",
+      "date": "2026-12-05",
+      "area": "M1E",
+      "question": "Does M1E have more or less tree canopy than similar places?",
+      "verdict": "solid gap",
+      "summary": "Canopy 36% of land vs about 24% for similar places, 2018 data (estimate).",
+      "evidence": [
+        {
+          "text": "canopy_share",
+          "value": 0.363,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1E.canopy_share"
+          }
+        },
+        {
+          "text": "expected",
+          "value": 0.245,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1E.expected"
+          }
+        },
+        {
+          "text": "gap",
+          "value": 0.481,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1E.gap"
+          }
+        },
+        {
+          "text": "position",
+          "value": "above range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1E.position"
+          }
+        },
+        {
+          "text": "robust",
+          "value": true,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1E.robust"
+          }
+        }
+      ],
+      "limits": [
+        "Canopy data is from 2018."
+      ],
+      "estimate": true
+    },
+    {
+      "id": "3-M1G-canopy",
+      "phase": "3",
+      "date": "2026-12-05",
+      "area": "M1G",
+      "question": "Does M1G have more or less tree canopy than similar places?",
+      "verdict": "solid gap",
+      "summary": "Canopy 35% of land vs about 23% for similar places, 2018 data (estimate).",
+      "evidence": [
+        {
+          "text": "canopy_share",
+          "value": 0.35,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1G.canopy_share"
+          }
+        },
+        {
+          "text": "expected",
+          "value": 0.23,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1G.expected"
+          }
+        },
+        {
+          "text": "gap",
+          "value": 0.524,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1G.gap"
+          }
+        },
+        {
+          "text": "position",
+          "value": "above range",
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1G.position"
+          }
+        },
+        {
+          "text": "robust",
+          "value": true,
+          "source": {
+            "script": "scripts/phase3_test.py",
+            "file": "reports/phase3/metrics.json",
+            "where": "canopy.areas.M1G.robust"
+          }
+        }
+      ],
+      "limits": [
+        "Canopy data is from 2018."
+      ],
+      "estimate": true
+    }
+  ]
+}

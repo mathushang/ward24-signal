@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "generated": "2026-12-05",
+    "estimate": true,
+    "note": "All values are estimates. Built by scripts/build_dashboard.py from reports/.",
+    "areas": [
+      "M1E",
+      "M1G",
+      "M1H",
+      "M1J",
+      "M1M"
+    ]
+  },
+  "rows": [
+    {
+      "domain": "Transit",
+      "status": "none",
+      "detail": "TTC delay logs are per route and incident with no trips or riders to divide by; a route serves many areas. Transit travel time to libraries was not modelled.",
+      "source": "reports/phase2/README.md, reports/phase3/README.md"
+    },
+    {
+      "domain": "311 time to resolve",
+      "status": "none",
+      "detail": "311 open data has a status but no closing date.",
+      "source": "reports/phase2/README.md"
+    },
+    {
+      "domain": "Heat vulnerability",
+      "status": "none",
+      "detail": "No public heat-vulnerability dataset found on Toronto Open Data.",
+      "source": "reports/phase2/README.md"
+    },
+    {
+      "domain": "Basement flooding outcomes",
+      "status": "none usable",
+      "detail": "Ward-level only, mixes 44-ward and 25-ward boundaries, ends June 2023.",
+      "source": "reports/phase2/README.md"
+    },
+    {
+      "domain": "Tree canopy currency",
+      "status": "usable but dated",
+      "detail": "Processed in Phase 3 from the 2018 Land Cover study; about 8 years old.",
+      "source": "reports/phase3/README.md"
+    },
+    {
+      "domain": "City investment detail",
+      "status": "weak",
+      "detail": "Only about 13% of capital plan dollars are tagged to one ward.",
+      "source": "reports/phase2/metrics.json"
+    },
+    {
+      "domain": "311 location",
+      "status": "limit",
+      "detail": "87% of Ward 24 requests carry only a 3-character postal code, so nothing finer than postal area can be said for most request types.",
+      "source": "reports/phase0/README.md"
+    },
+    {
+      "domain": "Inside apartment units",
+      "status": "none",
+      "detail": "RentSafeTO evaluates common areas and systems, not units.",
+      "source": "reports/phase1c/README.md"
+    },
+    {
+      "domain": "Population since 2021",
+      "status": "limit",
+      "detail": "All rates use 2021 Census residents; areas that grew since will look busier than they are.",
+      "source": "reports/phase1/README.md"
+    }
+  ]
+}

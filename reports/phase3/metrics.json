@@ -1,0 +1,289 @@
+{
+  "note": "All values are ESTIMATES. Rules: reports/phase3/RULES.md.",
+  "crime": {
+    "M1J robbery": {
+      "window": [
+        "2025-01-01",
+        "2026-09-30"
+      ],
+      "months": 21,
+      "observed": 24,
+      "expected": 12.4,
+      "gap": 0.935,
+      "robust_phase2_method": true,
+      "poisson_p": 0.0022,
+      "ten_year_observed": 125,
+      "ten_year_expected": 91.1,
+      "ten_year_gap": 0.373,
+      "ten_year_poisson_p": 0.0004,
+      "years_same_side_share": 0.67,
+      "ratio_2014_2019": 1.49,
+      "ratio_2020_2025": 1.24,
+      "trend": "flat",
+      "top1_share": 0.292,
+      "top3_share": 0.458,
+      "twin_median_top1_share": 0.182,
+      "twin_median_top3_share": 0.429,
+      "rate_without_busiest_point": 0.638,
+      "twin_range": [
+        0.304,
+        0.778
+      ],
+      "localised": true,
+      "premises_mix": {
+        "Outside": 0.625,
+        "Commercial": 0.125,
+        "Apartment": 0.125,
+        "Educational": 0.083,
+        "House": 0.042
+      },
+      "premises_mix_twins": {
+        "Outside": 0.472,
+        "Commercial": 0.255,
+        "Apartment": 0.097,
+        "House": 0.09,
+        "Other": 0.032,
+        "Transit": 0.029,
+        "Educational": 0.025
+      },
+      "verdict": "real but small"
+    },
+    "M1G robbery": {
+      "window": [
+        "2025-01-01",
+        "2026-09-30"
+      ],
+      "months": 21,
+      "observed": 51,
+      "expected": 37.6,
+      "gap": 0.357,
+      "robust_phase2_method": true,
+      "poisson_p": 0.0213,
+      "ten_year_observed": 344,
+      "ten_year_expected": 287.9,
+      "ten_year_gap": 0.195,
+      "ten_year_poisson_p": 0.0007,
+      "years_same_side_share": 0.83,
+      "ratio_2014_2019": 1.39,
+      "ratio_2020_2025": 1.07,
+      "trend": "falling",
+      "top1_share": 0.098,
+      "top3_share": 0.255,
+      "twin_median_top1_share": 0.187,
+      "twin_median_top3_share": 0.368,
+      "rate_without_busiest_point": 0.846,
+      "twin_range": [
+        0.411,
+        0.845
+      ],
+      "localised": false,
+      "premises_mix": {
+        "Outside": 0.51,
+        "Commercial": 0.275,
+        "Apartment": 0.078,
+        "Educational": 0.059,
+        "House": 0.039,
+        "Transit": 0.02,
+        "Other": 0.02
+      },
+      "premises_mix_twins": {
+        "Outside": 0.49,
+        "Commercial": 0.254,
+        "Apartment": 0.13,
+        "House": 0.059,
+        "Other": 0.024,
+        "Educational": 0.023,
+        "Transit": 0.02
+      },
+      "verdict": "solid gap"
+    },
+    "M1J auto theft": {
+      "window": [
+        "2025-01-01",
+        "2026-09-30"
+      ],
+      "months": 21,
+      "observed": 70,
+      "expected": 46.8,
+      "gap": 0.495,
+      "robust_phase2_method": true,
+      "poisson_p": 0.0009,
+      "ten_year_observed": 220,
+      "ten_year_expected": 264.2,
+      "ten_year_gap": -0.167,
+      "ten_year_poisson_p": 0.9976,
+      "years_same_side_share": 0.33,
+      "ratio_2014_2019": 1.01,
+      "ratio_2020_2025": 0.83,
+      "trend": "flat",
+      "top1_share": 0.214,
+      "top3_share": 0.514,
+      "twin_median_top1_share": 0.102,
+      "twin_median_top3_share": 0.243,
+      "rate_without_busiest_point": 2.064,
+      "twin_range": [
+        1.187,
+        2.264
+      ],
+      "localised": true,
+      "premises_mix": {
+        "Outside": 0.643,
+        "Apartment": 0.229,
+        "House": 0.114,
+        "Other": 0.014
+      },
+      "premises_mix_twins": {
+        "Outside": 0.572,
+        "House": 0.262,
+        "Commercial": 0.079,
+        "Apartment": 0.05,
+        "Other": 0.028,
+        "Transit": 0.007,
+        "Educational": 0.002
+      },
+      "verdict": "real but small"
+    }
+  },
+  "library": {
+    "M1E": {
+      "walk_km": 2.26,
+      "walk_expected": 1.74,
+      "walk_gap": 0.299,
+      "walk_position": "above range",
+      "walk_robust": false,
+      "hours": 54.8,
+      "hours_expected": 62.5,
+      "hours_position": "below range",
+      "sqft": 8390,
+      "sqft_expected": 15014,
+      "sqft_position": "below range",
+      "residents_beyond_1_5km": 26500,
+      "parts": [
+        {
+          "nbhd": "Guildwood",
+          "residents": 7800.0,
+          "beyond_1_5km_walk": 1300.0,
+          "share_beyond": 0.17,
+          "estimate": true
+        },
+        {
+          "nbhd": "Morningside",
+          "residents": 11800.0,
+          "beyond_1_5km_walk": 11800.0,
+          "share_beyond": 1.0,
+          "estimate": true
+        },
+        {
+          "nbhd": "West Hill",
+          "residents": 13400.0,
+          "beyond_1_5km_walk": 13400.0,
+          "share_beyond": 1.0,
+          "estimate": true
+        }
+      ],
+      "verdict": "real but small"
+    },
+    "M1G": {
+      "walk_km": 1.98,
+      "walk_expected": 1.7,
+      "walk_gap": 0.17,
+      "walk_position": "in range",
+      "walk_robust": false,
+      "hours": 69.4,
+      "hours_expected": 64.5,
+      "hours_position": "in range",
+      "sqft": 26640,
+      "sqft_expected": 15697,
+      "sqft_position": "in range",
+      "residents_beyond_1_5km": 22600,
+      "parts": [
+        {
+          "nbhd": "Golfdale-Cedarbrae-Woburn",
+          "residents": 20000.0,
+          "beyond_1_5km_walk": 11500.0,
+          "share_beyond": 0.58,
+          "estimate": true
+        },
+        {
+          "nbhd": "Morningside",
+          "residents": 5900.0,
+          "beyond_1_5km_walk": 5900.0,
+          "share_beyond": 1.0,
+          "estimate": true
+        },
+        {
+          "nbhd": "Woburn North",
+          "residents": 5200.0,
+          "beyond_1_5km_walk": 5200.0,
+          "share_beyond": 1.0,
+          "estimate": true
+        }
+      ],
+      "verdict": "likely chance or data artefact"
+    }
+  },
+  "library_network": {
+    "walk_classes": [
+      "Local",
+      "Collector",
+      "Minor Arterial",
+      "Major Arterial",
+      "Laneway",
+      "Walkway",
+      "Trail",
+      "Access Road"
+    ],
+    "branches": 100
+  },
+  "canopy": {
+    "data_year": 2018,
+    "city_canopy_share": 0.262,
+    "areas": {
+      "M1E": {
+        "canopy_share": 0.363,
+        "expected": 0.245,
+        "gap": 0.481,
+        "position": "above range",
+        "robust": true,
+        "verdict": "solid gap",
+        "direction": "better"
+      },
+      "M1G": {
+        "canopy_share": 0.35,
+        "expected": 0.23,
+        "gap": 0.524,
+        "position": "above range",
+        "robust": true,
+        "verdict": "solid gap",
+        "direction": "better"
+      },
+      "M1H": {
+        "canopy_share": 0.188,
+        "expected": 0.201,
+        "gap": -0.067,
+        "position": "in range",
+        "robust": false,
+        "verdict": "about the same",
+        "direction": "about the same"
+      },
+      "M1J": {
+        "canopy_share": 0.348,
+        "expected": 0.241,
+        "gap": 0.445,
+        "position": "above range",
+        "robust": false,
+        "verdict": "about the same",
+        "direction": "about the same"
+      },
+      "M1M": {
+        "canopy_share": 0.429,
+        "expected": 0.355,
+        "gap": 0.21,
+        "position": "in range",
+        "robust": false,
+        "verdict": "about the same",
+        "direction": "about the same"
+      }
+    }
+  }
+}
