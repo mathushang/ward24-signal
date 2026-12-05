@@ -1,7 +1,7 @@
 {
   "meta": {
     "type": "editorial",
-    "note": "Written by the project volunteer, not computed. Headline picks follow lens agreement from scorecard.json. Every number is a placeholder filled at page load from scorecard.json or findings.json, so each figure traces to its script. 'Who owns it' cites a source. 'Questions the office could ask' are a resident's suggestions, not data, and are phrased as questions or options, never instructions.",
+    "note": "Written by the project volunteer, not computed. Headline picks follow lens agreement from scorecard.json. Every number is a placeholder filled at page load from scorecard.json or findings.json, so each figure traces to its script. 'Who owns it' cites a source. 'Questions the office could ask' are a resident's suggestions, not data, and are phrased as questions or options, never instructions. The 'story' block holds the dashboard's primary question, short labels and one data-grounded question per section; those questions point at what the data shows but cannot explain, never at an action.",
     "edited": "2026-12-05",
     "placeholders": "{{sc:ROW_ID:field.path|fmt}} reads dashboard/scorecard.json; {{f:FINDING_ID:evidence_key|fmt}} reads dashboard/findings.json (evidence_key is the evidence text with spaces as underscores, or ev0, ev1...). fmt: int, inv (100 minus a percentile), pct, pctabs, r0 (whole number), r1 (one decimal), d1, d2, km, sqft. {{ratio:ROW_ID}} gives plain words for value/expected, e.g. 'about half'. Plain rounding is used in headline and finding text; full precision is shown only in the evidence panel."
   },
@@ -372,7 +372,7 @@
     },
     "S3": {
       "title": "M1E and M1G have far more tree canopy than similar places (2018 data)",
-      "short": "About {{sc:canopy_2018:M1E:value|pct}} canopy in M1E and {{sc:canopy_2018:M1G:value|pct}} in M1G, against about {{sc:canopy_2018:M1E:expected|pct}} and {{sc:canopy_2018:M1G:expected|pct}} for similar places.",
+      "short": "About {{sc:canopy_2018:M1E:value|share}} canopy in M1E and {{sc:canopy_2018:M1G:value|share}} in M1G, against about {{sc:canopy_2018:M1E:expected|share}} and {{sc:canopy_2018:M1G:expected|share}} for similar places.",
       "status": "better",
       "area": "M1E, M1G",
       "rows": [
@@ -468,7 +468,7 @@
     },
     "G3": {
       "title": "M1G: serious-injury collisions per km of road are high for Toronto",
-      "short": "M1G matches similar places, but is at the edge of the city's worst quarter, about {{sc:ksi_per_100km:M1G:lenses.city.gap_vs_city_total|pct}} against the city rate. The gap is narrowing.",
+      "short": "M1G matches similar places, but is at the edge of the city's worst quarter, about {{sc:ksi_per_100km:M1G:lenses.city.gap_vs_city_total|pctabs}} above the city rate. The gap is narrowing.",
       "status": "shared",
       "area": "M1G",
       "rows": [
@@ -589,5 +589,19 @@
     "Official standards": "Some City targets are missed by most of Toronto (for example 40% tree canopy), so missing them is not a Ward 24 problem in particular.",
     "Trends": "Only crime, collisions, 311 and building scores have more than one year of data. Everything else is a single snapshot.",
     "Population since 2021": "All rates use the 2021 Census. Areas that have grown since then look busier than they really are."
+  },
+  "story": {
+    "primary_question": "Where does Ward 24 fall behind places like it, and why?",
+    "reader": "A councillor's office and curious residents.",
+    "short_labels": {
+      "P1": "M1J rental buildings",
+      "P2": "the M1E library branch"
+    },
+    "section_questions": {
+      "problems": "Why did M1J's share of rental homes in 'needs improvement' buildings rise so sharply between evaluation cycles, while its residents report building problems more often than similar places?",
+      "watch": "Why did robbery in M1G and M1J rise in 2025 and 2026, after a long decline in both areas?",
+      "strengths": "What keeps break-ins in M1E, M1H and M1J below similar places, while robbery in M1G and M1J runs above them?",
+      "shared": "Why does M1H trail most of Toronto on child care spaces and distance to a park, when it matches places with similar residents?"
+    }
   }
 }

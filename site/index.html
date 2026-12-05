@@ -4,117 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ward 24 Signal</title>
-  <meta name="description" content="An independent, volunteer-built look at how Ward 24 (Scarborough-Guildwood) compares with similar parts of Toronto, built on public data.">
+  <meta name="description" content="An independent, volunteer-built look at where Ward 24 (Scarborough-Guildwood) falls behind places like it, and why. Built on public data.">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
+  <div class="band">
     <div class="wrap">
-      <p class="eyebrow">Ward 24 Signal · Scarborough-Guildwood</p>
-      <h1>How Ward 24 compares with places like it</h1>
-      <p class="lede">An independent look at public data for the five postal areas in Ward 24. Every figure is an estimate unless marked otherwise.</p>
-      <nav class="jump" aria-label="Sections">
-        <a href="#headline">Key findings</a>
-        <a href="#scorecard">Scorecard</a>
-        <a href="#findings">All findings</a>
-        <a href="#questions">Questions for staff</a>
-        <a href="#limits">What we can't see</a>
-        <a href="#how">How this works</a>
-      </nav>
+      <header class="glass">
+        <div class="title-row">
+          <h1>Ward 24 Signal</h1>
+          <p class="meta" id="meta-line">Scarborough-Guildwood</p>
+        </div>
+        <nav class="tabs" aria-label="Sections">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#problems">Clear gaps</a>
+          <a href="#watch">Watch</a>
+          <a href="#strengths">Strengths</a>
+          <a href="#shared">Hidden gaps</a>
+          <a href="#scorecard">Scorecard</a>
+        </nav>
+      </header>
+
+      <section id="overview" class="verdict" aria-labelledby="verdict-h">
+        <p class="question" id="primary-q"></p>
+        <h2 id="verdict-h"></h2>
+        <p class="support" id="verdict-support"></p>
+        <div class="mix" id="mix" role="img"></div>
+      </section>
+
+      <div class="status" id="status" aria-label="Status"></div>
     </div>
-  </header>
+  </div>
 
   <main class="wrap">
-    <section id="headline" aria-labelledby="h-headline">
-      <div class="section-head">
-        <h2 id="h-headline">Key findings</h2>
-        <p class="hint">Ranked by how many of four independent checks agree.</p>
-      </div>
-      <div id="headline-cards" class="cards4"></div>
+    <section class="drivers" aria-label="What sits behind the verdict">
+      <div class="driver-grid" id="drivers"></div>
     </section>
+    <div id="sections"></div>
 
-    <section id="scorecard" aria-labelledby="h-scorecard">
-      <div class="section-head">
-        <h2 id="h-scorecard">Scorecard</h2>
-        <p class="hint">Each cell compares one Ward 24 area with Toronto. Tap a cell for the evidence.</p>
+    <section id="scorecard" class="sec" aria-labelledby="h-scorecard">
+      <div class="sec-head">
+        <h2 id="h-scorecard">Every measure, every area</h2>
+        <p class="sum">The full scorecard behind the story. Tap a cell to see all four checks.</p>
       </div>
       <div class="score-layout">
-        <div class="card map-card">
+        <article class="card map-card">
+          <h3 class="card-h">Five postal areas</h3>
+          <p class="card-s">Tap an area to show only its column.</p>
           <div id="map" role="img" aria-label="Map of the five Ward 24 postal areas. Select an area to filter the scorecard."></div>
-          <div id="map-areas" class="area-buttons" role="group" aria-label="Filter by area"></div>
-          <p class="small muted">Outlines: ward-by-postal-area pieces of Ward 24. Grey lines: main roads.</p>
-        </div>
-        <div class="card grid-card">
+          <div id="map-areas" class="seg" role="group" aria-label="Filter by area"></div>
+        </article>
+        <article class="card grid-card">
           <div class="grid-tools">
-            <span id="filter-label" class="small"></span>
+            <span id="filter-label" class="label"></span>
             <button id="show-all" class="link-btn" hidden>Show all areas</button>
           </div>
-          <div class="legend small">
-            <span><i class="sw worse"></i>Worse</span>
-            <span><i class="sw similar"></i>Similar or mixed</span>
-            <span><i class="sw better"></i>Better</span>
-            <span><i class="sw neutral"></i>Higher or lower (311, not good or bad)</span>
-            <span class="lens-key"><b>Dots:</b> twins · city · standard · trend</span>
+          <div class="legend">
+            <span><i class="sw bad"></i>Worse</span>
+            <span><i class="sw flat"></i>Similar or mixed</span>
+            <span><i class="sw good"></i>Better</span>
+            <span><i class="sw neutral"></i>311: more or fewer requests</span>
           </div>
-          <p class="small muted">A cell is coloured when at least 2 of the 4 checks agree.</p>
+          <p class="label">A cell is coloured when at least 2 of 4 checks agree. Dots: similar places, Toronto, official standard, trend.</p>
           <div class="grid-scroll"><table id="grid" class="grid"></table></div>
-        </div>
+          <div id="cell-detail" class="cell-detail" hidden></div>
+        </article>
       </div>
-    </section>
-
-    <section id="findings" aria-labelledby="h-findings">
-      <div class="section-head">
-        <h2 id="h-findings">All findings</h2>
-        <p class="hint">What is true, why it matters, and what could be done.</p>
-      </div>
-      <div id="finding-groups"></div>
-    </section>
-
-    <section id="questions" aria-labelledby="h-questions">
-      <div class="section-head">
-        <h2 id="h-questions">Questions for City staff</h2>
-        <p class="hint">Gaps in the public data, turned into neutral questions.</p>
-      </div>
-      <div id="question-list" class="cards2"></div>
-    </section>
-
-    <section id="changes" aria-labelledby="h-changes">
-      <div class="section-head"><h2 id="h-changes">What changed since last edition</h2></div>
-      <div id="change-box" class="card"></div>
-    </section>
-
-    <section id="limits" aria-labelledby="h-limits">
-      <div class="section-head">
-        <h2 id="h-limits">What we can't see</h2>
-        <p class="hint">Things public data does not show, or shows only partly.</p>
-      </div>
-      <div id="limit-list" class="cards2"></div>
-    </section>
-
-    <section id="how" aria-labelledby="h-how">
-      <div class="section-head"><h2 id="h-how">How this works</h2></div>
-      <div id="how-list" class="cards4"></div>
-      <p class="small">Full method, rules and code: <a href="https://github.com/mathushang/ward24-signal/tree/main/reports">project reports</a> (Phases 0 to 4).</p>
+      <details class="fold">
+        <summary>Questions the public data can't answer</summary>
+        <div id="question-list" class="q-grid"></div>
+      </details>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <p><b>Independent volunteer project, not affiliated with the City of Toronto or the councillor's office.</b> No tracking or analytics.</p>
-      <p class="small">Data: City of Toronto Open Data (311 Service Requests, Apartment Building Evaluation, Motor Vehicle Collisions involving KSI, Street Tree Data, Library Branch General Information, Parks and Recreation Facilities, Licensed Child Care Centres, Green Spaces, Forest and Land Cover 2018, Capital Budget by Ward, City Wards, Centreline); Toronto Police Service Community Safety Indicators; Statistics Canada 2021 Census Profile and boundary files.</p>
-      <p class="small">Contains information licensed under the Open Government Licence, Toronto. Adapted from Statistics Canada, 2021 Census; this does not constitute an endorsement by Statistics Canada.</p>
-      <p class="small">Last updated <span id="updated"></span>. Edition <span id="edition"></span>.</p>
-    </div>
+  <footer class="wrap foot">
+    <details class="fold trust">
+      <summary>Definitions and data checks</summary>
+      <div class="trust-grid">
+        <div><h4>How this works</h4><div id="how-list"></div></div>
+        <div><h4>What we can't see</h4><ul id="limit-list"></ul></div>
+        <div><h4>What changed</h4><div id="change-box"></div>
+          <h4>Data sources</h4>
+          <p>City of Toronto Open Data (311 Service Requests, Apartment Building Evaluation, Motor Vehicle Collisions involving KSI, Street Tree Data, Library Branch General Information, Parks and Recreation Facilities, Licensed Child Care Centres, Green Spaces, Forest and Land Cover 2018, Capital Budget by Ward, City Wards, Centreline); Toronto Police Service Community Safety Indicators; Statistics Canada 2021 Census Profile and boundary files.</p>
+          <p>Contains information licensed under the Open Government Licence, Toronto. Adapted from Statistics Canada, 2021 Census; this does not constitute an endorsement by Statistics Canada.</p>
+          <p>Full method, rules and code: <a href="https://github.com/mathushang/ward24-signal/tree/main/reports">project reports</a>.</p>
+        </div>
+      </div>
+    </details>
+    <p class="foot-line">Independent volunteer project, not affiliated with the City of Toronto or the councillor's office. Every figure is an estimate unless marked otherwise. No tracking or analytics. Built <span id="updated"></span>, edition <span id="edition"></span>.</p>
   </footer>
-
-  <aside id="panel" class="panel" aria-hidden="true" aria-labelledby="panel-title" role="dialog">
-    <div class="panel-inner">
-      <button class="panel-close" aria-label="Close">×</button>
-      <div id="panel-body"></div>
-    </div>
-  </aside>
-  <div id="scrim" class="scrim" hidden></div>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="app.js"></script>
