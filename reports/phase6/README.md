@@ -21,9 +21,24 @@ Core housing need means a home that is unaffordable, too crowded or in need of m
 - **M1G** matches similar places but is above most of Toronto, so it is a shared gap.
 - M1M has too few tenants to judge.
 
-## What this does not show
+## Repairs or crowding?
 
-The data does not say which part of core housing need drives the result. In M1J it sits alongside the poor building ratings from Phase 3 and 4, but that link is **not tested**. Next test: major repairs and crowding, which the same census profile publishes for all households, not tenants alone.
+| Area | Homes needing major repairs | Similar places | Households short of bedrooms | Similar places |
+|---|---|---|---|---|
+| M1E | **9%** | 7% | 16% | 16% |
+| M1G | **9%** | 8% | 20% | 18% |
+| M1H | 5% | 6% | 19% | 19% |
+| M1J | **13%** | 6% | **24%** | 13% |
+| Toronto (rebuilt) | 6% | | 12% | |
+
+Bold means worse than similar places with 5, 10 and 20 twins, and in the worst quarter of Toronto.
+
+- **M1J: both.** About twice similar places on each.
+- **M1E: repairs.** Crowding is about the same as similar places.
+- M1G also stands out on repairs. M1G and M1H crowding match similar places but are high for Toronto (shared gap).
+
+These rows cover owners and renters together, so they point to a likely driver for renters and do not prove one.
+Statistics Canada's own Toronto figures are 6.4% (repairs) and 12.5% (crowding), close to ours.
 
 ## Accuracy checks
 
@@ -35,4 +50,4 @@ The data does not say which part of core housing need drives the result. In M1J 
 
 ## How it was run
 
-Read on 24 December 2026 from the Statistics Canada 2021 Census Profile web service (`api.statcan.gc.ca/census-recensement/profile/sdmx/rest/`, dataflow `DF_DA`) for all 3,743 Toronto dissemination areas, with ward (2013 federal riding, same lines as the 25 wards) and postal area boundaries from Statistics Canada's map service and City neighbourhood boundaries from Toronto Open Data. The calculation ran in a browser. **A repeatable script is still to be written, and these rows are not in the scorecard yet.**
+Read on 24 December 2026 from the Statistics Canada 2021 Census Profile web service (`api.statcan.gc.ca/census-recensement/profile/sdmx/rest/`, dataflow `DF_DA`) for all 3,743 Toronto dissemination areas, with ward (2013 federal riding, same lines as the 25 wards) and postal area boundaries from Statistics Canada's map service and City neighbourhood boundaries from Toronto Open Data. The calculation ran in a browser. The saved results are added to the scorecard by `scripts/phase6_housing.py`. **The census download and twin calculation still need a repeatable script.**

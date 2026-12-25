@@ -1,0 +1,9 @@
+measure,area,value,similar_places,similar_low,similar_high,k5,k10,k20,toronto_rebuilt,toronto_mid_half_low,toronto_mid_half_high,percentile,similar_lens,city_lens,estimate,households,out_of
+major_repairs_pct,M1E,9.0,7.2,6.5,8.0,above,above,above,6.2,4.7,8.1,88,worse,worse,True,1090,12115
+major_repairs_pct,M1G,9.4,8.3,7.6,9.1,above,above,above,6.2,4.7,8.1,91,worse,worse,True,975,10385
+major_repairs_pct,M1H,5.2,5.8,5.6,6.7,below,below,below,6.2,4.7,8.1,31,better,neutral,True,415,7955
+major_repairs_pct,M1J,13.0,6.2,5.0,7.2,above,above,above,6.2,4.7,8.1,98,worse,worse,True,660,5080
+crowding_pct,M1E,16.1,16.3,14.3,17.4,in range,in range,in range,12.3,6.8,16.2,74,neutral,neutral,True,1950,12115
+crowding_pct,M1G,20.3,18.0,15.3,21.9,above,in range,above,12.3,6.8,16.2,89,neutral,worse,True,2105,10385
+crowding_pct,M1H,19.4,19.3,14.6,21.0,in range,in range,in range,12.3,6.8,16.2,83,neutral,worse,True,1545,7955
+crowding_pct,M1J,24.0,12.5,10.7,17.4,above,above,above,12.3,6.8,16.2,94,worse,worse,True,1220,5080

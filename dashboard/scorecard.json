@@ -11068,6 +11068,1174 @@
       "agreement_note": "1 of 4 lenses point worse",
       "data_period": "2026 to 2035 capital plan",
       "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "rent_burden:M1E",
+      "domain": "Housing",
+      "measure": "rent_burden",
+      "label": "Renters spending 30% or more of income on housing",
+      "area": "M1E",
+      "residents_2021": 33025,
+      "small_area": false,
+      "value": 30.9,
+      "expected": 33.4,
+      "normal_range": [
+        31.3,
+        36.9
+      ],
+      "gap": -0.0749,
+      "unit": "%",
+      "direction": "better",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": null,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=rent_burden_pct, area=M1E"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "better",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1E"
+          }
+        },
+        "city": {
+          "direction": "better",
+          "city_median": null,
+          "city_p25": 32.4,
+          "city_p75": 42.2,
+          "city_total": 38.7,
+          "percentile_among_cells": 19.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1E"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "better",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point better",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "rent_burden:M1G",
+      "domain": "Housing",
+      "measure": "rent_burden",
+      "label": "Renters spending 30% or more of income on housing",
+      "area": "M1G",
+      "residents_2021": 31064,
+      "small_area": false,
+      "value": 27.7,
+      "expected": 32.7,
+      "normal_range": [
+        30.5,
+        37.9
+      ],
+      "gap": -0.1529,
+      "unit": "%",
+      "direction": "better",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": null,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=rent_burden_pct, area=M1G"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "better",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1G"
+          }
+        },
+        "city": {
+          "direction": "better",
+          "city_median": null,
+          "city_p25": 32.4,
+          "city_p75": 42.2,
+          "city_total": 38.7,
+          "percentile_among_cells": 9.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1G"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "better",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point better",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "rent_burden:M1H",
+      "domain": "Housing",
+      "measure": "rent_burden",
+      "label": "Renters spending 30% or more of income on housing",
+      "area": "M1H",
+      "residents_2021": 21902,
+      "small_area": false,
+      "value": 30.2,
+      "expected": 35.4,
+      "normal_range": [
+        32.2,
+        40.9
+      ],
+      "gap": -0.1469,
+      "unit": "%",
+      "direction": "better",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": null,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=rent_burden_pct, area=M1H"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "better",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1H"
+          }
+        },
+        "city": {
+          "direction": "better",
+          "city_median": null,
+          "city_p25": 32.4,
+          "city_p75": 42.2,
+          "city_total": 38.7,
+          "percentile_among_cells": 16.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1H"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "better",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point better",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "rent_burden:M1J",
+      "domain": "Housing",
+      "measure": "rent_burden",
+      "label": "Renters spending 30% or more of income on housing",
+      "area": "M1J",
+      "residents_2021": 15230,
+      "small_area": false,
+      "value": 27.3,
+      "expected": 37.8,
+      "normal_range": [
+        34.4,
+        42.3
+      ],
+      "gap": -0.2778,
+      "unit": "%",
+      "direction": "better",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": null,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=rent_burden_pct, area=M1J"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "better",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1J"
+          }
+        },
+        "city": {
+          "direction": "better",
+          "city_median": null,
+          "city_p25": 32.4,
+          "city_p75": 42.2,
+          "city_total": 38.7,
+          "percentile_among_cells": 7.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=rent_burden_pct, area=M1J"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "better",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point better",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "core_need:M1E",
+      "domain": "Housing",
+      "measure": "core_need",
+      "label": "Renters in core housing need",
+      "area": "M1E",
+      "residents_2021": 33025,
+      "small_area": false,
+      "value": 37.1,
+      "expected": 30.8,
+      "normal_range": [
+        28.0,
+        33.0
+      ],
+      "gap": 0.2045,
+      "unit": "%",
+      "direction": "worse",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 1880,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=core_need_tenants_pct, area=M1E"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "worse",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1E"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 23.4,
+          "city_p75": 31.5,
+          "city_total": 27.5,
+          "percentile_among_cells": 95.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1E"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "worse",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "core_need:M1G",
+      "domain": "Housing",
+      "measure": "core_need",
+      "label": "Renters in core housing need",
+      "area": "M1G",
+      "residents_2021": 31064,
+      "small_area": false,
+      "value": 32.7,
+      "expected": 33.6,
+      "normal_range": [
+        29.5,
+        35.0
+      ],
+      "gap": -0.0268,
+      "unit": "%",
+      "direction": "about the same",
+      "robust_5_10_20_twins": null,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 1880,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=core_need_tenants_pct, area=M1G"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "neutral",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1G"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 23.4,
+          "city_p75": 31.5,
+          "city_total": 27.5,
+          "percentile_among_cells": 84.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1G"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 1,
+      "agreement_direction": "worse",
+      "lenses_available": 1,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": true,
+      "agreement_note": "1 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "core_need:M1H",
+      "domain": "Housing",
+      "measure": "core_need",
+      "label": "Renters in core housing need",
+      "area": "M1H",
+      "residents_2021": 21902,
+      "small_area": false,
+      "value": 24.7,
+      "expected": 29.2,
+      "normal_range": [
+        28.5,
+        31.4
+      ],
+      "gap": -0.1541,
+      "unit": "%",
+      "direction": "better",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 700,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=core_need_tenants_pct, area=M1H"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "better",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1H"
+          }
+        },
+        "city": {
+          "direction": "neutral",
+          "city_median": null,
+          "city_p25": 23.4,
+          "city_p75": 31.5,
+          "city_total": 27.5,
+          "percentile_among_cells": 36.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1H"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 1,
+      "agreement_direction": "better",
+      "lenses_available": 1,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "1 of the 2 checks that apply point better",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "core_need:M1J",
+      "domain": "Housing",
+      "measure": "core_need",
+      "label": "Renters in core housing need",
+      "area": "M1J",
+      "residents_2021": 15230,
+      "small_area": false,
+      "value": 33.1,
+      "expected": 27.8,
+      "normal_range": [
+        26.6,
+        29.2
+      ],
+      "gap": 0.1906,
+      "unit": "%",
+      "direction": "worse",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 800,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/rent_results.csv",
+        "where": "measure=core_need_tenants_pct, area=M1J"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "worse",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1J"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 23.4,
+          "city_p75": 31.5,
+          "city_total": 27.5,
+          "percentile_among_cells": 85.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/rent_results.csv",
+            "where": "measure=core_need_tenants_pct, area=M1J"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "worse",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "major_repairs:M1E",
+      "domain": "Housing",
+      "measure": "major_repairs",
+      "label": "Homes needing major repairs",
+      "area": "M1E",
+      "residents_2021": 33025,
+      "small_area": false,
+      "value": 9.0,
+      "expected": 7.2,
+      "normal_range": [
+        6.5,
+        8.0
+      ],
+      "gap": 0.25,
+      "unit": "%",
+      "direction": "worse",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 1090,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=major_repairs_pct, area=M1E"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "worse",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1E"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 4.7,
+          "city_p75": 8.1,
+          "city_total": 6.2,
+          "percentile_among_cells": 88.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1E"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "worse",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "major_repairs:M1G",
+      "domain": "Housing",
+      "measure": "major_repairs",
+      "label": "Homes needing major repairs",
+      "area": "M1G",
+      "residents_2021": 31064,
+      "small_area": false,
+      "value": 9.4,
+      "expected": 8.3,
+      "normal_range": [
+        7.6,
+        9.1
+      ],
+      "gap": 0.1325,
+      "unit": "%",
+      "direction": "worse",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 975,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=major_repairs_pct, area=M1G"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "worse",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1G"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 4.7,
+          "city_p75": 8.1,
+          "city_total": 6.2,
+          "percentile_among_cells": 91.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1G"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "worse",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "major_repairs:M1H",
+      "domain": "Housing",
+      "measure": "major_repairs",
+      "label": "Homes needing major repairs",
+      "area": "M1H",
+      "residents_2021": 21902,
+      "small_area": false,
+      "value": 5.2,
+      "expected": 5.8,
+      "normal_range": [
+        5.6,
+        6.7
+      ],
+      "gap": -0.1034,
+      "unit": "%",
+      "direction": "better",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 415,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=major_repairs_pct, area=M1H"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "better",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1H"
+          }
+        },
+        "city": {
+          "direction": "neutral",
+          "city_median": null,
+          "city_p25": 4.7,
+          "city_p75": 8.1,
+          "city_total": 6.2,
+          "percentile_among_cells": 31.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1H"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 1,
+      "agreement_direction": "better",
+      "lenses_available": 1,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "1 of the 2 checks that apply point better",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "major_repairs:M1J",
+      "domain": "Housing",
+      "measure": "major_repairs",
+      "label": "Homes needing major repairs",
+      "area": "M1J",
+      "residents_2021": 15230,
+      "small_area": false,
+      "value": 13.0,
+      "expected": 6.2,
+      "normal_range": [
+        5.0,
+        7.2
+      ],
+      "gap": 1.0968,
+      "unit": "%",
+      "direction": "worse",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 660,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=major_repairs_pct, area=M1J"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "worse",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1J"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 4.7,
+          "city_p75": 8.1,
+          "city_total": 6.2,
+          "percentile_among_cells": 98.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=major_repairs_pct, area=M1J"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "worse",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "crowding:M1E",
+      "domain": "Housing",
+      "measure": "crowding",
+      "label": "Households short of bedrooms",
+      "area": "M1E",
+      "residents_2021": 33025,
+      "small_area": false,
+      "value": 16.1,
+      "expected": 16.3,
+      "normal_range": [
+        14.3,
+        17.4
+      ],
+      "gap": -0.0123,
+      "unit": "%",
+      "direction": "about the same",
+      "robust_5_10_20_twins": null,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 1950,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=crowding_pct, area=M1E"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "neutral",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1E"
+          }
+        },
+        "city": {
+          "direction": "neutral",
+          "city_median": null,
+          "city_p25": 6.8,
+          "city_p75": 16.2,
+          "city_total": 12.3,
+          "percentile_among_cells": 74.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1E"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 0,
+      "agreement_direction": "none",
+      "lenses_available": 0,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "Neither of the 2 checks that apply shows a gap",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "crowding:M1G",
+      "domain": "Housing",
+      "measure": "crowding",
+      "label": "Households short of bedrooms",
+      "area": "M1G",
+      "residents_2021": 31064,
+      "small_area": false,
+      "value": 20.3,
+      "expected": 18.0,
+      "normal_range": [
+        15.3,
+        21.9
+      ],
+      "gap": 0.1278,
+      "unit": "%",
+      "direction": "about the same",
+      "robust_5_10_20_twins": null,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 2105,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=crowding_pct, area=M1G"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "neutral",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1G"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 6.8,
+          "city_p75": 16.2,
+          "city_total": 12.3,
+          "percentile_among_cells": 89.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1G"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 1,
+      "agreement_direction": "worse",
+      "lenses_available": 1,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": true,
+      "agreement_note": "1 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "crowding:M1H",
+      "domain": "Housing",
+      "measure": "crowding",
+      "label": "Households short of bedrooms",
+      "area": "M1H",
+      "residents_2021": 21902,
+      "small_area": false,
+      "value": 19.4,
+      "expected": 19.3,
+      "normal_range": [
+        14.6,
+        21.0
+      ],
+      "gap": 0.0052,
+      "unit": "%",
+      "direction": "about the same",
+      "robust_5_10_20_twins": null,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 1545,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=crowding_pct, area=M1H"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "neutral",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1H"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 6.8,
+          "city_p75": 16.2,
+          "city_total": 12.3,
+          "percentile_among_cells": 83.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1H"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 1,
+      "agreement_direction": "worse",
+      "lenses_available": 1,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": true,
+      "agreement_note": "1 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
+    },
+    {
+      "id": "crowding:M1J",
+      "domain": "Housing",
+      "measure": "crowding",
+      "label": "Households short of bedrooms",
+      "area": "M1J",
+      "residents_2021": 15230,
+      "small_area": false,
+      "value": 24.0,
+      "expected": 12.5,
+      "normal_range": [
+        10.7,
+        17.4
+      ],
+      "gap": 0.92,
+      "unit": "%",
+      "direction": "worse",
+      "robust_5_10_20_twins": true,
+      "data_quality": "usable",
+      "verdict": "tested in Phase 6",
+      "households": 1220,
+      "estimate": true,
+      "phase": 6,
+      "source": {
+        "script": "scripts/phase6_housing.py",
+        "file": "reports/phase6/housing_condition.csv",
+        "where": "measure=crowding_pct, area=M1J"
+      },
+      "lenses": {
+        "twins": {
+          "direction": "worse",
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1J"
+          }
+        },
+        "city": {
+          "direction": "worse",
+          "city_median": null,
+          "city_p25": 6.8,
+          "city_p75": 16.2,
+          "city_total": 12.3,
+          "percentile_among_cells": 94.0,
+          "source": {
+            "script": "scripts/phase6_housing.py",
+            "file": "reports/phase6/housing_condition.csv",
+            "where": "measure=crowding_pct, area=M1J"
+          }
+        },
+        "standard": {
+          "direction": "no standard"
+        },
+        "trend": {
+          "direction": "one year only",
+          "trend_periods": null,
+          "own_change": null,
+          "gap_twins_trend": null,
+          "gap_city_trend": null,
+          "early": null,
+          "late": null
+        }
+      },
+      "agreement": 2,
+      "agreement_direction": "worse",
+      "lenses_available": 2,
+      "checks_that_apply": 2,
+      "lenses_disagreeing": 0,
+      "shared_gap": false,
+      "agreement_note": "2 of the 2 checks that apply point worse",
+      "data_period": "2021 Census",
+      "residents_source": "Statistics Canada 2021 Census"
     }
   ]
 }

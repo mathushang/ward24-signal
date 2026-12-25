@@ -33,6 +33,7 @@ PIPELINE = [
     "build_dashboard.py",            # Phase 3 scorecard, needed by Phase 4
     "phase4_lenses.py", "phase4_rank.py",
     "build_dashboard.py",            # merge the Phase 4 lenses
+    "phase6_housing.py",             # add saved 2021 Census housing rows
 ]
 PREREQS = [RAW / "98-401-X2021006_Ontario_eng_CSV.zip", RAW / "lda_000b21a_e.zip", RAW / "lfsa000b21a_e.zip",
            RAW / "canopy2018" / "canopy.zip"]
@@ -100,6 +101,7 @@ def main():
     archive_current()
     if a.dashboard_only:
         run("build_dashboard.py")
+        run("phase6_housing.py")
     else:
         missing = [str(p.relative_to(ROOT)) for p in PREREQS if not p.exists()]
         if missing:

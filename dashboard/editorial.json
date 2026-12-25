@@ -30,6 +30,8 @@
       "intro": "Several lenses agree, and the result held up when tested.",
       "findings": [
         "P1",
+        "H1",
+        "H2",
         "P2"
       ]
     },
@@ -520,6 +522,78 @@
         "See 'What we can't see' for how strict each target is."
       ],
       "date": "Various; see each row"
+    },
+    "H1": {
+      "title": "M1J homes are more crowded and more run-down than in similar places",
+      "short": "About {{sc:crowding:M1J:value|r0}}% of M1J households are short of bedrooms and {{sc:major_repairs:M1J:value|r0}}% of homes need major repairs. In similar places it is about {{sc:crowding:M1J:expected|r0}}% and {{sc:major_repairs:M1J:expected|r0}}%.",
+      "status": "worse",
+      "area": "M1J",
+      "rows": [
+        "crowding:M1J",
+        "major_repairs:M1J",
+        "core_need:M1J"
+      ],
+      "findings_refs": [],
+      "verdict": "Clear problem: both checks that apply agree on all three measures",
+      "evidence": [
+        "Crowding: about {{sc:crowding:M1J:households|int}} households.",
+        "Major repairs: about {{sc:major_repairs:M1J:households|int}} homes.",
+        "Core housing need: about {{sc:core_need:M1J:households|int}} renter households, {{sc:core_need:M1J:value|r0}}% against {{sc:core_need:M1J:expected|r0}}% in similar places.",
+        "Rent is not the driver: a smaller share of M1J renters spend 30% or more of income on housing than in similar places ({{sc:rent_burden:M1J:value|r0}}% against {{sc:rent_burden:M1J:expected|r0}}%)."
+      ],
+      "why": "Core housing need means a home that costs too much, is too crowded or needs major repairs, where the household could not afford a suitable home nearby.",
+      "owner": {
+        "text": "The City's Housing Secretariat, which oversees the HousingTO Plan and reports to Council on it. Repairs themselves are the landlord's job, including community housing providers.",
+        "source": "City of Toronto, 2025 Program Summary: Housing Secretariat",
+        "url": "https://www.toronto.ca/wp-content/uploads/2025/04/94e3-2025-Public-Book-HS-V1.pdf"
+      },
+      "suggestions": [
+        "Could the office ask the Housing Secretariat what is planned in or near M1J for larger, affordable rental homes?"
+      ],
+      "change_mind": "If the next census shows M1J back near similar places.",
+      "limits": [
+        "2021 Census. Incomes are for 2020, when pandemic benefits raised some incomes.",
+        "Repairs and crowding cover owners and renters together; core housing need is renters only.",
+        "Only two of the four checks apply: no official target and only one census year.",
+        "Our method reads core housing need 1 to 2 points lower than Statistics Canada's own Toronto figure, for every area alike."
+      ],
+      "date": "2021 Census; checked 24 Dec 2026"
+    },
+    "H2": {
+      "title": "More M1E renters are in core housing need, and more homes need major repairs",
+      "short": "About {{sc:core_need:M1E:value|r0}}% of M1E renters are in core housing need, against about {{sc:core_need:M1E:expected|r0}}% in similar places. About {{sc:major_repairs:M1E:value|r0}}% of homes need major repairs, against {{sc:major_repairs:M1E:expected|r0}}%.",
+      "status": "worse",
+      "area": "M1E",
+      "rows": [
+        "core_need:M1E",
+        "major_repairs:M1E",
+        "major_repairs:M1G"
+      ],
+      "findings_refs": [],
+      "verdict": "Clear problem: both checks that apply agree",
+      "evidence": [
+        "Core housing need: about {{sc:core_need:M1E:households|int}} renter households.",
+        "Major repairs: about {{sc:major_repairs:M1E:households|int}} homes in M1E. M1G is also above similar places.",
+        "Crowding in M1E is about the same as in similar places.",
+        "Rent burden in M1E is slightly lower than in similar places ({{sc:rent_burden:M1E:value|r0}}% against {{sc:rent_burden:M1E:expected|r0}}%)."
+      ],
+      "why": "Core housing need means a home that costs too much, is too crowded or needs major repairs, where the household could not afford a suitable home nearby.",
+      "owner": {
+        "text": "The City's Housing Secretariat, which oversees the HousingTO Plan and reports to Council on it. Repairs themselves are the landlord's job, including community housing providers.",
+        "source": "City of Toronto, 2025 Program Summary: Housing Secretariat",
+        "url": "https://www.toronto.ca/wp-content/uploads/2025/04/94e3-2025-Public-Book-HS-V1.pdf"
+      },
+      "suggestions": [
+        "Could the office ask the Housing Secretariat how many M1E homes needing major repairs are in community housing, and whether they are in a funded repair plan?"
+      ],
+      "change_mind": "If the next census shows M1E back near similar places.",
+      "limits": [
+        "2021 Census. Incomes are for 2020, when pandemic benefits raised some incomes.",
+        "Repairs and crowding cover owners and renters together; core housing need is renters only.",
+        "Only two of the four checks apply: no official target and only one census year.",
+        "Our method reads core housing need 1 to 2 points lower than Statistics Canada's own Toronto figure, for every area alike."
+      ],
+      "date": "2021 Census; checked 24 Dec 2026"
     }
   },
   "questions": [
@@ -595,7 +669,9 @@
     "reader": "A councillor's office and curious residents.",
     "short_labels": {
       "P1": "M1J rental buildings",
-      "P2": "the M1E library branch"
+      "P2": "the M1E library branch",
+      "H1": "crowding and repairs in M1J",
+      "H2": "housing need in M1E"
     },
     "section_questions": {
       "problems": "Why did M1J's share of rental homes in 'needs improvement' buildings rise so sharply between evaluation cycles, while its residents report building problems more often than similar places?",
@@ -613,13 +689,32 @@
         "finding": "P1",
         "row": "housing_yellow_red:M1J",
         "topic": "Housing",
-        "headline": "Rental buildings in M1J are in poor shape, and getting worse",
-        "line": "About {{sc:housing_yellow_red:M1J:value|r0}} rental homes per 100 renter households are in buildings the City rates 'needs improvement'. In similar places it is about {{sc:housing_yellow_red:M1J:expected|r0}}.",
-        "affects": "About {{f:1b-1c-M1J-buildings:ev0|int}} rental homes, in an area of about {{sc:housing_yellow_red:M1J:residents_2021|int}} residents (estimates, 2021 Census).",
-        "owner_short": "RentSafeTO, the City's apartment building standards program.",
+        "headline": "Homes in M1J are in poor shape, and many are crowded",
+        "line": "Rental buildings rate far worse than in similar places, and ratings are falling. About {{sc:crowding:M1J:value|r0}}% of households are also short of bedrooms, against {{sc:crowding:M1J:expected|r0}}% in similar places.",
+        "affects": "About {{f:1b-1c-M1J-buildings:ev0|int}} rental homes in 'needs improvement' buildings, and {{sc:crowding:M1J:households|int}} crowded households (estimates; some may be both).",
+        "owner_short": "For building condition: RentSafeTO, the City's apartment building standards program.",
         "ask": 0,
         "tier": "Clear gap",
-        "priority": "Housing is a stated priority of the councillor, the mayor and voters."
+        "priority": "Housing is a stated priority of the councillor, the mayor and voters.",
+        "extra_rows": [
+          "crowding:M1J"
+        ],
+        "sure_note": "on building ratings, 2 of 2 on crowding"
+      },
+      {
+        "finding": "H2",
+        "row": "core_need:M1E",
+        "extra_rows": [
+          "major_repairs:M1E"
+        ],
+        "topic": "Housing",
+        "tier": "Clear gap",
+        "priority": "Housing is a stated priority of the councillor, the mayor and voters.",
+        "headline": "More M1E renters live in homes that don't meet their needs",
+        "line": "\"Core housing need\" means a home that costs too much, is too crowded or needs major repairs, with nothing suitable they can afford nearby. In M1E, repairs stand out.",
+        "affects": "About {{sc:core_need:M1E:households|int}} renter households (estimate, 2021 Census).",
+        "owner_short": "The City's Housing Secretariat oversees the housing plan. Repairs are up to each landlord.",
+        "ask": 0
       },
       {
         "finding": "W1",
@@ -654,7 +749,7 @@
       "road safety in M1E",
       "low 311 reporting in M1J"
     ],
-    "method": "How sure are we? Every result is checked four ways: against similar Toronto neighbourhoods, against the whole city, against an official target where one exists, and against the area's own trend.",
+    "method": "How sure are we? Results are checked up to four ways: against similar Toronto neighbourhoods, the whole city, an official target where one exists, and the area's own trend. Census results have only the first two.",
     "parked": [
       {
         "finding": "P2",

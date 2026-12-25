@@ -7,7 +7,9 @@
   const AREAS = ["M1E", "M1G", "M1H", "M1J", "M1M"];
   // Presentation only: row order, short labels and the unit line for each measure.
   const ROWS = [
-    ["Housing", [["housing_yellow_red", "Rental homes in 'needs improvement' buildings", "per 100 renter households"]]],
+    ["Housing", [["housing_yellow_red", "Rental homes in 'needs improvement' buildings", "per 100 renter households"],
+                 ["core_need", "Renters in core housing need", "% of renter households"], ["major_repairs", "Homes needing major repairs", "% of homes"],
+                 ["crowding", "Households short of bedrooms", "% of households"], ["rent_burden", "Renters spending 30% or more of income on housing", "% of renter households"]]],
     ["Road safety", [["ksi_per_100k", "Serious-injury collisions, per resident", "per 100,000 a year"],
                      ["ksi_per_100km", "Serious-injury collisions, per km of road", "per 100 km a year"]]],
     ["Crime", [["crime_assault", "Assault", "per 1,000 a year"], ["crime_break_and_enter", "Break and enter", "per 1,000 a year"],
@@ -100,6 +102,7 @@
     const m = r.measure, u = r.unit || "";
     if (m === "canopy_2018") return fmt(v, "share");
     if (m === "housing_yellow_red" || m === "child_care") return `${fmt(v, "r0")} per 100`;
+    if (["core_need", "major_repairs", "crowding", "rent_burden"].includes(m)) return `${fmt(v, "r0")}%`;
     if (m === "library_size") return `${(Math.round(v / 100) * 100).toLocaleString("en-CA")} sq ft`;
     if (m === "library_hours") return `${fmt(v, "r0")} hours`;
     if (m === "capital_per_resident") return "$" + fmt(v, "r0");
@@ -130,7 +133,7 @@
   }
   function dotsHTML(r) {
     const L = r.lenses || {}, names = ["Similar places", "Toronto", "Standard", "Trend"];
-    return '<span class="dots" aria-hidden="true">' + ["twins", "city", "standard", "trend"].map((k, i) => {
+    return '<span class="dots" aria-hidden="true">' + ["twins", "city", "standard", "trend"].slice(0, r.checks_that_apply || 4).map((k, i) => {
       const d = L[k] ? L[k].direction : "";
       return `<i class="dot ${dotClass(d)}" title="${names[i]}: ${esc(d || "n/a")}"></i>`;
     }).join("") + "</span>";
@@ -142,6 +145,8 @@
     const scr = s.script ? `<a href="${REPO}${esc(s.script)}">${esc(s.script)}</a>` : "";
     return `${scr}${scr && file ? " → " : ""}${file}${s.where ? ` (${esc(s.where)})` : ""}`;
   }
+  const checksText = (r) => r.checks_that_apply ? `${r.agreement} of the ${r.checks_that_apply} checks that apply agree` : `${r.agreement} of 4 checks agree`;
+  const listWords = (a) => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
   const pill = (cls, text) => `<span class="pill ${cls}">${esc(text)}</span>`;
   const isStory = (r) => r && !r.measure.startsWith("311_") && r.measure !== "capital_per_resident" && AREAS.includes(r.area);
 
@@ -188,13 +193,13 @@
         <div class="tagline"><span class="num-badge">${i + 1}</span><span class="pill area">${esc(a.topic)} · ${esc(f.area)}</span>${a.tier ? pill(a.tier === "On watch" ? "flat" : "bad", a.tier) : ""}</div>
         <h3 class="card-h">${esc(a.headline || f.title)}</h3>
         <p class="card-s">${esc(resolve(a.line || f.short))}</p>
-        ${cmpChart(a.row)}
+        ${[a.row].concat(a.extra_rows || []).map((id) => cmpChart(id)).join("")}
         <dl class="use">
           ${a.affects ? `<div><dt>Who it affects</dt><dd>${esc(resolve(a.affects))}</dd></div>` : ""}
           ${owner}
           ${q ? `<div class="ask"><dt>A question worth asking</dt><dd>${esc(q)}</dd></div>` : ""}
         </dl>
-        <div class="sure"><span class="sure-l">${dotsHTML(r)}${r.agreement} of 4 checks agree</span>
+        <div class="sure"><span class="sure-l">${dotsHTML(r)}${checksText(r)}${a.sure_note ? " " + esc(a.sure_note) : ""}</span>
           <button class="link-btn" data-go="f-${esc(a.finding)}">See the evidence</button></div>
       </article>`;
     }).join("");
@@ -263,7 +268,7 @@
       : `Ward 24 trails places like it on ${word(n.bad)} results`;
     $("#verdict-support").textContent =
       `Across ${word(AREAS.length)} postal areas, ${n.good} results beat similar places, ${n.flat} match them and ${n.bad} fall behind. ` +
-      `The clearest gaps are ${labels.join(" and ")}.`;
+      `The clearest gaps are ${listWords(labels)}.`;
     const tile = (cls, lab, v, arrow) => `<div class="tile ${cls}"><div class="lab">${lab}</div><div class="num">${v}</div>
       <div class="bar"><i style="width:${Math.round((v / total) * 100)}%"></i></div><div class="ch">${arrow} ${Math.round((v / total) * 100)}% of results</div></div>`;
     $("#mix").innerHTML = tile("good", "Better than similar places", n.good, "▲") + tile("flat", "About the same", n.flat, "") + tile("bad", "Behind similar places", n.bad, "▼");
@@ -276,7 +281,7 @@
     const domains = new Set(rows.map((r) => r.domain)).size;
     const s = (lab, num, ch) => `<div class="s"><div class="lab">${lab}</div><div class="num">${num}</div><div class="ch">${ch}</div></div>`;
     $("#status").innerHTML = s("Residents", residents.toLocaleString("en-CA"), "2021 Census") + s("Postal areas", AREAS.length, "in Ward 24") +
-      s("Measures", measures, `across ${domains} topics`) + s("Checks per result", 4, "places, city, standard, trend");
+      s("Measures", measures, `across ${domains} topics`) + s("Checks per result", "Up to 4", "places, city, standard, trend");
     $("#meta-line").textContent = `Scarborough-Guildwood · public data to late 2026 · edition ${CHANGES && CHANGES.edition ? CHANGES.edition : 1}`;
 
     // drivers: one level deeper, no number repeated from above
@@ -353,7 +358,7 @@
     const story = ED.story || {}, q = story.section_questions || {};
     const titles = { problems: "Clear gaps", watch: "Watch", strengths: "Strengths", shared: "Hidden gaps" };
     const sums = {
-      problems: (g) => `${cap(word(g.findings.length))} gaps where most checks agree: ${g.findings.map((k) => (story.short_labels || {})[k] || ED.findings[k].area).join(" and ")}.`,
+      problems: (g) => `${cap(word(g.findings.length))} gaps where most checks agree: ${listWords(g.findings.map((k) => (story.short_labels || {})[k] || ED.findings[k].area))}.`,
       watch: (g) => `${cap(word(g.findings.length))} real signals that are mixed, recent or not yet explained.`,
       strengths: (g) => `${cap(word(g.findings.length))} places where Ward 24 areas do better than places like them.`,
       shared: (g) => `${cap(word(g.findings.length))} results that look normal next to similar places, but trail Toronto or an official target.`
@@ -399,7 +404,7 @@
           const g = cls === "few" ? "too few" : gapText(r);
           const said = { bad: "worse", good: "better", neutral: (DIR_WORDS[r.agreement_direction] || "similar").toLowerCase(), few: "too few events", flat: "similar or mixed" }[cls];
           html += `<td class="${hide}"><div class="cell ${cls}${selected === r.id ? " sel" : ""}" tabindex="0" role="button" data-id="${esc(r.id)}"
-            aria-label="${esc(label)}, ${a}: ${esc(g)}, ${esc(said)}, ${r.agreement} of 4 checks agree">${esc(g)}${dotsHTML(r)}</div></td>`;
+            aria-label="${esc(label)}, ${a}: ${esc(g)}, ${esc(said)}, ${checksText(r)}">${esc(g)}${dotsHTML(r)}</div></td>`;
         });
         html += "</tr>";
       });
@@ -428,9 +433,9 @@
     const L = r.lenses || {};
     const label = r.measure === "capital_per_resident" ? r.label : labelFor(id);
     const twins = `<p>${esc(r.area)}: <b>${esc(plainVal(r, r.value))}</b>. Similar places: about ${esc(plainVal(r, r.expected))}, normal range ${esc(plainVal(r, (r.normal_range || [])[0]))} to ${esc(plainVal(r, (r.normal_range || [])[1]))}. Gap ${esc(fmt(r.gap, "pct"))}${r.gap > 2 ? ` (about ${timesNum(r.gap + 1)} times)` : ""}.</p>
-      <p>Holds with 5, 10 and 20 twins: ${r.robust_5_10_20_twins ? "yes" : r.robust_5_10_20_twins === false ? "no" : "n/a"}.</p>`;
+      <p>${r.robust_5_10_20_twins == null ? "Inside the normal range for similar places." : `Holds with 5, 10 and 20 twins: ${r.robust_5_10_20_twins ? "yes" : "no"}.`}</p>`;
     const c = L.city || {};
-    const city = c.percentile_among_cells != null ? `<p>Higher than about ${esc(fmt(c.percentile_among_cells, "int"))}% of Toronto areas. Toronto overall: ${esc(plainVal(r, c.city_total))}; middle area: ${esc(plainVal(r, c.city_median))}.</p>` : `<p>${esc(c.direction || "Not available")}.</p>`;
+    const city = c.percentile_among_cells != null ? `<p>Higher than about ${esc(fmt(c.percentile_among_cells, "int"))}% of Toronto areas. Toronto overall: ${esc(plainVal(r, c.city_total))}${c.city_median == null ? "" : `; middle area: ${esc(plainVal(r, c.city_median))}`}.</p>` : `<p>${esc(c.direction || "Not available")}.</p>`;
     const s = L.standard || {};
     const std = s.standard ? `<p>${esc(s.standard.text)}</p><p>${s.meets === true ? "<b>Meets.</b> " : s.meets === false ? "<b>Does not meet.</b> " : ""}${esc(s.standard.applies_as)}</p>
       <p class="src">Standard: <a href="${esc(s.standard.url)}">${esc(s.standard.source)}</a></p>` : `<p>No official standard applies.</p>`;
