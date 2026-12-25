@@ -7,58 +7,35 @@
   <meta name="description" content="An independent, volunteer-built summary of what stands out in Ward 24 (Scarborough-Guildwood), who is responsible, and what to ask. Built on public data.">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="story.css">
 </head>
 <body>
   <div id="view-brief">
-    <div class="band">
+    <div class="band slim-band">
       <div class="wrap">
-        <header class="glass slim">
+        <header class="glass">
           <div class="title-row">
             <h1>Ward 24 Signal</h1>
-            <p class="meta" id="b-meta">Scarborough-Guildwood</p>
+            <p class="meta">Scarborough-Guildwood · independent volunteer project · public data</p>
           </div>
+          <nav class="tabs" aria-label="Views">
+            <a href="#" id="m-story" class="active">Story</a>
+            <a href="#" id="m-explore">Explore an area</a>
+            <a href="#" id="m-full">Full evidence</a>
+          </nav>
         </header>
-        <section class="verdict" aria-labelledby="b-h">
-          <p class="question" id="b-kicker"></p>
-          <h2 id="b-h"></h2>
-          <p class="support" id="b-support"></p>
-          <div class="split" id="b-split" role="img"></div>
-        </section>
       </div>
     </div>
-    <main class="wrap">
-      <section class="sec" aria-labelledby="b-att-h">
-        <div class="sec-head">
-          <h2 id="b-att-h">Needs a closer look</h2>
-          <p class="sum" id="b-promise"></p>
+    <div class="wrap">
+      <div class="stage">
+        <div class="map-pane card">
+          <div class="map-box" id="s-map"><svg id="s-svg" role="img" aria-label="Map of Ward 24 and its five postal areas"></svg><div class="map-labels" id="s-labels"></div></div>
+          <p class="map-cap" id="s-cap"></p>
         </div>
-        <div class="brief-layout">
-          <article class="card where-card">
-            <h3 class="card-h">Where</h3>
-            <p class="card-s">The ward's five postal areas. Numbers match the cards.</p>
-            <div id="b-map" role="img" aria-label="Map of Ward 24 showing which postal areas the numbered cards are about."></div>
-          </article>
-          <div class="stack" id="b-attention"></div>
-        </div>
-        <p class="method" id="b-method"></p>
-      </section>
-      <section class="sec" aria-labelledby="b-good-h">
-        <div class="sec-head">
-          <h2 id="b-good-h">Going well</h2>
-          <p class="sum" id="b-good-sum"></p>
-        </div>
-        <div class="three" id="b-good"></div>
-      </section>
-      <section class="sec">
-        <article class="card more-card">
-          <div>
-            <h3 class="card-h">There is more behind this page</h3>
-            <p class="card-s" id="b-more"></p>
-          </div>
-          <button class="btn" id="to-full">See the full evidence</button>
-        </article>
-      </section>
-    </main>
+        <div class="pane" id="s-pane" aria-live="polite"></div>
+      </div>
+      <nav class="rail glass" id="s-rail" aria-label="Story steps"></nav>
+    </div>
   </div>
 
   <div id="view-full" hidden>
@@ -70,7 +47,7 @@
           <p class="meta" id="meta-line">Scarborough-Guildwood</p>
         </div>
         <nav class="tabs" aria-label="Sections">
-          <a href="#" id="to-brief" class="back">← Summary</a>
+          <a href="#" id="to-brief" class="back">← Story</a>
           <a href="#overview" class="active">Overview</a>
           <a href="#problems">Clear gaps</a>
           <a href="#watch">Watch</a>
@@ -151,6 +128,7 @@
   </footer>
 
   <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="story.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
