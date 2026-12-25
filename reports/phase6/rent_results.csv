@@ -1,0 +1,13 @@
+measure,area,value,similar_places,similar_low,similar_high,k5,k10,k20,toronto_rebuilt,toronto_mid_half_low,toronto_mid_half_high,percentile,similar_lens,city_lens,estimate
+rent_burden_pct,M1E,30.9,33.4,31.3,36.9,below,below,below,38.7,32.4,42.2,19,better,better,True
+rent_burden_pct,M1G,27.7,32.7,30.5,37.9,below,below,below,38.7,32.4,42.2,9,better,better,True
+rent_burden_pct,M1H,30.2,35.4,32.2,40.9,below,below,below,38.7,32.4,42.2,16,better,better,True
+rent_burden_pct,M1J,27.3,37.8,34.4,42.3,below,below,below,38.7,32.4,42.2,7,better,better,True
+core_need_tenants_pct,M1E,37.1,30.8,28.0,33.0,above,above,above,27.5,23.4,31.5,95,worse,worse,True
+core_need_tenants_pct,M1G,32.7,33.6,29.5,35.0,in range,in range,in range,27.5,23.4,31.5,84,neutral,worse,True
+core_need_tenants_pct,M1H,24.7,29.2,28.5,31.4,below,below,below,27.5,23.4,31.5,36,better,neutral,True
+core_need_tenants_pct,M1J,33.1,27.8,26.6,29.2,above,above,above,27.5,23.4,31.5,85,worse,worse,True
+average_rent_dollars,M1E,1093,1348,1291,1478,below,below,below,1558,1314,1790,0,lower,lower,True
+average_rent_dollars,M1G,1100,1256,1213,1382,below,below,below,1558,1314,1790,1,lower,lower,True
+average_rent_dollars,M1H,1414,1457,1380,1596,in range,in range,in range,1558,1314,1790,35,neutral,neutral,True
+average_rent_dollars,M1J,1333,1537,1373,1634,below,below,in range,1558,1314,1790,27,neutral,neutral,True
