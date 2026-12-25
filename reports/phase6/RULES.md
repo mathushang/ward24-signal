@@ -36,3 +36,19 @@ So the most a rent result can score is 2 agreeing checks. It must be shown as "2
 ## Changes after seeing results
 
 None.
+
+# Phase 6 rules, part A2: repairs or crowding?
+
+Written 24 December 2026, after the core housing need result and **before looking at any repair or crowding figure**.
+
+**Question:** in M1E and M1J, do homes needing major repairs, or crowded homes, stand out the way core housing need does?
+
+| Measure | Definition (2021 Census Profile) | Direction |
+|---|---|---|
+| Major repairs | occupied homes needing major repairs / all occupied homes with a reported condition | higher is worse |
+| Crowding | households in "not suitable" housing (too few bedrooms for the household) / all households | higher is worse |
+
+- Same areas, same twins, same lenses and same robustness test (5, 10 and 20 twins) as part A. Counts are summed, so no percent conversion is needed.
+- These rows cover **all** households, owners and renters. They can point to a likely driver for tenants, not prove one.
+- **Reading the result:** a measure is called a "likely driver" in an area only if it is worse than similar places and robust. If both are, say both. If neither is, say the census does not show what drives it.
+- No official target is used for either. No trend.
