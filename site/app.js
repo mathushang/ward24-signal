@@ -1,4 +1,4 @@
-/* Ward 24 Signal dashboard. Diagnosis-first story built only from data/*.json (copies of dashboard/*.json).
+/* Ward 24 Signal. A three-minute summary in front, the full diagnosis-first story behind it, built only from data/*.json (copies of dashboard/*.json).
    Every number on the page is read from those files at load time. No tracking, no calls outside this site. */
 (function () {
   "use strict";
@@ -144,6 +144,108 @@
   }
   const pill = (cls, text) => `<span class="pill ${cls}">${esc(text)}</span>`;
   const isStory = (r) => r && !r.measure.startsWith("311_") && r.measure !== "capital_per_resident" && AREAS.includes(r.area);
+
+  // ---------- front page: the three-minute summary
+  let geo = null, fullMapDone = false;
+  const loadGeo = () => geo || (geo = Promise.all(["areas", "ward24", "roads"].map((n) => fetch(`data/${n}.geojson`).then((r) => r.json()))));
+  function showView(name, targetId) {
+    $("#view-brief").hidden = name !== "brief";
+    $("#view-full").hidden = name !== "full";
+    if (name === "full" && !fullMapDone) {
+      fullMapDone = true;
+      renderMap().catch((e) => { $("#map").textContent = "Map could not load."; console.error(e); });
+    }
+    const t = targetId && document.getElementById(targetId);
+    if (t) t.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+  }
+  function renderBrief() {
+    const B = ED.brief || {};
+    const rows = SCROWS.filter(isStory).filter((r) => cellClass(r) !== "few");
+    const n = { bad: 0, good: 0, flat: 0 };
+    rows.forEach((r) => { const c = cellClass(r); n[c === "neutral" ? "flat" : c]++; });
+    const total = n.bad + n.good + n.flat;
+    const measures = new Set(rows.map((r) => r.measure)).size;
+    const att = (B.attention || []).filter((a) => ED.findings[a.finding] && SC[a.row]);
+    const good = (B.going_well || []).filter((g) => ED.findings[g.finding]);
+    const things = att.length === 1 ? "one thing stands" : `${word(att.length)} things stand`;
+
+    $("#b-kicker").textContent = B.kicker || "";
+    $("#b-h").textContent = n.good + n.flat > n.bad ? `Most of Ward 24 keeps pace. ${cap(things)} out.` : `${cap(things)} out in Ward 24.`;
+    $("#b-support").textContent = `We compared ${word(AREAS.length)} parts of the ward with similar Toronto neighbourhoods on ${measures} everyday measures, from housing to road safety.`;
+    const pct = (v) => (v / total) * 100;
+    $("#b-split").innerHTML = `<div class="split-bar"><i class="good" style="width:${pct(n.good)}%"></i><i class="flat" style="width:${pct(n.flat)}%"></i><i class="bad" style="width:${pct(n.bad)}%"></i></div>
+      <div class="split-key"><span class="good">▲ ${n.good} better</span><span>${n.flat} about the same</span><span class="bad">▼ ${n.bad} behind</span></div>`;
+    $("#b-split").setAttribute("aria-label", `${n.good} results better than similar places, ${n.flat} about the same, ${n.bad} behind.`);
+    $("#b-meta").textContent = `Scarborough-Guildwood · independent volunteer project · public data to late 2026`;
+    $("#b-promise").textContent = B.promise || "";
+    $("#b-method").textContent = [B.method, B.priority_note].filter(Boolean).join(" ");
+
+    $("#b-attention").innerHTML = att.map((a, i) => {
+      const f = ED.findings[a.finding], r = SC[a.row];
+      const q = (f.suggestions || [])[a.ask || 0];
+      const owner = f.owner ? `<div><dt>Who is responsible</dt><dd>${esc(a.owner_short || f.owner.text)} <a href="${esc(f.owner.url)}">Source</a></dd></div>` : "";
+      return `<article class="card attn" id="b-${esc(a.finding)}">
+        <div class="tagline"><span class="num-badge">${i + 1}</span><span class="pill area">${esc(a.topic)} · ${esc(f.area)}</span>${a.tier ? pill(a.tier === "On watch" ? "flat" : "bad", a.tier) : ""}</div>
+        <h3 class="card-h">${esc(a.headline || f.title)}</h3>
+        <p class="card-s">${esc(resolve(a.line || f.short))}</p>
+        ${cmpChart(a.row)}
+        <dl class="use">
+          ${a.affects ? `<div><dt>Who it affects</dt><dd>${esc(resolve(a.affects))}</dd></div>` : ""}
+          ${owner}
+          ${q ? `<div class="ask"><dt>A question worth asking</dt><dd>${esc(q)}</dd></div>` : ""}
+        </dl>
+        <div class="sure"><span class="sure-l">${dotsHTML(r)}${r.agreement} of 4 checks agree</span>
+          <button class="link-btn" data-go="f-${esc(a.finding)}">See the evidence</button></div>
+      </article>`;
+    }).join("");
+
+    $("#b-good-sum").textContent = `${cap(word(good.length))} places where parts of Ward 24 do better than similar neighbourhoods.`;
+    $("#b-good").innerHTML = good.map((g) => {
+      const f = ED.findings[g.finding];
+      return `<article class="card">
+        <div class="tagline">${pill("good", "▲ Better")}${pill("area", f.area)}</div>
+        <h3 class="card-h">${esc(g.headline || f.title)}</h3>
+        <p class="card-s">${esc(resolve(f.short))}</p>
+        <button class="link-btn" data-go="f-${esc(g.finding)}">See the evidence</button>
+      </article>`;
+    }).join("");
+
+    const shared = (ED.groups.find((g) => g.key === "shared") || { findings: [] }).findings.length;
+    const w = B.watching || [];
+    $("#b-more").textContent = (w.length ? `Also in the evidence: ${w.join(", ")}. ` : "") +
+      `Plus ${word(shared)} gaps Ward 24 shares with much of Toronto, and every measure for every area with its sources.`;
+
+    document.querySelectorAll("#view-brief [data-go]").forEach((b) => b.addEventListener("click", () => showView("full", b.dataset.go)));
+    $("#to-full").addEventListener("click", () => showView("full"));
+    $("#to-brief").addEventListener("click", (e) => { e.preventDefault(); showView("brief"); });
+    renderBriefMap(att).catch((e) => { $("#b-map").textContent = "Map could not load."; console.error(e); });
+  }
+  async function renderBriefMap(att) {
+    const [areas, ward, roads] = await loadGeo();
+    const num = {}; att.forEach((a, i) => { num[SC[a.row].area] = i + 1; });
+    const key = {}; att.forEach((a) => { key[SC[a.row].area] = a.finding; });
+    const map = L.map("b-map", { zoomSnap: 0, zoomControl: false, attributionControl: false, dragging: false,
+      scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false });
+    const go = (a) => { const t = key[a] && document.getElementById("b-" + key[a]); if (t) t.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    const merged = {};
+    areas.features.forEach((f) => { (merged[f.properties.area] = merged[f.properties.area] || []).push(f); });
+    Object.entries(merged).forEach(([a, feats]) => {
+      L.geoJSON({ type: "FeatureCollection", features: feats }, { style: { color: "#ffffff", weight: 1.5, fillColor: num[a] ? "#F1D9D0" : "#EAE6DF", fillOpacity: 1 } })
+        .on("click", () => go(a)).addTo(map);
+    });
+    L.geoJSON(roads, { filter: (f) => /LineString/.test(f.geometry.type), style: (f) => ({ color: "#A39A90", opacity: 0.45, weight: f.properties.kind === "expressway" ? 2.5 : 1, interactive: false }) }).addTo(map);
+    const wl = L.geoJSON(ward, { style: { color: "#5A514A", weight: 1.5, fill: false, interactive: false } }).addTo(map);
+    Object.entries(merged).forEach(([a, feats]) => {
+      const p = feats[0].properties;
+      const html = num[a] ? `<span class="hot"><b>${num[a]}</b>${a}</span>` : `<span class="quiet">${a}</span>`;
+      L.marker([p.label_lat, p.label_lon], { icon: L.divIcon({ className: "area-pin", html, iconSize: null }), keyboard: false, title: a }).on("click", () => go(a)).addTo(map);
+    });
+    const bounds = wl.getBounds();
+    const fit = () => { if (!document.getElementById("b-map").offsetWidth) return; map.invalidateSize(false); map.fitBounds(bounds, { padding: [12, 12], animate: false }); };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById("b-map"));
+    else window.addEventListener("resize", fit);
+  }
 
   // ---------- verdict, status, drivers
   function renderTop() {
@@ -360,7 +462,7 @@
     return { color: on ? "#2B241F" : "#ffffff", weight: on ? 2.5 : 1.5, fillColor: AREA_FILL[a] || "#EEEAE4", fillOpacity: dim ? 0.35 : 1 };
   }
   async function renderMap() {
-    const [areas, ward, roads] = await Promise.all(["areas", "ward24", "roads"].map((n) => fetch(`data/${n}.geojson`).then((r) => r.json())));
+    const [areas, ward, roads] = await loadGeo();
     const map = L.map("map", { zoomSnap: 0, zoomControl: false, attributionControl: false, dragging: false,
       scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false });
     const merged = {};
@@ -378,7 +480,7 @@
       L.marker([p.label_lat, p.label_lon], { icon, keyboard: false, title: a }).on("click", () => setFilter(a)).addTo(map);
     });
     const bounds = wl.getBounds();
-    const fit = () => { map.invalidateSize(false); map.fitBounds(bounds, { padding: [12, 12], animate: false }); };
+    const fit = () => { if (!document.getElementById("map").offsetWidth) return; map.invalidateSize(false); map.fitBounds(bounds, { padding: [12, 12], animate: false }); };
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById("map"));
     else window.addEventListener("resize", fit);
@@ -400,8 +502,8 @@
     $("#edition").textContent = CHANGES && CHANGES.edition ? CHANGES.edition : 1;
   }
   function wireTabs() {
-    document.querySelectorAll(".tabs a").forEach((a) => a.addEventListener("click", () => {
-      document.querySelectorAll(".tabs a").forEach((x) => x.classList.toggle("active", x === a));
+    document.querySelectorAll(".tabs a:not(.back)").forEach((a) => a.addEventListener("click", () => {
+      document.querySelectorAll(".tabs a:not(.back)").forEach((x) => x.classList.toggle("active", x === a));
     }));
   }
 
@@ -412,12 +514,11 @@
     SCROWS = sc.rows; SCROWS.forEach((r) => (SC[r.id] = r));
     fi.rows.forEach((f) => (FIND[f.id] = f));
     LIMITS = li.rows; ED = ed; CHANGES = ch; META = sc.meta;
-    renderTop(); renderSections(); renderGrid(); renderTrust(); wireTabs();
+    renderTop(); renderSections(); renderGrid(); renderTrust(); wireTabs(); renderBrief();
     $("#show-all").addEventListener("click", () => setFilter(filter));
-    renderMap().catch((e) => { $("#map").textContent = "Map could not load."; console.error(e); });
   }
   boot().catch((e) => {
-    document.querySelector("main").insertAdjacentHTML("afterbegin",
+    document.querySelector("#view-brief main").insertAdjacentHTML("afterbegin",
       '<div class="card"><p><b>Data could not load.</b> Open this page through a local web server (see the project README), not as a file.</p></div>');
     console.error(e);
   });

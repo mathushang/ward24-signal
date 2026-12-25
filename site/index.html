@@ -4,11 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ward 24 Signal</title>
-  <meta name="description" content="An independent, volunteer-built look at where Ward 24 (Scarborough-Guildwood) falls behind places like it, and why. Built on public data.">
+  <meta name="description" content="An independent, volunteer-built summary of what stands out in Ward 24 (Scarborough-Guildwood), who is responsible, and what to ask. Built on public data.">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="view-brief">
+    <div class="band">
+      <div class="wrap">
+        <header class="glass slim">
+          <div class="title-row">
+            <h1>Ward 24 Signal</h1>
+            <p class="meta" id="b-meta">Scarborough-Guildwood</p>
+          </div>
+        </header>
+        <section class="verdict" aria-labelledby="b-h">
+          <p class="question" id="b-kicker"></p>
+          <h2 id="b-h"></h2>
+          <p class="support" id="b-support"></p>
+          <div class="split" id="b-split" role="img"></div>
+        </section>
+      </div>
+    </div>
+    <main class="wrap">
+      <section class="sec" aria-labelledby="b-att-h">
+        <div class="sec-head">
+          <h2 id="b-att-h">Needs a closer look</h2>
+          <p class="sum" id="b-promise"></p>
+        </div>
+        <div class="brief-layout">
+          <article class="card where-card">
+            <h3 class="card-h">Where</h3>
+            <p class="card-s">The ward's five postal areas. Numbers match the cards.</p>
+            <div id="b-map" role="img" aria-label="Map of Ward 24 showing which postal areas the numbered cards are about."></div>
+          </article>
+          <div class="stack" id="b-attention"></div>
+        </div>
+        <p class="method" id="b-method"></p>
+      </section>
+      <section class="sec" aria-labelledby="b-good-h">
+        <div class="sec-head">
+          <h2 id="b-good-h">Going well</h2>
+          <p class="sum" id="b-good-sum"></p>
+        </div>
+        <div class="three" id="b-good"></div>
+      </section>
+      <section class="sec">
+        <article class="card more-card">
+          <div>
+            <h3 class="card-h">There is more behind this page</h3>
+            <p class="card-s" id="b-more"></p>
+          </div>
+          <button class="btn" id="to-full">See the full evidence</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="view-full" hidden>
   <div class="band">
     <div class="wrap">
       <header class="glass">
@@ -17,6 +70,7 @@
           <p class="meta" id="meta-line">Scarborough-Guildwood</p>
         </div>
         <nav class="tabs" aria-label="Sections">
+          <a href="#" id="to-brief" class="back">← Summary</a>
           <a href="#overview" class="active">Overview</a>
           <a href="#problems">Clear gaps</a>
           <a href="#watch">Watch</a>
@@ -77,6 +131,7 @@
       </details>
     </section>
   </main>
+  </div>
 
   <footer class="wrap foot">
     <details class="fold trust">

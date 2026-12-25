@@ -47,6 +47,8 @@ To rebuild the data: `python scripts/refresh.py` (full pipeline; needs the manua
 - [x] Phase 3: tested the top Phase 2 signals. M1G robbery is a solid gap; M1J robbery and auto theft are real but localised; M1E library access is real but modest (M1G's was an artefact of straight-line distance); M1E and M1G have far more tree canopy than similar places (2018 data). Dashboard data in `dashboard/`. See `reports/phase3/README.md`.
 - [x] Phase 4: four lenses per row (twins, whole city, official standard, trend) with an agreement count and shared-gap flags. M1J rental buildings is the only 4-of-4 finding; robbery signals weaken on 12-year trends; M1E's serious-collision advantage is shrinking. See `reports/phase4/README.md`.
 - [x] Phase 5: insights dashboard in `site/` (headline findings, scorecard with four-lens dots, ward map filter, findings with why it matters, owners and clearly labelled suggestions, questions for City staff, limits). Local preview only.
+- [x] Phase 5b: three-minute summary page in front of the full dashboard, ordered by topics the councillor, the mayor and voters name as priorities. Findings are not changed by that order.
+- [ ] Phase 6: rent burden and transit access. Source notes in `reports/sources/`, nothing computed yet.
 - [ ] Phase 2b: weather-based early warning, backtested
 - [ ] Phase 3: site and first brief
 - [ ] Phase 4: monthly refresh and outreach

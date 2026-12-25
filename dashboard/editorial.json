@@ -603,5 +603,70 @@
       "strengths": "What keeps break-ins in M1E, M1H and M1J below similar places, while robbery in M1G and M1J runs above them?",
       "shared": "Why does M1H trail most of Toronto on child care spaces and distance to a park, when it matches places with similar residents?"
     }
+  },
+  "brief": {
+    "note": "Front-page summary copy, written by the project volunteer. Numbers are placeholders filled from scorecard.json and findings.json.",
+    "kicker": "What stands out in Ward 24, from public data",
+    "promise": "For each one: what the data shows, who is responsible, and a question worth asking.",
+    "attention": [
+      {
+        "finding": "P1",
+        "row": "housing_yellow_red:M1J",
+        "topic": "Housing",
+        "headline": "Rental buildings in M1J are in poor shape, and getting worse",
+        "line": "About {{sc:housing_yellow_red:M1J:value|r0}} rental homes per 100 renter households are in buildings the City rates 'needs improvement'. In similar places it is about {{sc:housing_yellow_red:M1J:expected|r0}}.",
+        "affects": "About {{f:1b-1c-M1J-buildings:ev0|int}} rental homes, in an area of about {{sc:housing_yellow_red:M1J:residents_2021|int}} residents (estimates, 2021 Census).",
+        "owner_short": "RentSafeTO, the City's apartment building standards program.",
+        "ask": 0,
+        "tier": "Clear gap",
+        "priority": "Housing is a stated priority of the councillor, the mayor and voters."
+      },
+      {
+        "finding": "W1",
+        "row": "crime_robbery:M1G",
+        "topic": "Community safety",
+        "tier": "On watch",
+        "priority": "Community safety is a stated priority of the councillor, the mayor and voters.",
+        "headline": "Robbery runs above similar places in M1G and M1J, after a long decline",
+        "line": "M1G had {{f:3-M1G-robbery:observed|int}} reported robberies in 21 months, against about {{f:3-M1G-robbery:expected|int}} expected. M1J had {{f:3-M1J-robbery:observed|int}}, against about {{f:3-M1J-robbery:expected|int}}.",
+        "affects": "About {{sc:crime_robbery:M1G:residents_2021|int}} residents in M1G and {{sc:crime_robbery:M1J:residents_2021|int}} in M1J (estimates, 2021 Census).",
+        "owner_short": "Toronto Police Service, governed by the Toronto Police Service Board.",
+        "ask": 0
+      }
+    ],
+    "going_well": [
+      {
+        "finding": "S1",
+        "headline": "Fewer break-ins"
+      },
+      {
+        "finding": "S2",
+        "headline": "Recreation centres are close"
+      },
+      {
+        "finding": "S3",
+        "headline": "More tree cover (2018 data)"
+      }
+    ],
+    "watching": [
+      "the small, distant library branch in M1E",
+      "auto theft in M1J",
+      "road safety in M1E",
+      "low 311 reporting in M1J"
+    ],
+    "method": "How sure are we? Every result is checked four ways: against similar Toronto neighbourhoods, against the whole city, against an official target where one exists, and against the area's own trend.",
+    "parked": [
+      {
+        "finding": "P2",
+        "row": "library_size:M1E",
+        "topic": "Libraries",
+        "headline": "Many M1E residents are far from a library, and the branch is small",
+        "line": "The nearest branch is {{ratio:library_size:M1E}} the size of branches near similar places, and the average walk to a library is about {{sc:walk_library:M1E:value|r1}} km.",
+        "affects": "About {{f:3-M1E-library:residents_beyond_1_5km|int}} M1E residents live more than 1.5 km on foot from any branch (estimate, 2021 Census).",
+        "owner_short": "Toronto Public Library Board, which sets branch locations, sizes and hours.",
+        "ask": 0
+      }
+    ],
+    "priority_note": "Order follows topics named as priorities by the ward councillor, the mayor and Toronto voter polls in fall 2026. Findings are not changed by that order."
   }
 }
