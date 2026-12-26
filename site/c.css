@@ -120,3 +120,35 @@ html{scroll-behavior:smooth}
  #view-brief .qs{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){#view-brief .hero h1 i{animation:none;transform:none}#view-brief .hero,#view-brief .stage,#view-brief .mark .txt>*,#view-brief .sub,#view-brief .talk{transform:none!important}#view-brief .bio .big span{color:var(--ink)}#view-brief .talk .wash{animation:none}html{scroll-behavior:auto}}
+
+/* hierarchy pass: giant type only for a name or a number; sentences stay at reading size */
+#view-brief .hero h1{font-size:min(9vw,19svh)}
+#view-brief .hero p{font-size:clamp(18px,1.6vw,26px);line-height:1.22;letter-spacing:-.02em;max-width:19em}
+#view-brief .score{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);padding:clamp(70px,9vw,150px) var(--pad) 0;transform:translateY(calc((1 - var(--p,1))*60px))}
+#view-brief .score div{border-top:1px solid var(--ink);padding-top:10px}
+#view-brief .score b{display:block;font-weight:400;font-size:clamp(64px,11vw,190px);line-height:.86;letter-spacing:-.06em}
+#view-brief .score span{display:block;margin-top:10px;font-size:clamp(15px,1.3vw,20px);letter-spacing:-.012em}
+#view-brief .score p{grid-column:1/4;margin:clamp(14px,1.6vw,26px) 0 0;color:var(--quiet);font-size:15px;max-width:44em}
+#view-brief .mark h2{font-size:clamp(34px,3.6vw,64px)!important;line-height:.95}
+#view-brief .say{font-size:clamp(19px,1.5vw,24px)!important;line-height:1.22;margin-top:clamp(10px,1vw,16px);max-width:19em}
+#view-brief .strip{margin:clamp(22px,2.4vw,40px) 0 0;display:grid;gap:0}
+#view-brief .strip div{display:grid;grid-template-columns:9.5em 1fr;gap:var(--pad);padding:11px 0;border-top:1px solid var(--rule)}
+#view-brief .strip div:last-child{border-bottom:1px solid var(--rule)}
+#view-brief .strip dt{color:var(--quiet);font-size:13px}
+#view-brief .strip dd{margin:0;font-size:15px;line-height:1.35}
+#view-brief .strip a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#view-brief .meter{display:inline-flex;gap:3px;margin-right:10px;vertical-align:.08em}
+#view-brief .meter i{width:16px;height:5px;background:var(--rule)}
+#view-brief .meter i.on{background:var(--ink)}
+#view-brief .go{margin-top:18px}
+#view-brief .talk h2{font-size:clamp(36px,5.4vw,96px)}
+#view-brief .line b{font-size:clamp(22px,2.3vw,38px);letter-spacing:-.035em}
+#view-brief .line::after{font-size:clamp(22px,2.3vw,38px)}
+@media (min-width:861px){#view-brief .mark .strip{margin-top:auto}#view-brief .mark .txt{justify-content:flex-start}}
+@media (max-width:860px){
+ #view-brief .hero h1{font-size:clamp(56px,17vw,120px)}
+ #view-brief .mark{display:flex;flex-direction:column}#view-brief .mark .stage{order:-1}#view-brief .mark .txt{margin-top:18px}
+ #view-brief .score b{font-size:clamp(56px,19vw,120px)}
+ #view-brief .strip div{grid-template-columns:8em 1fr}
+ #view-brief .areas button{font-size:clamp(30px,9vw,60px)}
+}

@@ -166,31 +166,32 @@ async function init() {
   $("#c-main").innerHTML = `
   <section class="intro" id="c-top"><div class="hero">
     <video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" poster="loops/ward24-first.jpg"></video>
-    <div class="in"><h1><span><i>Most of Ward 24</i></span><span><i>keeps pace.</i></span><span><i>${esc(things)}</i></span></h1>
-    <p>An independent look at one Toronto ward, built from public data and checked against places like it.</p></div>
+    <div class="in"><h1><span><i>Ward 24</i></span><span><i>Signal</i></span></h1>
+    <p>Most of the ward keeps pace with similar places. ${esc(things)}</p></div>
   </div></section>
 
-  <section class="bio">
-    <ul class="s"><li>${N(residents)} residents</li><li>${W.cap(W.word(W.AREAS.length))} postal areas</li><li>${T.measures} measures</li><li class="q">${CTX.cells.length} Toronto areas compared</li><li style="margin-top:14px"><i class="dot"></i>Lime marks what needs a look</li></ul>
-    <p class="big" id="c-words">${words.split(" ").map((w) => `<span>${esc(w)}</span>`).join(" ")}</p>
+  <section class="score">
+    <div><b>${T.n.good}</b><span>better than similar places</span></div>
+    <div><b>${T.n.flat}</b><span>about the same</span></div>
+    <div><b>${T.n.bad}</b><span>behind</span></div>
+    <p>${T.rows.length} results: ${T.measures} everyday measures in ${W.word(W.AREAS.length)} parts of the ward, each compared with the Toronto areas most like it.</p>
   </section>
 
   <section class="marks" id="c-findings">
     <article class="mark flip" style="--c:var(--stone)">
-      <div class="txt"><h2>Where the gaps sit</h2>
-        <p class="say">This is the ward's real outline. Each area rises by the number of results where it trails similar places, and turns lime as it does.</p>
-        <ul class="facts s">${W.AREAS.map((a) => `<li>${a}<span>${esc(names(a))}</span></li>`).join("")}</ul>
-        <div class="state s"><i class="dot"></i>Tap an area to see everything about it</div></div>
+      <div class="txt"><h2>Where the ${T.n.bad} sit</h2>
+        <p class="say">Each area rises by its number of results behind. Tap one to open it.</p></div>
       <div class="stage" id="c-ward" role="img" aria-label="A 3D model of Ward 24. ${W.AREAS.map((a) => `${a}: ${(T.by[a] || {}).bad || 0} results behind`).join(". ")}."></div>
     </article>
-    ${att.map((a, i) => { const f = F[a.finding], r = W.SC[a.row], q = (f.suggestions || [])[a.ask || 0], ch = checkWords(r);
+    ${att.map((a, i) => { const f = F[a.finding], r = W.SC[a.row], n = r.checks_that_apply || 4;
       return `<article class="mark${i % 2 ? " flip" : ""}" style="--c:var(--${tones[i % 3]})">
-      <div class="txt"><h2>${esc(a.headline || f.title)}</h2>
-        <p class="say">${esc(W.resolve(a.line || f.short))}</p>
-        <ul class="facts s">${ch.map(([n, t, bad]) => `<li>${bad ? '<i class="dot"></i>' : '<i class="dot off"></i>'}${esc(t)}<span>${esc(n)}</span></li>`).join("")}
-          ${a.affects ? `<li class="wide">${esc(W.resolve(a.affects))}<span>Who it affects</span></li>` : ""}
-          ${f.owner ? `<li class="wide">${esc(a.owner_short || f.owner.text)} <a href="${esc(f.owner.url)}" style="text-decoration:underline">Source</a><span>Who is responsible</span></li>` : ""}</ul>
-        <div class="state s">${esc(f.area)} · ${esc(areasOf(f).map(names).join(" · "))}</div>
+      <div class="txt"><h2>${esc(a.topic)}, ${esc(f.area)}</h2>
+        <p class="say">${esc(a.headline || f.title)}.</p>
+        <dl class="strip">
+          ${a.affects ? `<div><dt>Who it affects</dt><dd>${esc(W.resolve(a.affects))}</dd></div>` : ""}
+          ${f.owner ? `<div><dt>Who is responsible</dt><dd>${esc(a.owner_short || f.owner.text)} <a href="${esc(f.owner.url)}">Source</a></dd></div>` : ""}
+          <div><dt>How sure</dt><dd><span class="meter">${Array.from({ length: n }, (_, k) => `<i class="${k < r.agreement ? "on" : ""}"></i>`).join("")}</span>${esc(W.checksText(r))}${a.sure_note ? " " + esc(a.sure_note) : ""}</dd></div>
+        </dl>
         <a class="go" href="#" data-ev="f-${esc(a.finding)}">See the evidence</a></div>
       <div class="stage" data-find="${i}" role="img"></div>
     </article>`; }).join("")}
@@ -227,7 +228,7 @@ async function init() {
     const bad = rows.filter((r) => W.cellClass(r) === "bad").sort(ord), gd = rows.filter((r) => W.cellClass(r) === "good").sort(ord), hid = rows.filter((r) => r.shared_gap && W.cellClass(r) !== "bad").sort(ord);
     const grp = (t, list, lab, c) => list.length ? `<h4 class="grp">${t}</h4>${list.map((r) => line(r, lab, c)).join("")}` : "";
     $("#c-x").innerHTML = `<p class="xnote">${esc(names(a))}${pop[a] ? `, about ${N(Math.round(pop[a] / 100) * 100)} residents` : ""}. ${by.bad} behind, ${by.flat} about the same, ${by.good} better.${pop[a] && pop[a] < 5000 ? " A small area, so read it with care." : ""}</p>
-      <section class="index">${grp("Behind similar places", bad, '<i class="dot"></i>Behind', "var(--lime)")}${grp("Matches similar places, but behind Toronto or an official target", hid, "Shared gap", "var(--stone)")}${grp("Better than similar places", gd, "Better", "var(--moss)")}
+      <section class="index">${grp("Behind similar places", bad, 'Behind', "var(--lime)")}${grp("Matches similar places, but behind Toronto or an official target", hid, "Shared gap", "var(--stone)")}${grp("Better than similar places", gd, "Better", "var(--moss)")}
       ${!bad.length && !gd.length && !hid.length ? `<p class="xnote" style="padding-left:0">Nothing stands out here. Every result is close to similar places.</p>` : ""}</section>`;
   }
   explore(worst);
@@ -243,12 +244,10 @@ async function init() {
   });
 
   // scroll-linked transitions, as on mathushan.ca concept C
-  const hero = $(".hero"), wordsEl = $$("#c-words span"), movers = $$("#view-brief .mark, #view-brief .sub, #view-brief .talk");
+  const hero = $(".hero"), movers = $$("#view-brief .mark, #view-brief .sub, #view-brief .talk, #view-brief .score");
   const onScroll = () => {
     if ($("#view-brief").hidden) return; const vh = innerHeight;
     hero.style.setProperty("--p", Math.max(0, Math.min(1, scrollY / (vh * 0.9))).toFixed(3));
-    const wb = $("#c-words").getBoundingClientRect(), k = Math.max(0, Math.min(1, (vh * 0.82 - wb.top) / (wb.height + vh * 0.25)));
-    wordsEl.forEach((s, i) => s.classList.toggle("in", i < k * wordsEl.length));
     if (!calm) movers.forEach((m) => m.style.setProperty("--p", Math.max(0, Math.min(1, (vh - m.getBoundingClientRect().top) / (vh * 0.62))).toFixed(3)));
   };
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
