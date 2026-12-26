@@ -7,35 +7,13 @@
   <meta name="description" content="An independent, volunteer-built summary of what stands out in Ward 24 (Scarborough-Guildwood), who is responsible, and what to ask. Built on public data.">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="c.css">
 </head>
 <body>
   <div id="view-brief">
-    <div class="band slim-band">
-      <div class="wrap">
-        <header class="glass">
-          <div class="title-row">
-            <h1>Ward 24 Signal</h1>
-            <p class="meta">Scarborough-Guildwood · independent volunteer project · public data</p>
-          </div>
-          <nav class="tabs" aria-label="Views">
-            <a href="#" id="m-story" class="active">Story</a>
-            <a href="#" id="m-explore">Explore an area</a>
-            <a href="#" id="m-full">Full evidence</a>
-          </nav>
-        </header>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="stage">
-        <div class="map-pane card">
-          <div class="map-box" id="s-map"><svg id="s-svg" role="img" aria-label="Map of Ward 24 and its five postal areas"></svg><div class="map-labels" id="s-labels"></div></div>
-          <p class="map-cap" id="s-cap"></p>
-        </div>
-        <div class="pane" id="s-pane" aria-live="polite"></div>
-      </div>
-      <nav class="rail glass" id="s-rail" aria-label="Story steps"></nav>
-    </div>
+    <header class="top s"><a href="#c-top">Ward 24 Signal</a><span class="live q"><i class="dot"></i>Scarborough-Guildwood, from public data</span><span class="gap"></span>
+      <nav><a href="#c-findings">Findings</a><a href="#c-explore">Explore</a><a href="#" id="m-full">Evidence</a></nav></header>
+    <main id="c-main"></main>
   </div>
 
   <div id="view-full" hidden>
@@ -47,7 +25,7 @@
           <p class="meta" id="meta-line">Scarborough-Guildwood</p>
         </div>
         <nav class="tabs" aria-label="Sections">
-          <a href="#" id="to-brief" class="back">← Story</a>
+          <a href="#" id="to-brief" class="back">← Back</a>
           <a href="#overview" class="active">Overview</a>
           <a href="#problems">Clear gaps</a>
           <a href="#watch">Watch</a>
@@ -128,7 +106,7 @@
   </footer>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="story.js"></script>
+  <script type="module" src="c.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

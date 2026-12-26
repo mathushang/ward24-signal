@@ -1,0 +1,122 @@
+/* Ward 24 Signal front page, in the mathushan.ca concept C system: white page, Host Grotesk, huge tight type,
+   flat colour panels, lime only for what needs attention. Scoped to #view-brief so the evidence view is untouched. */
+@font-face{font-family:"Host Grotesk";src:url("fonts/host-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 800;font-display:swap}
+html{scroll-behavior:smooth}
+#view-brief{--hh:46px;--ink:#191919;--quiet:#8A8A86;--rule:#E4E4E0;--steel:#A9BCC9;--moss:#A9B994;--gold:#E8BA55;--stone:#DEDFDB;--lime:#A6E36B;--pad:clamp(16px,1.6vw,26px);--e:cubic-bezier(.16,1,.3,1);
+  background:#fff;color:var(--ink);font-family:"Host Grotesk",Helvetica,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:var(--pad)}
+#view-brief *{box-sizing:border-box}
+#view-brief a{color:inherit;text-decoration:none}
+#view-brief a:focus-visible,#view-brief button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#view-brief button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#view-brief .s{font-size:13px;letter-spacing:-.005em}
+#view-brief .q{color:var(--quiet)}
+#view-brief .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1.4px var(--ink);margin-right:8px;vertical-align:.02em}
+#view-brief .dot.off{background:#fff;box-shadow:0 0 0 1.4px rgba(25,25,25,.3)}
+
+#view-brief .top{position:fixed;inset:0 0 auto 0;z-index:600;height:var(--hh);display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);padding:0 var(--pad);background:#fff}
+#view-brief .top .gap{flex:1}
+#view-brief .top .live{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-brief .top nav{display:flex;gap:22px}
+#view-brief .top a:hover{opacity:.6}
+
+/* first screen */
+#view-brief .intro{padding:var(--hh) var(--pad) 0}
+#view-brief .hero{position:relative;height:calc(100svh - var(--hh) - var(--pad));min-height:430px;border-radius:6px;overflow:hidden;background:var(--steel);display:flex;align-items:flex-end;transform-origin:50% 100%;transform:scale(calc(1 - var(--p,0)*.07));border-radius:calc(6px + var(--p,0)*26px)}
+#view-brief .hero video{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:contain;object-position:100% 50%;pointer-events:none}
+#view-brief .hero .in{position:relative;z-index:1;padding:clamp(18px,2.3vw,40px);max-width:47%}
+#view-brief .hero h1{margin:0;font-weight:400;font-size:min(5.5vw,12.4svh);line-height:.9;letter-spacing:-.055em}
+#view-brief .hero h1 span{display:block;overflow:hidden;padding-bottom:.13em;margin-bottom:-.13em}
+#view-brief .hero h1 i{display:block;font-style:normal;transform:translateY(108%);animation:c-rise 1.25s var(--e) forwards}
+#view-brief .hero h1 span:nth-child(2) i{animation-delay:.09s}#view-brief .hero h1 span:nth-child(3) i{animation-delay:.18s}#view-brief .hero h1 span:nth-child(4) i{animation-delay:.27s}
+@keyframes c-rise{to{transform:none}}
+#view-brief .hero p{margin:clamp(14px,2.2svh,30px) 0 0;font-size:clamp(15px,1.25vw,19px);line-height:1.3;letter-spacing:-.012em;max-width:24em}
+
+/* big statement that inks in as you scroll */
+#view-brief .bio{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--pad);padding:clamp(90px,11vw,180px) var(--pad) 0}
+#view-brief .bio ul{grid-column:1/4;margin:0;padding:0;list-style:none;align-self:end}
+#view-brief .bio li{padding:1px 0}
+#view-brief .bio .big{grid-column:4/13;margin:0;font-size:clamp(26px,3.5vw,60px);line-height:1.04;letter-spacing:-.045em}
+#view-brief .bio .big span{color:#CFCFCB;transition:color .45s}
+#view-brief .bio .big span.in{color:var(--ink)}
+
+/* one finding per screen */
+#view-brief .marks{display:flex;flex-direction:column;gap:clamp(110px,13vw,200px);padding-top:clamp(90px,11vw,180px)}
+#view-brief .mark{display:grid;grid-template-columns:repeat(12,1fr);column-gap:calc(var(--pad)*2.6);padding:0 var(--pad);align-items:start;scroll-margin-top:var(--hh)}
+#view-brief .mark .txt{grid-column:1/5;grid-row:1}
+#view-brief .mark .stage{grid-column:5/13;grid-row:1;aspect-ratio:10/9;width:100%}
+#view-brief .mark.flip .txt{grid-column:9/13}#view-brief .mark.flip .stage{grid-column:1/9}
+#view-brief .stage{position:relative;border-radius:6px;background:var(--c);overflow:hidden;transform-origin:50% 0;transform:scale(calc(.86 + var(--p,1)*.14));border-radius:calc(30px - var(--p,1)*24px)}
+#view-brief .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#view-brief .mark .txt>*{transform:translateY(calc((1 - var(--p,1))*var(--d,40px)))}
+#view-brief .mark .txt>h2{--d:90px}#view-brief .mark .txt>.say{--d:130px}#view-brief .mark .txt>.facts{--d:170px}#view-brief .mark .txt>.state,#view-brief .mark .txt>.go{--d:200px}
+#view-brief .mark h2{margin:0;font-weight:400;font-size:clamp(40px,4.6vw,88px);line-height:.92;letter-spacing:-.055em;text-wrap:balance}
+#view-brief .say{margin:clamp(16px,1.8vw,30px) 0 0;font-size:clamp(17px,1.45vw,23px);line-height:1.25;letter-spacing:-.02em;max-width:21em}
+#view-brief .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px var(--pad);margin:clamp(22px,2.4vw,40px) 0 0;padding:0;list-style:none;max-width:30em}
+#view-brief .facts li span{display:block;color:var(--quiet)}
+#view-brief .facts li.wide{grid-column:1/3}
+#view-brief .state{display:flex;align-items:center;margin-top:clamp(22px,2.4vw,40px)}
+#view-brief .go{display:inline-block;margin-top:14px;font-size:17px;letter-spacing:-.012em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#view-brief .go:hover{text-decoration-thickness:2px}
+/* labels that sit on the 3D models */
+#view-brief .tag{position:absolute;z-index:2;transform:translate(-50%,0);text-align:center;white-space:nowrap;pointer-events:none;font-size:13px;line-height:1.2;transition:opacity .4s}
+#view-brief .tag b{display:block;font-weight:400;font-size:clamp(22px,2.3vw,40px);letter-spacing:-.045em;line-height:1}
+#view-brief .tag.pin{transform:translate(-50%,-100%);background:#fff;border-radius:4px;padding:5px 8px 4px;pointer-events:auto;cursor:pointer}
+#view-brief .tag.pin b{font-size:17px;letter-spacing:-.02em;display:inline;margin-left:6px}
+#view-brief .swap{position:absolute;z-index:3;left:clamp(12px,1.4vw,22px);top:clamp(12px,1.4vw,22px);display:flex;gap:16px;font-size:13px}
+#view-brief .swap button{opacity:.5;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#view-brief .swap button[aria-pressed=true]{opacity:1;text-decoration-thickness:2px}
+#view-brief .cap{position:absolute;z-index:3;left:clamp(12px,1.4vw,22px);right:clamp(12px,1.4vw,22px);bottom:clamp(10px,1.2vw,18px);font-size:13px;color:rgba(25,25,25,.62)!important}
+
+/* section lines, rows */
+#view-brief .sub{padding:clamp(110px,13vw,200px) var(--pad) clamp(18px,2vw,30px);margin:0;font-weight:400;font-size:clamp(28px,4.05vw,70px);line-height:1.02;letter-spacing:-.045em;scroll-margin-top:calc(var(--hh) - 60px);transform:translateY(calc((1 - var(--p,1))*70px))}
+#view-brief .index{padding:0 var(--pad)}
+#view-brief .line{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);align-items:baseline;width:100%;text-align:left;padding:clamp(14px,1.5vw,22px) 0;border-top:1px solid var(--rule);position:relative}
+#view-brief .line:last-child{border-bottom:1px solid var(--rule)}
+#view-brief .line b{grid-column:1/6;font-weight:400;font-size:clamp(26px,3.1vw,52px);line-height:1;letter-spacing:-.045em;transition:transform .6s var(--e)}
+#view-brief .line span{grid-column:6/11;font-size:17px;letter-spacing:-.012em;line-height:1.3}
+#view-brief .line em{grid-column:11/13;font-style:normal;text-align:right;font-size:13px}
+#view-brief .line::after{content:"";position:absolute;left:0;top:50%;width:.62em;height:.62em;margin-top:-.31em;border-radius:50%;background:var(--c,var(--stone));font-size:clamp(26px,3.1vw,52px);transform:scale(0);transition:transform .5s var(--e)}
+@media (hover:hover){#view-brief .line:hover b{transform:translateX(.95em)}#view-brief .line:hover::after{transform:scale(1)}}
+#view-brief .line.sm b{font-size:clamp(20px,2vw,32px);letter-spacing:-.035em}#view-brief .line.sm::after{font-size:clamp(20px,2vw,32px)}
+#view-brief .line.sm{padding:clamp(10px,1vw,16px) 0}
+#view-brief .areas{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.6vw,48px);padding:0 var(--pad) clamp(18px,2vw,30px)}
+#view-brief .areas button{font-size:clamp(34px,5.4vw,96px);letter-spacing:-.055em;line-height:1;color:#CFCFCB;transition:color .4s}
+#view-brief .areas button[aria-pressed=true],#view-brief .areas button:hover{color:var(--ink)}
+#view-brief .xnote{padding:0 var(--pad) clamp(18px,2vw,30px);margin:0;font-size:17px;letter-spacing:-.012em;max-width:44em}
+#view-brief .grp{padding:clamp(26px,3vw,44px) 0 10px;margin:0;font-weight:400;font-size:17px;letter-spacing:-.012em}
+
+/* closing panel */
+#view-brief .talk{position:relative;margin:clamp(90px,12vw,200px) var(--pad) 0;border-radius:6px;overflow:hidden;padding:clamp(22px,2.4vw,40px);display:flex;flex-direction:column;gap:clamp(40px,6vw,90px);background:#EEF0EC;transform-origin:50% 100%;transform:scale(calc(.88 + var(--p,1)*.12));border-radius:calc(34px - var(--p,1)*28px)}
+#view-brief .talk .wash{position:absolute;inset:-20%;z-index:0;filter:blur(70px);background:radial-gradient(38% 42% at 22% 30%,var(--steel) 0,transparent 70%),radial-gradient(40% 44% at 80% 24%,var(--gold) 0,transparent 70%),radial-gradient(46% 46% at 58% 84%,var(--moss) 0,transparent 70%),radial-gradient(28% 30% at 10% 88%,var(--lime) 0,transparent 70%);animation:c-drift 26s ease-in-out infinite alternate}
+@keyframes c-drift{to{transform:translate(4%,-3%) rotate(8deg) scale(1.08)}}
+#view-brief .talk>*:not(.wash){position:relative;z-index:1}
+#view-brief .talk h2{margin:0;font-weight:400;font-size:clamp(46px,8vw,150px);line-height:.9;letter-spacing:-.055em;max-width:9.5em}
+#view-brief .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad)}
+#view-brief .qs div{border-top:1px solid var(--ink);padding-top:12px}
+#view-brief .qs p{margin:8px 0 12px;font-size:clamp(17px,1.45vw,23px);line-height:1.25;letter-spacing:-.02em}
+#view-brief .qs button,#view-brief .reach a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#view-brief .reach{display:flex;justify-content:space-between;align-items:end;gap:var(--pad);flex-wrap:wrap}
+#view-brief .reach .mail{font-size:clamp(24px,3.4vw,58px);letter-spacing:-.045em;line-height:1;text-decoration-thickness:.045em;text-underline-offset:.16em}
+#view-brief .reach p{margin:0;max-width:34em}
+
+@media (min-width:861px){
+ #view-brief .marks{gap:clamp(72px,12vh,140px)}
+ #view-brief .mark{--h:min(calc(100svh - var(--hh) - var(--pad)),74vw);height:max(var(--h),520px);align-items:stretch}
+ #view-brief .mark .txt{display:flex;flex-direction:column;padding:clamp(6px,1.4vh,18px) 0 2px}
+ #view-brief .mark .stage{height:100%;aspect-ratio:auto}
+ #view-brief .mark h2{font-size:min(4.6vw,10.5svh)}
+ #view-brief .say{font-size:min(clamp(17px,1.45vw,23px),3.4svh)}
+ #view-brief .mark .facts{margin-top:auto;padding-top:20px}
+ #view-brief .mark .go{align-self:flex-start}
+}
+@media (max-width:860px){
+ #view-brief .top .live{display:none}
+ #view-brief .hero{height:auto;min-height:0;display:block;padding-bottom:0}#view-brief .hero video{position:static;width:100%;height:auto;aspect-ratio:10/9}#view-brief .hero .in{max-width:none;padding:22px var(--pad) 0}#view-brief .hero h1{font-size:clamp(44px,12.6vw,84px)}
+ #view-brief .hero{transform:none}
+ #view-brief .bio{display:block}#view-brief .bio ul{margin-bottom:26px}#view-brief .bio .big{font-size:clamp(26px,7.4vw,40px)}
+ #view-brief .mark{display:block}#view-brief .mark .txt{margin-top:20px}#view-brief .mark .stage{aspect-ratio:1}
+ #view-brief .mark h2{font-size:clamp(38px,10.5vw,64px)}
+ #view-brief .line b{grid-column:1/13}#view-brief .line span{grid-column:1/10}#view-brief .line em{grid-column:10/13}
+ #view-brief .qs{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){#view-brief .hero h1 i{animation:none;transform:none}#view-brief .hero,#view-brief .stage,#view-brief .mark .txt>*,#view-brief .sub,#view-brief .talk{transform:none!important}#view-brief .bio .big span{color:var(--ink)}#view-brief .talk .wash{animation:none}html{scroll-behavior:auto}}
