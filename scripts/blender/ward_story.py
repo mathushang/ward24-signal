@@ -9,7 +9,7 @@
   manifest --out DIR                 frame.json only: where labels, windows and pins sit in the frames
 
 Look (materials, lights, camera angle, building kit) follows the original neighbourhood loop, site/loops/ward24.mp4.
-Counts come from site/data. Layer counts under each area are baked into the frames. Lit windows and pins are not:
+Counts come from site/data. How much of each area rises (ahead) and sinks (behind) is baked into the frames. Lit windows and pins are not:
 the page draws those itself from the data. Houses, towers and trees are a toy layout, not real locations.
 """
 import argparse, csv, json, math, os, random, re, sys, time
@@ -37,6 +37,7 @@ def cell_class(r):          # same rule as cellClass in site/app.js
     return {"worse": "bad", "better": "good"}.get(d, "flat") if n >= 2 else "flat"
 STORY = [r for r in SC.values() if not r["measure"].startswith("311_") and r["measure"] != "capital_per_resident" and r["area"] in AREAS and cell_class(r) != "few"]
 TRAIL = {a: sum(r["area"] == a and cell_class(r) == "bad" for r in STORY) for a in AREAS}
+COUNT = {a: {k: sum(r["area"] == a and cell_class(r) == k for r in STORY) for k in ("good", "flat", "bad")} for a in AREAS}
 MATCH = "M1H"               # the example for "how we compare": one neighbourhood, so its ten matches are the ones the numbers use
 STEPS = [dict(kind="intro"), dict(kind="match", focus=[MATCH]), dict(kind="gaps")]
 for a in ED["brief"]["attention"]:
@@ -59,8 +60,8 @@ def inside(p, ring):
         a, b = ring[i], ring[i - 1]
         if (a[1] > p[1]) != (b[1] > p[1]) and p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]: ok = not ok
     return ok
-def field(rings, pad=1.0, step=.05):       # signed distance to a set of outlines on a grid, positive inside
-    P_ = np.array([p for r in rings for p in r]); lo, hi = P_.min(0) - pad, P_.max(0) + pad; X, Y = np.meshgrid(np.arange(lo[0], hi[0], step), np.arange(lo[1], hi[1], step)); D = np.full(X.shape, 1e9); I = np.zeros(X.shape, bool)
+def field(rings, pad=1.0, step=.05, on=None):       # signed distance to a set of outlines on a grid, positive inside
+    P_ = np.array([p for r in rings for p in r]); lo, hi = P_.min(0) - pad, P_.max(0) + pad; X, Y = on or np.meshgrid(np.arange(lo[0], hi[0], step), np.arange(lo[1], hi[1], step)); D = np.full(X.shape, 1e9); I = np.zeros(X.shape, bool)
     for r in rings:
         for i in range(len(r)):
             (ax, ay), (bx, by) = r[i - 1], r[i]; dx, dy = bx - ax, by - ay; l = dx * dx + dy * dy
@@ -110,7 +111,7 @@ for pr, r in polys:
     LABEL[pr["area"]] = place(flat((pr["label_lon"], pr["label_lat"]))); RINGS[pr["area"]].append([place(p) for p in r])
 # opening by a small radius takes off thread-thin hooks the outline picks up along creeks; the rest of the real outline is kept
 for a in AREAS: RINGS[a] = contour(field(contour(field(RINGS[a]), .13, .006)), -.13)
-ROADS = {a: contour(field(v), .16) for a, v in RINGS.items()}; CORES = {a: contour(field(v), .22) for a, v in RINGS.items()}
+ROADS = {a: contour(field(v), .16) for a, v in RINGS.items()}
 CENTRE = {a: (sum(area_of(r) * sum(p[0] for p in r) / len(r) for r in v) / sum(map(area_of, v)), sum(area_of(r) * sum(p[1] for p in r) / len(r) for r in v) / sum(map(area_of, v))) for a, v in RINGS.items()}
 def clear(p, a): return max((edge_dist(p, r) for r in RINGS[a] if inside(p, r)), default=-1)
 def rect_ok(x, y, w, d, a, m):
@@ -124,6 +125,7 @@ sc = bpy.context.scene; sc.name = "Ward 24 story"
 def lin(h):
     c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]; return tuple((x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4) for x in c) + (1,)
 LIME = (.28, 1.05, .002, 1)   # what AgX turns into the site lime, A6E36B, as near as it gets
+BEHIND = "C4837B"           # soft red: results behind similar places. Lime is for results ahead.
 FADE = "9FB4C2"             # what an area turns into while another one is the subject
 def mat(name, h, rough=.6, coat=0, metal=0, bump=0, glow=0, fade=True, own=0):
     """Object colour R fades the surface towards FADE. Object colour A switches the glow on."""
@@ -135,8 +137,8 @@ def mat(name, h, rough=.6, coat=0, metal=0, bump=0, glow=0, fade=True, own=0):
         col = [i for i in mx.inputs if i.type == "RGBA"]; col[0].default_value = lin(h); col[1].default_value = lin(FADE); nt.links.new([o for o in mx.outputs if o.type == "RGBA"][0], b.inputs["Base Color"])
     else: b.inputs["Base Color"].default_value = lin(h)
     if glow:
-        ma = nt.nodes.new("ShaderNodeMath"); ma.operation = "MULTIPLY"; ma.inputs[1].default_value = glow; nt.links.new(oi.outputs["Alpha"], ma.inputs[0]); nt.links.new(ma.outputs[0], b.inputs["Emission Strength"]); b.inputs["Emission Color"].default_value = LIME
-    if own: b.inputs["Emission Strength"].default_value = own; b.inputs["Emission Color"].default_value = lin(h) if name == "pearl" else LIME
+        ma = nt.nodes.new("ShaderNodeMath"); ma.operation = "MULTIPLY"; ma.inputs[1].default_value = glow; nt.links.new(oi.outputs["Alpha"], ma.inputs[0]); nt.links.new(ma.outputs[0], b.inputs["Emission Strength"]); b.inputs["Emission Color"].default_value = lin(BEHIND)
+    if own: b.inputs["Emission Strength"].default_value = own; b.inputs["Emission Color"].default_value = lin(h) if name in ("pearl", "behind") else LIME
     if bump:
         n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 55; n.inputs["Detail"].default_value = 6
         g = nt.nodes.new("ShaderNodeBump"); g.inputs["Strength"].default_value = bump; g.inputs["Distance"].default_value = .02; nt.links.new(n.outputs[0], g.inputs["Height"]); nt.links.new(g.outputs[0], b.inputs["Normal"])
@@ -145,7 +147,8 @@ M = dict(slab=mat("slab", "5E7486", .5, .2, 0, .12), core=mat("core", "4C6071", 
          white=mat("white", "F3F2EE", .6, 0, 0, .12), pale=mat("pale", "CBD6DD", .55, 0, 0, .1), blue=mat("blue", "5B7C96", .45, .2, 0, .08), navy=mat("navy", "20394F", .35, .4, 0, .05),
          grass=mat("grass", "7E9A63", .95, 0, 0, .8), leaf=mat("leaf", "2F6138", .9, 0, 0, .9), leaf2=mat("leaf2", "55803F", .9, 0, 0, .9), trunk=mat("trunk", "6B5138", .8),
          line=mat("line", "F5F5F0", .7), steel=mat("steel", "D5DADC", .22, 0, 1, fade=False), brick=mat("brick", "A65A3E", .75, 0, 0, .2), win=mat("win", "2B4152", .12, glow=1.0),
-         layer=mat("layer", "84DB38", .38, .4, own=.09), lime=mat("lime", "84DB38", .16, 1, fade=False, own=.3), pearl=mat("pearl", "F6F6F1", .2, 1, fade=False, own=.22))
+         layer=mat("layer", "84DB38", .38, .4, own=.09), lime=mat("lime", "84DB38", .16, 1, fade=False, own=.3), pearl=mat("pearl", "F6F6F1", .2, 1, fade=False, own=.22),
+         red=mat("red", BEHIND, .6, .1, fade=False), plinth=mat("plinth", "8C9DAA", .7, .1, fade=False), behind=mat("behind", BEHIND, .25, 1, fade=False, own=.12))
 
 class Geo:
     def __init__(s): s.v = []; s.f = []
@@ -233,16 +236,12 @@ def tree(a, par, x, y, z, r, extra=False):
     TREES.append(dict(o=o, r=r, tall=1 + R() * .35, area=a, extra=extra)); return o
 
 root = empty("ward"); NODE = {}
-T, GR = .68, .1              # thickness of one layer (one trailing result) and the groove under it
 for a in AREAS:
-    N = NODE[a] = dict(top=empty(a, root), base=empty(a + " layers", root), layers=[]); N["low"], N["high"], N["site"], N["fill"] = (empty(f"{a} {g}", N["top"]) for g in ("low", "high", "site", "fill"))
-    slab, road, core = Geo(), Geo(), Geo()
+    N = NODE[a] = dict(top=empty(a, root)); N["low"], N["high"], N["site"], N["fill"] = (empty(f"{a} {g}", N["top"]) for g in ("low", "high", "site", "fill"))
+    slab, road = Geo(), Geo()
     for r in RINGS[a]: slab.plate(offset(r, .025), -.62, -.12, .06)
     for r in ROADS[a]: road.plate(r, -.14, 0, .02)
-    for r in CORES[a]: core.plate(r, 0, 1, .001)
-    slab.make(a + " slab", "slab", N["top"], smooth=38); road.make(a + " road", "road", N["top"], smooth=38); N["core"] = core.make(a + " core", "core", N["base"])
-    for i in range(TRAIL[a]):
-        g = Geo(); [g.plate(offset(r, .025), 0, T, .05) for r in RINGS[a]]; N["layers"].append(g.make(f"{a} layer {i + 1}", "layer", N["base"], smooth=38))
+    slab.make(a + " slab", "slab", N["top"], smooth=38); road.make(a + " road", "road", N["top"], smooth=38)
     G = {(g, m): Geo() for g in ("low", "high", "site", "fill") for m in ("white", "pale", "blue", "navy", "brick", "win", "bits", "r_navy", "r_blue", "r_brick")}; ground = Geo(); grass = Geo()
     big = [l for l in LOTS if l[0] == a and l[3] > 1.5]; kinds = (["house", "mid", "house", "park", "tower", "house", "mid"] * 9)[:len(big)]; random.shuffle(kinds)
     if len(big) < 3: kinds = ["mid", "house"][:len(big)]
@@ -325,6 +324,85 @@ for a, (x, y) in SITE.items():
         o = g.make("pair windows", "win", e); lit.append(o); WINS[a].append(W)
     NODE[a]["pairwin"] = lit
     for t in range(7): tree(a, e, -2.15 + t * .72, -PD / 2 - .31 + (R() - .5) * .06, .06, .09 + R() * .03)
+
+# "ahead and behind": the same ward, cut in three per area by its share of results. The cut runs between the lots, so no house is cut.
+# Which end rises is only a matter of view (behind sits at the front, where it can be seen). It says nothing about where in the area.
+STEP, DROP, LV = 1.0, 1.9, -.12      # how far a piece moves, how far the floor drops away, height of the slab's edge
+MOVES = dict(good=STEP, flat=0, bad=-STEP); PIECE = {a: {} for a in AREAS}; VIEW = Vector((1, -1)).normalized()
+def cut(a):
+    lo, h, D = field(RINGS[a], 1.0, .03); Y, X = np.indices(D.shape); X, Y = lo[0] + X * h, lo[1] + Y * h; lots = [l[1:] for l in LOTS if l[0] == a]
+    box = np.stack([np.maximum(abs(X - x), abs(Y - y)) - w / 2 for x, y, w in lots]); near = box.argmin(0); size = np.bincount(near[D > 0], minlength=len(lots)); all_ = size.sum(); kind = ["flat"] * len(lots)
+    span = [max(p[i] for r in RINGS[a] for p in r) - min(p[i] for r in RINGS[a] for p in r) for i in (0, 1)]; F = [x if span[0] > span[1] else -y for x, y, w in lots]; side = [y if span[0] > span[1] else x for x, y, w in lots]
+    touch = lambda i, j: max(abs(lots[i][0] - lots[j][0]), abs(lots[i][1] - lots[j][1])) - (lots[i][2] + lots[j][2]) / 2 < .62
+    for k, sg in (("good", 1), ("bad", -1)):
+        want = all_ * COUNT[a][k] / sum(COUNT[a].values()); best = None
+        orders = [sorted(range(len(lots)), key=lambda i: (round(sg * F[i] / row), turn * side[i])) for row in (.6, .3, 1.2) for turn in (1, -1)]
+        if k == "bad": orders += [sorted(range(len(lots)), key=lambda i: math.dist(lots[i][:2], lots[st][:2])) for st in sorted(range(len(lots)), key=lambda i: lots[i][1] - lots[i][0])[:6]]
+        for order in orders:             # several ways to fill up from the end; the one closest to the true share, with the shortest cut, wins
+            got, mine = 0, []
+            for i in order:
+                if kind[i] == "flat" and (not mine or any(touch(i, j) for j in mine)) and abs(got + size[i] - want) < abs(got - want): got += size[i]; mine.append(i)
+            for i in range(len(lots)):       # a small level lot shut in by lots that move goes with them
+                if kind[i] == "flat" and i not in mine and mine and size[i] < .06 * all_ and all(j in mine for j in range(len(lots)) if j != i and touch(i, j)): mine.append(i); got += size[i]
+            edge = sum(min(lots[i][2], lots[j][2]) for i in mine for j in range(len(lots)) if j not in mine and touch(i, j)); cost = abs(got - want) / all_ + .02 * edge - .03 * sum(lots[i][0] - lots[i][1] for i in mine) / max(1, len(mine)) * (k == "bad")      # what sinks should face the camera
+            if best is None or cost < best[0]: best = (cost, got, mine)
+        got = best[1]
+        for i in best[2]: kind[i] = k
+        print("CUT", a, k, "wanted", round(want / all_, 3), "got", round(got / all_, 3), flush=True)
+    out, taken = {}, np.full(D.shape, -9.0)
+    for k in ("good", "bad"):       # thread-thin ends along the creeks stay level with the rest
+        me, other = [i for i, q in enumerate(kind) if q == k], [i for i, q in enumerate(kind) if q != k]
+        if not me: continue
+        m = (box[other].min(0) - box[me].min(0)) / 2; q = contour(field(contour((lo, h, np.minimum(D + .025, m)), .22, .015, .04), 1.0, .03), -.22, .015, .3); f = field(q, on=(X, Y))[2]; taken = np.maximum(taken, f)
+        out[k] = (q, contour((lo, h, np.minimum(D - .16, f)), 0, .015, .04))
+    out["flat"] = (contour(field(contour((lo, h, np.minimum(D + .025, -taken)), .06, .008, .04), 1.0, .03), -.06, .015, .04), contour((lo, h, np.minimum(D - .16, -taken)), 0, .015, .04))
+    for k, sh in out.items():
+        for R_ in sh:
+            for i, p in enumerate(R_):
+                if any(inside(p[0], q) for j, q in enumerate(R_) if j != i): print("HOLE", a, k, [round(v, 2) for v in p[0]], round(area_of(p), 2), flush=True)
+    return lots, kind, out
+def facing(p, i):           # does this stretch of the outline show its inside face to the camera?
+    n = len(p); v = lambda t: Vector((p[(t + 1) % n][0] - p[t][0], p[(t + 1) % n][1] - p[t][1])); e = v(i)
+    if e.length < .6:
+        for sg in (1, -1):
+            d, t = 0, i
+            while d < .6: t = (t + sg) % n; f = v(t); d += f.length; e = e + f
+    return Vector((-e.y, e.x)).dot(VIEW) > 0
+for a in AREAS:
+    lots, kind, shape = cut(a); skip = {t["o"] for t in TREES if t["extra"]}
+    def whose(x, y): return kind[min(range(len(lots)), key=lambda i: max(abs(x - lots[i][0]), abs(y - lots[i][1])) - lots[i][2] / 2)]
+    for k, (outer, inner) in shape.items():
+        q = PIECE[a][k] = dict(e=empty(f"{a} {k}", root)); slab, road, col = Geo(), Geo(), Geo()
+        for r in outer: slab.plate(r, -.62, LV, .03); col.plate(r, 0, 1, .001)
+        for r in inner: road.plate(r, -.14, 0, .012)
+        slab.make(f"{a} {k} slab", "slab", q["e"], smooth=38); road.make(f"{a} {k} road", "road", q["e"], smooth=38); q["col"] = col.make(f"{a} {k} plinth", "plinth", None, smooth=38)
+        if k == "good": g = Geo(); [g.plate(r, 0, 1, .02) for r in outer]; q["rise"] = g.make(f"{a} rise", "layer", None, smooth=38)
+        if k == "bad":
+            wall, cap = Geo(), Geo()
+            for r in outer:
+                for i in [i for i in range(len(r)) if facing(r, i)]:
+                    j = (i + 1) % len(r)
+                    for G_, A_, B_, H_ in ((wall, offset(r, .015), offset(r, -.11), 1), (cap, offset(r, .05), offset(r, -.13), .08)):
+                        b = len(G_.v); G_.v += [(*A_[i], 0), (*A_[j], 0), (*B_[j], 0), (*B_[i], 0), (*A_[i], H_), (*A_[j], H_), (*B_[j], H_), (*B_[i], H_)]; G_.f += [tuple(b + t for t in f) for f in ((3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))]
+            q["wall"], q["cap"] = wall.make(f"{a} wall", "red"), cap.make(f"{a} edge", "pearl")
+    for o in [c for g in [NODE[a]["top"], NODE[a]["low"], NODE[a]["high"], NODE[a]["site"]] for c in g.children if c.type == "MESH"]:
+        if o.name in (a + " slab", a + " road") or o in skip: continue
+        if o.name.startswith("tree"): c = o.copy(); sc.collection.objects.link(c); c.parent = PIECE[a][whose(*o.location[:2])]["e"]; t = next(t for t in TREES if t["o"] is o or t["o"] == o); c.scale = (t["r"], t["r"], t["r"] * t["tall"]); continue
+        V_ = [tuple(v.co) for v in o.data.vertices]; by = {}
+        for f in o.data.polygons: by.setdefault(whose(f.center.x, f.center.y), []).append(f)
+        for k, fs in by.items():
+            ids = sorted({i for f in fs for i in f.vertices}); at = {i: n for n, i in enumerate(ids)}; me = bpy.data.meshes.new(o.name + " " + k); me.from_pydata([V_[i] for i in ids], [], [tuple(at[i] for i in f.vertices) for f in fs]); me.materials.append(o.data.materials[0])
+            for n, f in zip(me.polygons, fs): n.use_smooth = f.use_smooth
+            c = o.copy(); c.data = me; sc.collection.objects.link(c); c.parent = PIECE[a][k]["e"]
+def show_pieces(a, o, up, low):      # up: how far apart the pieces are, low: how far the floor has dropped. True while they stand in for the whole area
+    on = low > .002 or up > .002; o = o + Vector((0, 0, -.003 * AREAS.index(a)))      # never two surfaces at exactly one height while areas slide past each other
+    for k, q in PIECE[a].items():
+        z = MOVES[k] * up; q["e"].location = o + Vector((0, 0, z if on else -900)); fz = -.63 - DROP * low; q["col"].location = o + Vector((0, 0, fz)); q["col"].scale.z = max(.001, min(z, 0) - .6 - fz); q["col"].hide_render = q["col"].hide_viewport = low < .01
+        if k == "good": q["rise"].location = o + Vector((0, 0, -.6)); q["rise"].scale.z = max(z, .001); q["rise"].hide_render = q["rise"].hide_viewport = z < .02
+        if k == "bad":
+            q["wall"].location = o + Vector((0, 0, LV + z)); q["wall"].scale.z = max(-z, .001); q["cap"].location = o + Vector((0, 0, LV))
+            for w_ in (q["wall"], q["cap"]): w_.hide_render = w_.hide_viewport = z > -.02
+    return on
 
 # "how we compare": every area the matching looks through, as a small block around the ward. Blocks go round by ward number, so
 # this is not a map. Towers against houses on a block follow its share of homes in high-rises; the rest is a toy layout.
@@ -431,16 +509,17 @@ def frame_on(pts, fill):
 # ------------------------------------------------------------------ state: where everything is at scroll position s (0 .. steps-1)
 def smooth(x): x = max(0, min(1, x)); return x * x * (3 - 2 * x)
 SPLIT = {"intro": 0, "match": 0, "gaps": 1, "pair": .3, "pins": .3, "good": 0}
-def shift(a, k): c = Vector((*CENTRE[a], 0)); return c * .13 * k
-def lift(a): return TRAIL[a] * (T + GR)
+TAG = {"M1H": (-0.077, 0.207), "M1J": (-0.042, 0.222), "M1M": (0.004, 0.199)}     # step 3 labels moved, in shares of the picture, onto the plain front of the block so they never cover a part that moved
+PUSH = {"M1E": (-.6, 2.1), "M1H": (.45, 0), "M1J": (.3, -.15), "M1M": (.45, -.6)}     # opens a clear gap all the way around each area; M1E wraps around M1G, so it has to move furthest
+def shift(a, k): c = Vector((*CENTRE[a], 0)); return c * .13 * k + Vector((*PUSH.get(a, (0, 0)), 0)) * max(0, (k - .3) / .7)
 def hold_points(st):
     pts = []; sp = SPLIT[st["kind"]]
     if st["kind"] == "match": return [Vector((x + i * CL / 2, y + j * CL / 2, z)) for x, y in spots for i in (-1, 1) for j in (-1, 1) for z in (-.6, 1.6)] + [p for a in ARCS for p in a["pts"]]
     if st["kind"] == "pair":
         a = st["focus"][0]; x, y = SITE[a]; o = shift(a, sp); return [o + Vector((x + i * (PW + GAP / 2 + .2), y + j * (PD / 2 + .2), z)) for i in (-1, 1) for j in (-1, 1) for z in (0, PH + .5)]
     for a in st.get("focus") or AREAS:
-        z = lift(a) if st["kind"] == "gaps" else 0
-        for r in RINGS[a]: pts += [shift(a, sp) + Vector((p[0], p[1], h)) for p in r for h in (-.6, z + .9)]
+        lo_, hi_ = (-DROP - .6, STEP + .6) if st["kind"] == "gaps" else (-.6, .9)
+        for r in RINGS[a]: pts += [shift(a, sp) + Vector((p[0], p[1], h)) for p in r for h in (lo_, hi_)]
     return pts
 for st in STEPS: st["cam"] = frame_on(hold_points(st), {"pair": .5, "match": .88}.get(st["kind"], .84))
 def apply(s):
@@ -453,16 +532,15 @@ def apply(s):
     held = show_city(A, B, t); wide = mix(lambda S_: 2.0 if S_["kind"] == "match" else 1.0)      # lights back off as the view opens, same strength at the ward
     for o, at, size, en in LIGHTS: o.location = at * wide; o.data.size = size * wide; o.data.energy = en * wide * wide
     for i, a in enumerate(sorted(AREAS, key=lambda a: CENTRE[a][0])):
-        N = NODE[a]; q = i * .03; split = mix(lambda S_: SPLIT[S_["kind"]], 0, .7); up = mix(lambda S_: float(S_["kind"] == "gaps"), (.22 if B["kind"] == "gaps" else 0) + q, (.88 if B["kind"] == "gaps" else .6) + q)
-        o = shift(a, split); n = TRAIL[a]; own = held if a == MATCH else 0; N["top"].location = o + Vector((0, 0, lift(a) * up + own)); N["base"].location = o + Vector((0, 0, -.62)); on = up > .004
-        if a == MATCH: MBASE.location = o + Vector((0, 0, lift(a) * up - .62)); MBASE.scale.z = max(own, .001)
-        for j, l in enumerate(N["layers"]): l.location.z = j * (T + GR) * up; l.scale.z = max(up, .001); l.hide_render = l.hide_viewport = not on
-        N["core"].scale.z = max(.001, lift(a) * up); N["core"].hide_render = N["core"].hide_viewport = not on or not n
-        dim = mix(lambda S_: float(bool(S_.get("focus")) and a not in S_["focus"]), .15, .85); subject = lambda S_: float(a in S_.get("focus", []) and S_["kind"] == "pair")
+        N = NODE[a]; q = i * .03; out, inn = A["kind"] == "gaps", B["kind"] == "gaps"; gap = lambda S_: float(S_["kind"] == "gaps"); split = mix(lambda S_: SPLIT[S_["kind"]], .2 if inn else 0, .85 if inn else .7)
+        up = mix(gap, (.45 if inn else 0) + q, (.85 if inn else .36) + q); low = mix(gap, .3 if inn else .1, .65 if inn else .5); floor.location.z = -.63 - DROP * low; o = shift(a, split); own = held if a == MATCH else 0
+        N["top"].location = Vector((0, 0, -900)) if show_pieces(a, o, up, low) else o + Vector((0, 0, own)); late = .5 if out else 0      # the whole areas are back before anything else changes
+        if a == MATCH: MBASE.location = o + Vector((0, 0, -.62)); MBASE.scale.z = max(own, .001)
+        dim = mix(lambda S_: float(bool(S_.get("focus")) and a not in S_["focus"]), max(.15, late), .85 + late * .2); subject = lambda S_: float(a in S_.get("focus", []) and S_["kind"] == "pair")
         pinned = lambda S_: float(S_["kind"] == "pins" and a in S_["focus"])
         N["high"].scale.z = max(.002, 1 - .72 * max(dim, mix(pinned)))
         if a in PAIR:
-            h = onoff(subject); PAIR[a].scale = (1, 1, max(h, .001)); gone = mix(subject, .1, .55) if subject(B) > subject(A) else mix(subject, .4, .9)
+            h = onoff(subject); PAIR[a].scale = (1, 1, max(h, .001)); gone = mix(subject, max(.1, late), .55 + late * .6) if subject(B) > subject(A) else mix(subject, .4, .9)
             N["site"].scale.z = max(.001, 1 - gone)
             for ch in PAIR[a].children: ch.hide_render = ch.hide_viewport = h < .004
             N["fill"].scale.z = max(.001, gone)
@@ -475,7 +553,7 @@ def apply(s):
             if tr["extra"]: tr["o"].hide_render = tr["o"].hide_viewport = g < .01
     bpy.context.view_layer.update(); return tgt, dist
 def below(o): return [c for ch in o.children for c in [ch, *below(ch)]]
-for a in AREAS: NODE[a]["all"] = [o for o in below(NODE[a]["top"]) + below(NODE[a]["base"]) if o.type == "MESH"]; NODE[a]["trees"] = [t for t in TREES if t["area"] == a]
+for a in AREAS: NODE[a]["all"] = [o for o in below(NODE[a]["top"]) if o.type == "MESH"]; NODE[a]["trees"] = [t for t in TREES if t["area"] == a]
 
 # ------------------------------------------------------------------ pin slots: evenly spread, never inside a building or behind one
 def slots(k, a, want=140):
@@ -496,13 +574,13 @@ def slots(k, a, want=140):
         i = max(range(len(c)), key=lambda i: near[i]); out.append(c[i]); near = [min(n, math.dist(p, c[i])) for n, p in zip(near, c)]
     return [o + Vector((*p, .05)) for p in out]
 def manifest():
-    r4 = lambda v: [round(x, 4) for x in v]; J = dict(size=RES, hold=HOLD, between=opt.between, trail=TRAIL, steps=[])
+    r4 = lambda v: [round(x, 4) for x in v]; J = dict(size=RES, hold=HOLD, between=opt.between, trail=TRAIL, count=COUNT, steps=[])
     for k, st in enumerate(STEPS):
         tgt, dist = apply(k); pr = lambda p: project(p, tgt, dist); q = [pr(p) for p in hold_points(st)]
         d = dict(kind=st["kind"], box=r4([min(p[0] for p in q), min(p[1] for p in q), max(p[0] for p in q), max(p[1] for p in q)])); sp = SPLIT[st["kind"]]
         if st.get("focus"): d["focus"] = st["focus"]
         if st.get("green"): d["green"] = st["green"]
-        if st["kind"] == "gaps": d["tags"] = {a: r4(pr(shift(a, sp) + Vector((*LABEL[a], lift(a) + .9)))[:2]) for a in AREAS}
+        if st["kind"] == "gaps": d["tags"] = {a: r4([p + n for p, n in zip(pr(shift(a, sp) + Vector((*LABEL[a], .5)))[:2], TAG.get(a, (0, 0)))]) for a in AREAS}
         if st["kind"] == "match":
             d["pool"] = len(POOL); d["clip"] = CLIP; d["sets"] = {a: dict(part=PARTS[a]["part"], parts=PARTS[a]["parts"], hub=r4(pr(HUBS[a] + Vector((0, 0, .6)))[:2]), ten=[dict(id=q["c"]["id"], fsa=q["c"]["fsa"], tag=r4(pr(q["pts"][-1] + Vector((0, 0, .5)))[:2]), line=[r4(pr(p)[:2]) for p in q["pts"][::3]]) for q in SETS[a]]) for a in AREAS}
         if st["kind"] == "pair":
@@ -528,9 +606,9 @@ def shot(path, s, scale=1.0, lit=False, clip=None):
     for N in NODE.values():
         for o in N.get("pairwin", []): o.color = (o.color[0], 0, 0, 1.0 if lit else 0.0)
     r.filepath = path + ".part.png"; bpy.ops.render.render(write_still=True); os.replace(path + ".part.png", path); print("DONE", os.path.basename(path), round(time.time() - t, 1), flush=True)
-def sprites(out):           # one pale pin, one lime pin and one shadow, drawn by the page as many times as the data says
+def sprites(out):           # one pale pin, one red pin and one shadow, drawn by the page as many times as the data says
     k = next((i for i, s in enumerate(STEPS) if s["kind"] == "pins"), None)
-    if k is None or all(os.path.exists(f"{out}/pin-{n}.png") for n in ("pearl", "lime", "shadow")): return
+    if k is None or all(os.path.exists(f"{out}/pin-{n}.png") for n in ("pearl", "behind", "shadow")): return
     tgt, dist = apply(k); keep = [(o, o.hide_render) for o in sc.objects]
     for o in sc.objects:
         if o.type == "MESH" and o is not floor: o.hide_render = True
@@ -540,8 +618,8 @@ def sprites(out):           # one pale pin, one lime pin and one shadow, drawn b
     for o in made:
         for q in o.data.polygons: q.use_smooth = True
     x, y, z = project(at, tgt, dist); w, h = 3.6 * z, 2.6 * z * ASP; b = (x - w * .5, x + w * .5, y - h * .62, y + h * .38); r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = b[0], b[1], 1 - b[3], 1 - b[2]; r.resolution_percentage = 300; cd.dof.use_dof = False
-    for n in ("pearl", "lime", "shadow"):
-        head.data.materials.clear(); head.data.materials.append(M["lime" if n == "shadow" else n]); floor.hide_render = n != "shadow"
+    for n in ("pearl", "behind", "shadow"):
+        head.data.materials.clear(); head.data.materials.append(M["behind" if n == "shadow" else n]); floor.hide_render = n != "shadow"
         for o in made: o.visible_camera = n != "shadow"
         r.filepath = f"{out}/pin-{n}.png"; bpy.ops.render.render(write_still=True)
     json.dump(dict(box=[round((b[0] - x) / z, 4), round((b[2] - y) / z, 4), round((b[1] - x) / z, 4), round((b[3] - y) / z, 4)]), open(f"{out}/pin.json", "w")); r.use_border = r.use_crop_to_border = False; floor.location.z = -.63
@@ -558,7 +636,8 @@ else:
             if STEPS[k]["kind"] == "pair": shot(f"{opt.out}/lit-{k}.png", k, 1 if opt.cmd == "stills" else HOLD, True)
     if opt.cmd == "render":     # coarse to fine, so a stopped run still covers the whole scroll
         todo = [(k, i) for k in range(n - 1) for i in range(1, opt.between + 1)]
-        todo += [(k, i + .5) for k in range(n - 1) if STEPS[k + 1]["kind"] == "match" for i in range(opt.between + 1)]; todo   # twice as many where the lines travel.sort(key=lambda q: (0 if q[1] % 4 == 0 else 1 if q[1] % 2 == 0 else 2, q))
+        todo += [(k, i + .5) for k in range(n - 1) if STEPS[k + 1]["kind"] == "match" for i in range(opt.between + 1)]   # twice as many where the lines travel
+        todo.sort(key=lambda q: (0 if q[1] % 4 == 0 else 1 if q[1] % 2 == 0 else 2, q))
         for k, i in todo: shot(f"{opt.out}/f-{k}-{int(i):02d}{'h' if i % 1 else ''}.png", k + i / (opt.between + 1))
     if opt.cmd in ("render", "clips"):   # the other postal areas finding their matches, seen from the same resting view
         gpu(); order = [MATCH] + [a for a in AREAS if a != MATCH]; shot(f"{opt.out}/m-none-00.png", 0, 1, clip=MATCH)

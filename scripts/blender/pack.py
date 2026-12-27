@@ -39,7 +39,7 @@ for i, st in enumerate(J["steps"]):
     im = flat(f"{SRC}/lit-{i}.png"); im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height))); total["l"] += save(im, f"{OUT}/lit-{i}.webp", 4000, 82)
 if os.path.exists(f"{SRC}/pin.json"):
     J["pin"] = json.load(open(f"{SRC}/pin.json"))["box"]
-    for n in ("pearl", "lime", "shadow"):
+    for n in ("pearl", "behind", "shadow"):
         im = Image.open(f"{SRC}/pin-{n}.png").convert("RGBA"); save(im, f"{OUT}/pin-{n}.webp", 360, 84)
 for st in J["steps"]:         # postal areas whose whole set of travelling lines is here
     if "sets" in st: f0 = st["focus"][0]; st["ready"] = [a for a in st["sets"] if "m-none-00.png" in names and all(f"m-{a}-{i:02d}.png" in names for i in range(1, st["clip"])) and (a == f0 or f"m-{a}-hold.png" in names)]

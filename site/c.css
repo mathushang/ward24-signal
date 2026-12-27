@@ -2,7 +2,7 @@
    flat colour panels, lime only for what needs attention. Scoped to #view-brief so the evidence view is untouched. */
 @font-face{font-family:"Host Grotesk";src:url("fonts/host-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 800;font-display:swap}
 html{scroll-behavior:smooth}
-#view-brief{--hh:46px;--ink:#191919;--quiet:#8A8A86;--rule:#E4E4E0;--steel:#A9BCC9;--moss:#A9B994;--gold:#E8BA55;--stone:#DEDFDB;--lime:#A6E36B;--pad:clamp(16px,1.6vw,26px);--e:cubic-bezier(.16,1,.3,1);
+#view-brief{--hh:46px;--ink:#191919;--quiet:#8A8A86;--rule:#E4E4E0;--steel:#A9BCC9;--moss:#A9B994;--gold:#E8BA55;--stone:#DEDFDB;--lime:#A6E36B;--behind:#C4837B;--pad:clamp(16px,1.6vw,26px);--e:cubic-bezier(.16,1,.3,1);
   background:#fff;color:var(--ink);font-family:"Host Grotesk",Helvetica,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:var(--pad)}
 #view-brief *{box-sizing:border-box}
 #view-brief a{color:inherit;text-decoration:none}
@@ -198,19 +198,19 @@ html{scroll-behavior:smooth}
 #view-brief .klb{line-height:1.15}
 #view-brief .kbar{position:relative;height:10px;background:#F1F1EE;border-radius:2px}
 #view-brief .kbar i{position:absolute;left:0;top:0;bottom:0;background:#C9CAC5;border-radius:2px}
-#view-brief .khot .kbar i{background:var(--lime)}
+#view-brief .khot .kbar i{background:#6b6b67}#view-brief .khot.bad .kbar i{background:var(--behind)}#view-brief .khot.good .kbar i{background:var(--lime)}
 #view-brief .kbar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
 #view-brief .kbar s{position:absolute;top:-4px;bottom:-4px;width:0;margin-left:-1px;border-left:2px dotted #6b6b67}
 #view-brief .kkey{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-#view-brief .kkey i{width:12px;height:8px;background:var(--lime);border-radius:2px;flex:none}
+#view-brief .kkey i{width:12px;height:8px;background:#6b6b67;border-radius:2px;flex:none}#view-brief .kkey i.bad{background:var(--behind)}#view-brief .kkey i.good{background:var(--lime)}
 #view-brief .kkey u{width:2px;height:12px;background:var(--ink);margin-left:6px;flex:none}
 #view-brief .kkey s{width:0;height:12px;border-left:2px dotted #6b6b67;margin-left:6px;flex:none}
 #view-brief .kkey u.m{width:12px;height:8px;background:#DEDFDB;border-radius:2px}
-#view-brief .kkey s.g{width:12px;height:8px;border:0;background:var(--ink);border-radius:2px}
+#view-brief .kkey s.g{width:12px;height:8px;border:0;background:var(--lime);border-radius:2px}
 #view-brief .kstack .ktr{grid-template-columns:minmax(0,1.1fr) minmax(80px,1.6fr) 40px 40px 40px}
 #view-brief .kseg{display:flex;gap:2px;height:10px}
 #view-brief .kseg i{border-radius:2px}
-#view-brief .kseg .bad{background:var(--lime)}#view-brief .kseg .flat{background:#DEDFDB}#view-brief .kseg .good{background:var(--ink)}
+#view-brief .kseg .bad{background:var(--behind)}#view-brief .kseg .flat{background:#DEDFDB}#view-brief .kseg .good{background:var(--lime)}
 #view-brief .ktwo{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
 #view-brief .kmini{margin-top:0}
 #view-brief .kmini .ktr{grid-template-columns:38px minmax(50px,1fr) 46px;min-height:22px;padding:1px 0;border-bottom:0}
@@ -263,3 +263,8 @@ html{scroll-behavior:smooth}
 #view-brief .kpick+.knone{margin-top:7px}
 @media (max-width:520px){#view-brief .kpick button{min-width:0;flex:1;padding:8px 4px}#view-brief .kpick+.knone{min-height:2.6em}#view-brief .kcard .kkeep,#view-brief .kcard .kwhy{font-size:13px}#view-brief .kkeep~.ktbl .ktr{min-height:23px;padding:1px 0}}
 @media (max-width:520px){#view-brief .tag.mini{display:none}}
+/* ahead and behind: both counts on one label */
+#view-brief .tag.both{cursor:default;pointer-events:none;font-weight:600}#view-brief .tag.both em{font-style:normal;font-weight:400;margin-left:8px}
+#view-brief .tag.both em:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:var(--lime)}#view-brief .tag.both .d:before{background:var(--behind)}
+@media (max-width:1000px){#view-brief .tag.both span{display:none}#view-brief .tag.both em{margin-left:5px}#view-brief .tag.both em:before{width:7px;height:7px;margin-right:3px}}
+#view-brief .kstack .ktr:not(.kth) .klb{font-weight:400}@media (max-width:520px){#view-brief .kstack .ktr{grid-template-columns:82px minmax(40px,1fr) 44px 38px 40px}}

@@ -85,11 +85,11 @@ function buildScene(el, T, steps, J) {
   const orders = [5, 23].map((seed) => { const o = Array.from({ length: 100 }, (_, i) => i), R = rnd(seed); for (let i = 99; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; });
   function tag(k, p, cls, html, a) { const d = document.createElement("div"); d.className = "tag " + cls; d.innerHTML = html; d.hidden = true; el.appendChild(d); tags.push({ k, p, d, a }); }
   if (same) J.steps.forEach((a, k) => { const st = steps[k];
-    if (a.tags && a.kind === "gaps") Object.entries(a.tags).forEach(([area, p]) => tag(k, p, "pin", `${esc(area)}<b>${(T.by[area] || {}).bad || 0}</b>`));
+    if (a.tags && a.kind === "gaps") Object.entries(a.tags).forEach(([area, p]) => tag(k, p, "pin both", `${esc(area)}<em class="u">${(T.by[area] || {}).good || 0}<span> ahead</span></em><em class="d">${(T.by[area] || {}).bad || 0}<span> behind</span></em>`));
     if (a.kind === "match") Object.entries(a.sets).forEach(([area, S]) => { S.ten.forEach((t) => { const by = S.ten.find((o) => o !== t && Math.abs(o.tag[0] - t.tag[0]) < 0.075 && Math.abs(o.tag[1] - t.tag[1]) < 0.05); tag(k, t.tag, "pin mini" + (by ? (by.tag[0] > t.tag[0] ? " l" : " r") : ""), esc(t.fsa), area); }); tag(k, S.hub, "pin own", esc(area), area); });
     if (st.pair) { lit[k] = img(`lit-${k}.webp`); tag(k, a.tags[0], "pin over l", `${esc(st.pair[2])}<b>${esc(st.pair[3])}</b>`); tag(k, a.tags[1], "pin over r", `Similar places<b>${esc(st.pair[4])}</b>`); }
-    if (st.pins) { ["pearl", "lime", "shadow"].forEach((n) => (pin[n] = img(`pin-${n}.webp`)));   // pale up to the expected number, lime for the ones beyond it
-      pinsAt[k] = st.pins.flatMap((q) => a.pins[q.area].slice(0, q.seen).map((p, i) => ({ p, lime: i >= q.expected, t: i / q.seen }))).sort((x, y) => x.p[1] - y.p[1]); } });
+    if (st.pins) { ["pearl", "behind", "shadow"].forEach((n) => (pin[n] = img(`pin-${n}.webp`)));   // pale up to the expected number, red for the ones beyond it
+      pinsAt[k] = st.pins.flatMap((q) => a.pins[q.area].slice(0, q.seen).map((p, i) => ({ p, over: i >= q.expected, t: i / q.seen }))).sort((x, y) => x.p[1] - y.p[1]); } });
 
   // ---- layout: at each rest the subject sits in the part of the panel that the card leaves free
   function fit() {
@@ -125,9 +125,9 @@ function buildScene(el, T, steps, J) {
     if (on && st.pair && ready(lit[k])) { const pr = smooth(on * 1.1), r = a.lit; g.save(); g.beginPath();
       a.windows.forEach((ws, t) => { const n = Math.round(st.pair[t] * pr); for (let i = 0; i < n; i++) { const q = ws[orders[t][i]]; for (let c = 0; c < 8; c += 2) g[c ? "lineTo" : "moveTo"](ox + q[c] * f, oy + q[c + 1] * fh); g.closePath(); } });
       g.clip(); g.drawImage(lit[k], ox + r[0] * f, oy + r[1] * fh, (r[2] - r[0]) * f, (r[3] - r[1]) * fh); g.restore(); }
-    if (on && pinsAt[k] && ready(pin.lime) && ready(pin.pearl) && ready(pin.shadow)) { const b = J.pin, go = (o) => smooth(clamp(on * 1.9 - o.t * 0.9));
+    if (on && pinsAt[k] && ready(pin.behind) && ready(pin.pearl) && ready(pin.shadow)) { const b = J.pin, go = (o) => smooth(clamp(on * 1.9 - o.t * 0.9));
       const put = (im, q, up) => g.drawImage(im, ox + (q[0] + b[0] * q[2]) * f, oy + (q[1] + b[1] * q[2]) * fh - up, (b[2] - b[0]) * q[2] * f, (b[3] - b[1]) * q[2] * fh);
-      pinsAt[k].forEach((o) => { g.globalAlpha = go(o) * 0.5; put(pin.shadow, o.p, 0); }); pinsAt[k].forEach((o) => { const t = go(o); g.globalAlpha = Math.min(1, t * 2.5); put(o.lime ? pin.lime : pin.pearl, o.p, (1 - t) * fh * 0.12); }); g.globalAlpha = 1; }
+      pinsAt[k].forEach((o) => { g.globalAlpha = go(o) * 0.5; put(pin.shadow, o.p, 0); }); pinsAt[k].forEach((o) => { const t = go(o); g.globalAlpha = Math.min(1, t * 2.5); put(o.over ? pin.behind : pin.pearl, o.p, (1 - t) * fh * 0.12); }); g.globalAlpha = 1; }
     if (on && st.kind === "match" && !calm) {        // the ten matches send their numbers back: together they make the "similar places" figure
       const r = Math.max(2.2, f * 0.0036), tm = performance.now() / 2600; g.fillStyle = "#fff";
       a.sets[sub.a].ten.forEach(({ line }, j) => { for (let q = 0; q < 7; q++) { const u = ((tm + j * 0.37) % 1) - q * 0.013; if (u < 0) continue; const x = (1 - u) * (line.length - 1), i = Math.min(line.length - 2, Math.floor(x)), e = x - i, A = line[i], Z = line[i + 1];
@@ -154,7 +154,6 @@ async function init() {
   const B = W.ED.brief || {}, N = B.note || {}, F = W.ED.findings, T = tally(), int = (t) => parseInt(String(W.resolve(t)).replace(/[^\d]/g, ""), 10);
   const att = (B.attention || []).filter((a) => F[a.finding] && W.SC[a.row]), good = (B.going_well || []).filter((g) => F[g.finding]);
   const areasOf = (f) => f.area.split(",").map((x) => x.trim()).filter((a) => W.AREAS.includes(a));
-  const things = att.length === 1 ? "One thing stands out." : `${W.cap(W.word(att.length))} things stand out.`;
   const ev = (k) => `<a class="go" href="#" data-ev="${esc(k)}">See the evidence</a>`;
 
   // ---- small chart builders: every figure is read from the scorecard, nothing is typed in
@@ -163,14 +162,14 @@ async function init() {
   const meta = (r) => W.rowMeta(r.id);
   function table(rows, hot, head, label, one) {   // one: every bar on the same scale
     const all = one && Math.max(...rows.flatMap((r) => [r.value, r.expected, city(r) || 0])) * 1.04;
-    return `<p class="kkey"><i></i>${esc(head)}<u></u>similar places<s></s>Toronto</p><div class="ktbl"><div class="ktr kth"><span></span><span></span><b>${esc(head)}</b><b>Similar</b><b>Toronto</b><b></b></div>${rows.map((r) => {
+    return `<p class="kkey"><i class="${tone(rows.find((r) => hot.has(r.id)) || rows[0]).trim()}"></i>${esc(head)}<u></u>similar places<s></s>Toronto</p><div class="ktbl"><div class="ktr kth"><span></span><span></span><b>${esc(head)}</b><b>Similar</b><b>Toronto</b><b></b></div>${rows.map((r) => {
       const c = city(r), m = all || Math.max(r.value, r.expected, c || 0) * 1.04 || 1, p = (v) => ((v / m) * 100).toFixed(1);
-      return `<div class="ktr${hot.has(r.id) ? " khot" : ""}"><span class="klb">${esc(label(r))}</span><span class="kbar"><i style="width:${p(r.value)}%"></i><u style="left:${p(r.expected)}%"></u>${c == null ? "" : `<s style="left:${p(c)}%"></s>`}</span><b>${esc(num(r, r.value))}</b><span>${esc(num(r, r.expected))}</span><span>${c == null ? "" : esc(num(r, c))}</span><em>${esc(WORD[r.direction] || "")}</em></div>`; }).join("")}</div>`;
+      return `<div class="ktr${hot.has(r.id) ? " khot" : ""}${tone(r)}"><span class="klb">${esc(label(r))}</span><span class="kbar"><i style="width:${p(r.value)}%"></i><u style="left:${p(r.expected)}%"></u>${c == null ? "" : `<s style="left:${p(c)}%"></s>`}</span><b>${esc(num(r, r.value))}</b><span>${esc(num(r, r.expected))}</span><span>${c == null ? "" : esc(num(r, c))}</span><em>${esc(WORD[r.direction] || "")}</em></div>`; }).join("")}</div>`;
   }
   function across(measure, focus) {
     const rows = W.AREAS.map((a) => SC[measure + ":" + a]).filter((r) => r && W.cellClass(r) !== "few"); if (rows.length < 2) return "";
     const m = Math.max(...rows.map((r) => Math.max(r.value, r.expected))) * 1.04 || 1;
-    return `<div class="ksub"><h3>Across the ward</h3><div class="ktbl kmini">${rows.map((r) => `<div class="ktr${focus.includes(r.area) ? " khot" : ""}"><span class="klb">${r.area}</span><span class="kbar"><i style="width:${((r.value / m) * 100).toFixed(1)}%"></i><u style="left:${((r.expected / m) * 100).toFixed(1)}%"></u></span><b>${esc(num(r, r.value))}</b></div>`).join("")}</div></div>`;
+    return `<div class="ksub"><h3>Across the ward</h3><div class="ktbl kmini">${rows.map((r) => `<div class="ktr${focus.includes(r.area) ? " khot" : ""}${tone(r)}"><span class="klb">${r.area}</span><span class="kbar"><i style="width:${((r.value / m) * 100).toFixed(1)}%"></i><u style="left:${((r.expected / m) * 100).toFixed(1)}%"></u></span><b>${esc(num(r, r.value))}</b></div>`).join("")}</div></div>`;
   }
   function trend(measure, focus) {
     const rows = W.AREAS.map((a) => SC[measure + ":" + a]).filter((r) => r && r.lenses.trend && r.lenses.trend.early != null && r.lenses.trend.late != null);
@@ -180,15 +179,17 @@ async function init() {
     const line = (r, on) => `<path d="M52 ${y(r.lenses.trend.early)}L168 ${y(r.lenses.trend.late)}" class="${on ? "on" : ""}"/>`;
     return `<div class="ksub"><h3>Trend</h3><svg class="kslope" width="220" height="90" viewBox="0 0 220 90" role="img" aria-label="${esc(main.area)} went from ${esc(num(main, t.early))} to ${esc(num(main, t.late))}">${rows.filter((r) => r !== main).map((r) => line(r, 0)).join("")}${line(main, 1)}<text x="46" y="${+y(t.early) + 4}" text-anchor="end">${esc(num(main, t.early))}</text><text x="174" y="${+y(t.late) + 4}">${esc(num(main, t.late))}</text></svg><p class="kper"><span>${per(t.trend_periods[0])}</span><span>${per(t.trend_periods[1])}</span></p><p class="knone">${esc(main.area)} in black, other Ward 24 areas in grey.${t.gap_twins_trend ? ` The gap with similar places is ${esc(t.gap_twins_trend)}.` : ""}</p></div>`;
   }
+  const tone = (r) => ({ bad: " bad", good: " good" }[W.cellClass(r)] || "");       // red for behind similar places, green for ahead
   const foot = (text, k) => `<p class="kfoot">${text ? `<span>${esc(text)}</span>` : ""}${ev(k)}</p>`;
 
   const doms = {}; T.rows.forEach((r) => { let c = W.cellClass(r); if (c === "neutral") c = "flat"; (doms[r.domain] = doms[r.domain] || { bad: 0, flat: 0, good: 0 })[c]++; });
   const dl = Object.entries(doms).sort((a, b) => b[1].bad - a[1].bad), dmax = Math.max(...dl.map(([, d]) => d.bad + d.flat + d.good));
-  const stale = W.AREAS.some((a) => ((T.by[a] || {}).bad || 0) !== (J.trail[a] || 0));   // the renders carry the counts they were made with
-  const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>Most of the ward keeps pace with similar places. ${esc(things)}</p>` },
-    { kind: "gaps", card: 1, html: `<h2>${T.n.bad} of ${T.rows.length} results trail similar Toronto neighbourhoods</h2><p class="klede">Each result is one measure in one postal area, compared with the ten most similar areas elsewhere in the city. ${esc(dl[0][0])} and ${esc(dl[1][0].toLowerCase())} hold ${dl[0][1].bad + dl[1][1].bad} of the ${T.n.bad}.</p>
-      <p class="kkey"><i></i>trail<u class="m"></u>match<s class="g"></s>beat</p><div class="ktbl kstack"><div class="ktr kth"><span></span><span></span><b>Trail</b><b>Match</b><b>Beat</b></div>${dl.map(([d, c]) => `<div class="ktr${c.bad ? " khot" : ""}"><span class="klb">${esc(d)}</span><span class="kseg">${["bad", "flat", "good"].map((k) => (c[k] ? `<i class="${k}" style="width:${((c[k] / dmax) * 100).toFixed(1)}%"></i>` : "")).join("")}</span><b>${c.bad}</b><span>${c.flat}</span><span>${c.good}</span></div>`).join("")}</div>
-      ${foot(`On the model, each layer under a postal area is one result that trails.${stale ? " The heights are from an earlier data refresh; the numbers are current." : ""} Houses and trees are decorative.`, "overview")}` }];
+  const mix = W.AREAS.every((a) => (T.by[a] || {}).good && T.by[a].bad), kinds = new Set(T.rows.map((r) => r.measure)).size;
+  const stale = W.AREAS.some((a) => ["good", "flat", "bad"].some((k) => ((T.by[a] || {})[k] || 0) !== ((J.count || {})[a] || {})[k]));   // the renders carry the counts they were made with
+  const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>I compared Ward 24's ${W.word(W.AREAS.length)} postal codes with similar places across Toronto on ${kinds} factors, from housing to crime. ${mix ? "Each one is ahead on some and behind on others." : "Some are ahead, some are behind."}</p>` },
+    { kind: "gaps", card: 1, html: `<h2>${mix ? "Every postal code is ahead on some factors and behind on others" : "Some factors are ahead of similar places, some are behind"}</h2><p class="klede kkeep">Next to similar places across Toronto, ${T.n.good} of ${T.rows.length} results are ahead, ${T.n.flat} are about level and ${T.n.bad} are behind. In each postal code, the part that is ahead goes up and the part that is behind goes down. The size shows how many results, not where they are.</p>
+      <p class="kkey"><i class="bad"></i>behind<u class="m"></u>level<s class="g"></s>ahead</p><div class="ktbl kstack"><div class="ktr kth"><span></span><span></span><b>Behind</b><b>Level</b><b>Ahead</b></div>${dl.map(([d, c]) => `<div class="ktr khot"><span class="klb">${esc(d)}</span><span class="kseg">${["bad", "flat", "good"].map((k) => (c[k] ? `<i class="${k}" style="width:${((c[k] / dmax) * 100).toFixed(1)}%"></i>` : "")).join("")}</span><b>${c.bad}</b><span>${c.flat}</span><b>${c.good}</b></div>`).join("")}</div>
+      ${foot(`Each result is one factor in one postal code.${stale ? " The model is from an earlier data refresh; the numbers are current." : ""} Houses and trees are decorative.`, "overview")}` }];
   // how the comparison works, told with one area. Shown only if the renders hold it and the numbers still make the point.
   const mt = J.steps.find((x) => x.kind === "match");
   if (mt) { const a = mt.focus[0], key = "crowding:", one = SC[key + a], two = SC[key + "M1J"], MA = W.AREAS.map((x) => SC[key + x]).filter(Boolean), cityBad = (r) => ((r.lenses || {}).city || {}).direction === "worse", clear = one && two && one.direction === "about the same" && two.direction === "worse" && cityBad(one) && cityBad(two), both = MA.filter(cityBad).map((r) => r.area), odd = MA.filter((r) => r.direction === "worse").map((r) => r.area);

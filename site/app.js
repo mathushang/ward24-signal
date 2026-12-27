@@ -176,9 +176,9 @@
     $("#primary-q").textContent = story.primary_question || "";
     $("#verdict-h").textContent = n.good + n.flat > n.bad
       ? `Most of Ward 24 keeps pace; ${word(probs.length)} gaps stand out`
-      : `Ward 24 trails places like it on ${word(n.bad)} results`;
+      : `Ward 24 is behind places like it on ${word(n.bad)} results`;
     $("#verdict-support").textContent =
-      `Across ${word(AREAS.length)} postal areas, ${n.good} results beat similar places, ${n.flat} match them and ${n.bad} fall behind. ` +
+      `Across ${word(AREAS.length)} postal areas, ${n.good} results are ahead of similar places across Toronto, ${n.flat} are about level and ${n.bad} are behind. ` +
       `The clearest gaps are ${listWords(labels)}.`;
     const tile = (cls, lab, v, arrow) => `<div class="tile ${cls}"><div class="lab">${lab}</div><div class="num">${v}</div>
       <div class="bar"><i style="width:${Math.round((v / total) * 100)}%"></i></div><div class="ch">${arrow} ${Math.round((v / total) * 100)}% of results</div></div>`;
@@ -207,9 +207,9 @@
     const card = (lab, num, txt) => `<article class="card driver"><div class="lab">${lab}</div><div class="num">${num}</div><div class="txt">${txt}</div></article>`;
     let html = "";
     if (top) html += card("Widest gap", esc(gapText(top)), `${esc(top.area)}: ${esc(labelFor(top.id).toLowerCase())}, against similar places.`);
-    html += card("Gaps also getting worse", `${worsening.length} of ${bad.length}`, "results that trail similar places and are worsening over time.");
+    html += card("Gaps also getting worse", `${worsening.length} of ${bad.length}`, "results that are behind similar places and getting worse over time.");
     if (large) html += card("Most gaps in a large area", esc(large[0]), `${large[1]} results behind similar places${small.length ? `. ${esc(small[0][0])} has more, but about ${(Math.round(pop[small[0][0]] / 100) * 100).toLocaleString("en-CA")} residents` : ""}.`);
-    html += card("Hidden by comparison", hidden.length, "results that match similar places but trail most of Toronto.");
+    html += card("Hidden by comparison", hidden.length, "results that are level with similar places but behind most of Toronto.");
     $("#drivers").innerHTML = html;
   }
 
@@ -272,7 +272,7 @@
       problems: (g) => `${cap(word(g.findings.length))} gaps where most checks agree: ${listWords(g.findings.map((k) => (story.short_labels || {})[k] || ED.findings[k].area))}.`,
       watch: (g) => `${cap(word(g.findings.length))} real signals that are mixed, recent or not yet explained.`,
       strengths: (g) => `${cap(word(g.findings.length))} places where Ward 24 areas do better than places like them.`,
-      shared: (g) => `${cap(word(g.findings.length))} results that look normal next to similar places, but trail Toronto or an official target.`
+      shared: (g) => `${cap(word(g.findings.length))} results that look normal next to similar places, but are behind Toronto or an official target.`
     };
     $("#sections").innerHTML = ED.groups.map((g) => `
       <section class="sec" id="${esc(g.key)}" aria-labelledby="h-${esc(g.key)}">
