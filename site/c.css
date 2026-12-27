@@ -173,3 +173,10 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){#view-brief .capn{animation:none}}
 #view-brief .capn .num{white-space:nowrap}
 #view-brief .capn .num.long{font-size:clamp(52px,7.6vw,128px)}
+/* quiet signs that the page scrolls down: a rail that fills and an arrow that drifts */
+#view-brief .rail{position:absolute;right:clamp(14px,1.6vw,26px);top:clamp(44px,4vw,60px);bottom:clamp(96px,9vw,120px);width:2px;background:rgba(25,25,25,.14);z-index:4}
+#view-brief .rail i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+#view-brief .cue{position:absolute;right:clamp(8px,1.2vw,20px);bottom:clamp(16px,2vw,30px);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);pointer-events:none}
+#view-brief .cue svg{animation:c-drift 1.8s var(--e) infinite}
+@keyframes c-drift{0%{transform:translateY(-7px)}60%,100%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){#view-brief .cue svg{animation:none}}

@@ -135,7 +135,7 @@ async function init() {
   const things = att.length === 1 ? "One thing stands out." : `${W.cap(W.word(att.length))} things stand out.`;
   const ev = (k) => `<a class="go" href="#" data-ev="${esc(k)}">See the evidence</a>`;
 
-  const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>Most of the ward keeps pace with similar places. ${esc(things)}</p><p class="hint s">Scroll</p>` },
+  const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>Most of the ward keeps pace with similar places. ${esc(things)}</p>` },
     { kind: "gaps", html: `<b class="num">${T.n.bad}</b><p>of ${T.rows.length} results trail similar Toronto neighbourhoods. ${T.n.good} beat them and ${T.n.flat} match. Each area rises by its count.</p>` }];
   att.forEach((a) => { const f = F[a.finding], r = W.SC[a.row], focus = areasOf(f);
     if (a.pins) { const pins = a.pins.filter((p) => W.AREAS.includes(p.area)).map((p) => ({ area: p.area, seen: int(p.seen), expected: int(p.expected) }));
@@ -147,7 +147,7 @@ async function init() {
   $("#c-main").innerHTML = `
   <section class="scrolly" id="c-top" style="height:${steps.length * 100}svh"><div class="pinned"><div class="scene" id="c-scene" role="img" aria-label="A model of Ward 24 that changes with each step of the story."></div>
     <div class="caps">${steps.map((st, i) => `<div class="capn" data-k="${i}" ${i ? "hidden" : ""}>${st.html}</div>`).join("")}</div>
-    <div class="count s" id="c-count"></div></div></section>
+    <div class="count s" id="c-count"></div><div class="rail" aria-hidden="true"><i id="c-rail"></i></div><div class="cue s" aria-hidden="true">Scroll<svg viewBox="0 0 12 30" width="12" height="30"><path d="M6 0v28M1 23l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div></div></section>
   <section class="talk"><div class="wash"></div>
     <h2>${W.cap(W.word(att.length))} questions worth asking.</h2>
     <div class="qs">${att.map((a) => { const f = F[a.finding], q = (f.suggestions || [])[a.ask || 0]; return q ? `<div><span class="s">${esc(a.topic)}, ${esc(f.area)}</span><p>${esc(q)}</p><button class="s" data-copy="${esc(q)}">Copy</button></div>` : ""; }).join("")}</div>
@@ -155,7 +155,7 @@ async function init() {
   </section>`;
 
   const model = buildScene($("#c-scene"), T, steps), sec = $(".scrolly"), caps = $$(".capn"), talk = $(".talk"); let shown = -1;
-  const onScroll = () => { if ($("#view-brief").hidden) return; const top = sec.getBoundingClientRect().top, v = Math.max(0, Math.min(steps.length - 1, -top / innerHeight)); model.set(v);
+  const onScroll = () => { if ($("#view-brief").hidden) return; const top = sec.getBoundingClientRect().top, v = Math.max(0, Math.min(steps.length - 1, -top / innerHeight)); model.set(v); $("#c-rail").style.transform = `scaleY(${(Math.max(0, Math.min(1, -top / (sec.offsetHeight - innerHeight)))).toFixed(4)})`;
     const k = Math.round(v); if (k !== shown) { shown = k; caps.forEach((c, i) => (c.hidden = i !== k)); $("#c-count").textContent = `${k + 1} / ${steps.length}`; }
     talk.style.setProperty("--p", calm ? 1 : Math.max(0, Math.min(1, (innerHeight - talk.getBoundingClientRect().top) / (innerHeight * 0.6))).toFixed(3)); };
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
