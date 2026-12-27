@@ -22,7 +22,7 @@ function tally() {
 // ------------------------------------------------------------------ the model
 // Frames rendered in Blender (scripts/blender), played between steps. Lit windows, pins and every label are drawn here from the data.
 const MODEL = "model/", HOLDS = 0.2;              // lights, pins and labels come and go in this share of a step on either side
-const LEAVE = 0.12, MOVE = 0.95, LAND = 0.45;     // seconds to clear a step, travel to the next one, and light it up
+const LEAVE = 0.12, MOVE = 0.95, FIND = 2.3, LAND = 0.45;     // seconds to clear a step, travel to the next one (FIND: while the lines go out to the matches), and light it up
 const frameInfo = fetch(MODEL + "frame.json").then((r) => r.json());
 const picture = (src) => fetch(MODEL + src).then((r) => { if (!r.ok) throw new Error(src); return r.blob(); });
 function buildScene(el, T, steps, J) {
@@ -33,33 +33,60 @@ function buildScene(el, T, steps, J) {
   let dpr = 1, size = "", view = [], s = 0, target = 0, pace = 1, before = 0, dirty = true;
 
   // ---- frames: the first picture, then the other rests, then the moves from coarse to fine
-  const blobs = new Map(), maps = new Map(), busy = new Set(); let queue = [], running = 0, epoch = 0;
-  const name = (i) => (i % N === 0 ? `hold-${i / N}` : `f-${Math.floor(i / N)}-${String(i % N).padStart(2, "0")}`);
+  const blobs = new Map(), maps = new Map(), busy = new Set(); let queue = [], running = 0, epoch = 0, cq = null; const cb = new Map(), cm = new Map(), cbusy = new Set();
+  const name = (i) => (i % N === 0 ? `hold-${i / N}` : `f-${Math.floor(i / N)}-${String(Math.floor(i % N)).padStart(2, "0")}${i % 1 ? "h" : ""}`);
   const have = new Set(J.have.map(([k, i]) => k * N + i)); for (let k = 0; k <= rests; k++) have.add(k * N);
-  const all = [...have], rank = (i) => (i === 0 ? 0 : i % N === 0 ? 1 : i % 4 === 0 ? 2 : i % 2 === 0 ? 3 : 4);
+  const idx = new Map([...have].map((i) => [name(i), i])), cut = (b, at, n) => b.slice(at, at + n, "image/webp");
+  // what to fetch, in order: the resting views one by one, then each move in two bundles, every second picture first
+  const jobs = () => [...Array.from({ length: rests + 1 }, (_, k) => ({ at: k * N, src: name(k * N) + ".webp" })), ...["a", "b"].flatMap((h) => Array.from({ length: rests }, (_, k) => `f-${k}${h}`)).filter((n) => J.packs[size][n]).map((n) => ({ at: (+n[2] + 0.5) * N, src: n + ".bin", items: J.packs[size][n] }))];
   function load() {
-    const mine = ++epoch; blobs.clear(); maps.forEach((m) => m.close()); maps.clear(); busy.clear(); running = 0; queue = [...all].sort((a, b) => rank(a) - rank(b) || a - b);
-    const next = () => { while (mine === epoch && queue.length && running < (blobs.size ? 6 : 1)) { const i = queue.splice(soonest(), 1)[0]; running++;
-      picture(`${size}/${name(i)}.webp`).then((b) => { if (mine === epoch) { blobs.set(i, b); dirty = true; } }, () => {}).finally(() => { if (mine === epoch) { running--; next(); } }); } };
+    const mine = ++epoch; blobs.clear(); maps.forEach((m) => m.close()); maps.clear(); cb.clear(); cm.forEach((m) => m.close()); cm.clear(); cbusy.clear(); cq = null; busy.clear(); running = 0; queue = jobs();
+    const next = () => { while (mine === epoch && queue.length && running < (blobs.size ? 6 : 1)) { const q = queue.splice(soonest(), 1)[0]; running++;
+      picture(`${size}/${q.src}`).then((b) => { if (mine === epoch) { if (q.items) q.items.forEach(([n, at, len]) => blobs.set(idx.get(n), cut(b, at, len))); else blobs.set(q.at, b); dirty = true; } }, () => {}).finally(() => { if (mine === epoch) { running--; next(); if (!queue.length && !running) loadClips(); } }); } };
     next();
   }
   // a move the reader is about to see jumps the queue
-  function soonest() { if (target === s) return 0; const a = Math.min(s, target) * N, b = Math.max(s, target) * N; return Math.max(0, queue.findIndex((q) => q >= a && q <= b)); }
+  function soonest() { if (target === s) return 0; const a = Math.min(s, target) * N, b = Math.max(s, target) * N; return Math.max(0, queue.findIndex((q) => q.at >= a && q.at <= b)); }
   const spot = (v) => { const k = Math.min(rests, Math.floor(v)); return Math.min(rests, k + clamp((v - k - HOLDS) / (1 - 2 * HOLDS))) * N; };
   function decode(i) { if (maps.has(i) || busy.has(i)) return; busy.add(i); const mine = epoch;
     createImageBitmap(blobs.get(i)).then((m) => { if (mine !== epoch) return m.close(); busy.delete(i); maps.set(i, m); dirty = true; }, () => busy.delete(i)); }
+  const need = () => target * N, late = () => same && !maps.has(need()) && (blobs.has(need()) || queue.some((q) => q.at === need()) || running > 0);   // the next step's picture is still on its way
   function around(p) {                            // keep only the pictures coming up decoded: they are large in memory
-    const q = p + Math.sign(target - s) * 7, far = (a, b) => Math.abs(a - q) - Math.abs(b - q); [...blobs.keys()].sort(far).slice(0, 18).forEach(decode);
-    if (maps.size > 30) [...maps.keys()].sort(far).slice(30).forEach((i) => { maps.get(i).close(); maps.delete(i); });
+    const q = p + Math.sign(target - s) * 7, far = (a, b) => Math.abs(a - q) - Math.abs(b - q); [...blobs.keys()].sort(far).slice(0, 18).forEach(decode); if (blobs.has(need())) decode(need());
+    if (maps.size > 30) [...maps.keys()].sort(far).slice(30).forEach((i) => { if (i === need()) return; maps.get(i).close(); maps.delete(i); });
+  }
+
+  // ---- the matching step moves on its own: each postal area in turn sends lines out to its ten matches. Loaded last, after the story itself.
+  const mk = same ? J.steps.findIndex((x) => x.kind === "match") : -1, MX = mk < 0 ? null : J.steps[mk], own = MX && MX.focus[0], CL = MX ? MX.clip : 0;
+  const tour = MX ? [own, ...Object.keys(MX.sets).filter((a) => a !== own).sort((a, b) => J.trail[b] - J.trail[a])].filter((a) => MX.ready.includes(a)) : [];
+  const sub = { a: own, p: CL, want: own, dwell: 0, fade: 0, auto: true, tell: () => {} }, upTo = Array.from({ length: CL + 1 }, (_, i) => i);
+  const cname = (a, i) => (i === 0 ? "m-none-00" : i === CL ? (a === own ? `hold-${mk}` : `m-${a}-hold`) : `m-${a}-${String(i).padStart(2, "0")}`);
+  function loadClips() { if (cq || tour.length < 2) return; const mine = epoch; cq = ["m-none-00.webp", `hold-${mk}.webp`, ...tour.slice(1).concat(own).map((a) => `m-${a}.bin`)]; let run = 0;
+    const next = () => { while (mine === epoch && cq.length && run < 4) { const w = cq.findIndex((n) => n.includes(sub.want)), n = cq.splice(Math.max(0, w), 1)[0]; run++;
+      picture(`${size}/${n}`).then((b) => { if (mine !== epoch) return; if (n.endsWith(".bin")) J.packs[size][n.slice(0, -4)].forEach(([m, at, len]) => cb.set(m, cut(b, at, len))); else cb.set(n.slice(0, -5), b); }, () => {}).finally(() => { if (mine === epoch) { run--; next(); } }); } }; next(); }
+  const cready = (a) => upTo.every((i) => cm.has(cname(a, i))), after = (a) => tour[(tour.indexOf(a) + 1) % tour.length], away = () => sub.a !== own || sub.p < CL;
+  function warm() {                               // decoded pictures are large: keep this area's and the next one's only
+    const keep = new Set([sub.a, sub.want, sub.auto ? after(sub.a) : sub.a].flatMap((a) => upTo.map((i) => cname(a, i)))); cm.forEach((m, n) => { if (!keep.has(n)) { m.close(); cm.delete(n); } });
+    keep.forEach((n) => { if (cm.has(n) || cbusy.has(n) || !cb.has(n)) return; cbusy.add(n); const mine = epoch;
+      createImageBitmap(cb.get(n)).then((m) => { if (mine !== epoch) return m.close(); cbusy.delete(n); cm.set(n, m); dirty = true; }, () => cbusy.delete(n)); }); }
+  function home() { const was = sub.a; Object.assign(sub, { a: own, p: CL, want: own, dwell: 0, fade: 0 }); if (was !== own) sub.tell(own); }
+  function visit(dt) {                            // lines home, next area, lines out, a pause to read
+    if (tour.length < 2) return; warm(); sub.fade = 0;
+    if (sub.want !== sub.a) {
+      if (calm) { if (cm.has(cname(sub.want, CL))) { sub.a = sub.want; sub.p = CL; sub.tell(sub.a); } }
+      else if (cready(sub.want) && cready(sub.a)) { sub.p = Math.max(0, sub.p - (CL * dt) / 0.55); if (!sub.p) { sub.a = sub.want; sub.dwell = 0; sub.tell(sub.a); } } }
+    else if (sub.p < CL) sub.p = Math.min(CL, sub.p + (CL * dt) / 1.7);
+    else if (sub.auto && !calm && (sub.dwell += dt) > 4.5 && cready(after(sub.a))) sub.want = after(sub.a);
   }
 
   // ---- what the data adds on top of the frames
   const img = (src) => { const i = new Image(); i.onload = () => (dirty = true); i.src = MODEL + src; return i; }, ready = (i) => i && i.complete && i.naturalWidth;
   const lit = {}, pin = {}, tags = [], pinsAt = {};
   const orders = [5, 23].map((seed) => { const o = Array.from({ length: 100 }, (_, i) => i), R = rnd(seed); for (let i = 99; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; });
-  function tag(k, p, cls, html) { const d = document.createElement("div"); d.className = "tag " + cls; d.innerHTML = html; d.hidden = true; el.appendChild(d); tags.push({ k, p, d }); }
+  function tag(k, p, cls, html, a) { const d = document.createElement("div"); d.className = "tag " + cls; d.innerHTML = html; d.hidden = true; el.appendChild(d); tags.push({ k, p, d, a }); }
   if (same) J.steps.forEach((a, k) => { const st = steps[k];
     if (a.tags && a.kind === "gaps") Object.entries(a.tags).forEach(([area, p]) => tag(k, p, "pin", `${esc(area)}<b>${(T.by[area] || {}).bad || 0}</b>`));
+    if (a.kind === "match") Object.entries(a.sets).forEach(([area, S]) => { S.ten.forEach((t) => { const by = S.ten.find((o) => o !== t && Math.abs(o.tag[0] - t.tag[0]) < 0.075 && Math.abs(o.tag[1] - t.tag[1]) < 0.05); tag(k, t.tag, "pin mini" + (by ? (by.tag[0] > t.tag[0] ? " l" : " r") : ""), esc(t.fsa), area); }); tag(k, S.hub, "pin own", esc(area), area); });
     if (st.pair) { lit[k] = img(`lit-${k}.webp`); tag(k, a.tags[0], "pin over l", `${esc(st.pair[2])}<b>${esc(st.pair[3])}</b>`); tag(k, a.tags[1], "pin over r", `Similar places<b>${esc(st.pair[4])}</b>`); }
     if (st.pins) { ["pearl", "lime", "shadow"].forEach((n) => (pin[n] = img(`pin-${n}.webp`)));   // pale up to the expected number, lime for the ones beyond it
       pinsAt[k] = st.pins.flatMap((q) => a.pins[q.area].slice(0, q.seen).map((p, i) => ({ p, lime: i >= q.expected, t: i / q.seen }))).sort((x, y) => x.p[1] - y.p[1]); } });
@@ -83,32 +110,42 @@ function buildScene(el, T, steps, J) {
     around(p); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingQuality = "high";
     let lo = -1, hi = -1; maps.forEach((_, i) => { if (i <= p && i > lo) lo = i; if (i >= p && (hi < 0 || i < hi)) hi = i; });
     if (lo < 0) lo = hi; if (hi < 0) hi = lo; if (lo < 0) return;
-    g.drawImage(maps.get(lo), ox, oy, f, fh); if (hi !== lo && p > lo) { g.globalAlpha = (p - lo) / (hi - lo); g.drawImage(maps.get(hi), ox, oy, f, fh); g.globalAlpha = 1; }
+    const i0 = Math.floor(sub.p), A0 = MX && s === mk && (away() || sub.fade) && cm.get(cname(sub.a, i0));
+    if (A0) { g.drawImage(A0, ox, oy, f, fh); const A1 = sub.p > i0 && cm.get(cname(sub.a, i0 + 1)), H = sub.fade && maps.get(mk * N);
+      if (A1) { g.globalAlpha = sub.p - i0; g.drawImage(A1, ox, oy, f, fh); } if (H) { g.globalAlpha = smooth(sub.fade); g.drawImage(H, ox, oy, f, fh); } g.globalAlpha = 1; }
+    else g.drawImage(maps.get(lo), ox, oy, f, fh);
+    const past = Math.floor(lo / N) + 1; if (hi !== lo && p > lo && hi <= past * N) {   // never mix pictures from both sides of a step
+      g.globalAlpha = (p - lo) / (hi - lo); g.drawImage(maps.get(hi), ox, oy, f, fh); g.globalAlpha = 1; }
     // melt the picture into the panel so its edge never shows
     const d = f * 0.09; g.globalCompositeOperation = "destination-out";
     [[0, 0, 1, 0], [1, 0, -1, 0], [0, 0, 0, 1], [0, 1, 0, -1]].forEach(([x, y, dx, dy]) => { const X = ox + x * f, Y = oy + y * fh, m = g.createLinearGradient(X, Y, X + dx * d, Y + dy * d); for (let i = 0; i <= 6; i++) m.addColorStop(i / 6, `rgba(0,0,0,${1 - smooth(i / 6)})`);
       g.fillStyle = m; g.fillRect(dx ? Math.min(X - dx, X + dx * d) : ox - 1, dy ? Math.min(Y - dy, Y + dy * d) : oy - 1, dx ? d + 1 : f + 2, dy ? d + 1 : fh + 2); });
     g.globalCompositeOperation = "source-over";
-    const k = Math.round(v), on = same ? clamp((HOLDS - Math.abs(v - k)) / (HOLDS * 0.8)) : 0, st = steps[k], a = J.steps[k];
+    const k = Math.round(v), on = same && maps.has(k * N) && !(k === mk && (sub.fade || sub.p < CL)) ? clamp((HOLDS - Math.abs(v - k)) / (HOLDS * 0.8)) : 0, st = steps[k], a = J.steps[k];
     if (on && st.pair && ready(lit[k])) { const pr = smooth(on * 1.1), r = a.lit; g.save(); g.beginPath();
       a.windows.forEach((ws, t) => { const n = Math.round(st.pair[t] * pr); for (let i = 0; i < n; i++) { const q = ws[orders[t][i]]; for (let c = 0; c < 8; c += 2) g[c ? "lineTo" : "moveTo"](ox + q[c] * f, oy + q[c + 1] * fh); g.closePath(); } });
       g.clip(); g.drawImage(lit[k], ox + r[0] * f, oy + r[1] * fh, (r[2] - r[0]) * f, (r[3] - r[1]) * fh); g.restore(); }
     if (on && pinsAt[k] && ready(pin.lime) && ready(pin.pearl) && ready(pin.shadow)) { const b = J.pin, go = (o) => smooth(clamp(on * 1.9 - o.t * 0.9));
       const put = (im, q, up) => g.drawImage(im, ox + (q[0] + b[0] * q[2]) * f, oy + (q[1] + b[1] * q[2]) * fh - up, (b[2] - b[0]) * q[2] * f, (b[3] - b[1]) * q[2] * fh);
       pinsAt[k].forEach((o) => { g.globalAlpha = go(o) * 0.5; put(pin.shadow, o.p, 0); }); pinsAt[k].forEach((o) => { const t = go(o); g.globalAlpha = Math.min(1, t * 2.5); put(o.lime ? pin.lime : pin.pearl, o.p, (1 - t) * fh * 0.12); }); g.globalAlpha = 1; }
-    tags.forEach((t) => { t.d.hidden = t.k !== k || on < 0.35; if (!t.d.hidden) { t.d.style.left = ox + t.p[0] * f + "px"; t.d.style.top = oy + t.p[1] * fh + "px"; } });
+    if (on && st.kind === "match" && !calm) {        // the ten matches send their numbers back: together they make the "similar places" figure
+      const r = Math.max(2.2, f * 0.0036), tm = performance.now() / 2600; g.fillStyle = "#fff";
+      a.sets[sub.a].ten.forEach(({ line }, j) => { for (let q = 0; q < 7; q++) { const u = ((tm + j * 0.37) % 1) - q * 0.013; if (u < 0) continue; const x = (1 - u) * (line.length - 1), i = Math.min(line.length - 2, Math.floor(x)), e = x - i, A = line[i], Z = line[i + 1];
+        g.globalAlpha = on * (1 - q / 7) * Math.min(1, u * 12, (1 - u) * 12); g.beginPath(); g.arc(ox + (A[0] + (Z[0] - A[0]) * e) * f, oy + (A[1] + (Z[1] - A[1]) * e) * fh, r * (1 - q * 0.09), 0, 7); g.fill(); } }); g.globalAlpha = 1; }
+    tags.forEach((t) => { t.d.hidden = t.k !== k || on < 0.35 || (t.a && t.a !== sub.a); if (!t.d.hidden) { t.d.style.left = ox + t.p[0] * f + "px"; t.d.style.top = oy + t.p[1] * fh + "px"; } });
   }
   new ResizeObserver(fit).observe(el); if (document.fonts) document.fonts.ready.then(fit);
   let vis = true; new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; if (!vis) { s = target; dirty = true; } }).observe(el);
   // time, not scroll distance, carries the model to the chosen step, so it never stops part of the way
   function advance(dt) {
     const d = target - s, dir = Math.sign(d); if (calm) { s = target; return; }
-    const at = s - Math.floor(s), gone = dir > 0 ? at : (1 - at) % 1, rate = gone < HOLDS - 1e-6 ? HOLDS / LEAVE : gone < 1 - HOLDS - 1e-6 ? (1 - 2 * HOLDS) / MOVE : HOLDS / LAND, step = rate * pace * dt;
+    const at = s - Math.floor(s), gone = dir > 0 ? at : (1 - at) % 1, seg = dir > 0 ? Math.floor(s + 1e-9) : Math.ceil(s - 1e-9) - 1, move = dir > 0 && steps[seg + 1].kind === "match" ? FIND : MOVE, rate = gone < HOLDS - 1e-6 ? HOLDS / LEAVE : gone < 1 - HOLDS - 1e-6 ? (1 - 2 * HOLDS) / move : HOLDS / LAND, step = rate * pace * dt;
     s = Math.abs(d) <= step ? target : s + dir * step;
   }
   const loop = (now) => { const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now;
-    if (vis && !$("#view-brief").hidden) { if (s !== target) { advance(dt); dirty = true; } if (dirty) { dirty = false; draw(); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-  return { set: (k) => { if (k !== target) { target = k; pace = Math.max(1, Math.abs(k - s)); } } };
+    if (vis && !$("#view-brief").hidden) { if (s !== target) { dirty = true; if (s === mk && away() && !calm && sub.fade < 1) sub.fade = Math.min(1, sub.fade + dt / 0.3); else if (!(Number.isInteger(s) && late())) { if (MX) home(); advance(dt); } }
+      else if (s === mk) { visit(dt); dirty = true; } if (dirty) { dirty = false; draw(); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  return { tour, onArea: (fn) => (sub.tell = fn), pick: (a) => { sub.auto = false; sub.want = a; }, set: (k) => { if (k !== target) { target = k; pace = Math.max(1, Math.abs(k - s)); } } };
 }
 
 // ------------------------------------------------------------------ page
@@ -124,9 +161,10 @@ async function init() {
   const SC = W.SC, num = (r, v) => (v === 0 ? "0" : W.plainVal(r, v).replace(" per 100", "")), city = (r) => ((r.lenses || {}).city || {}).city_total;
   const WORD = { worse: "worse", better: "better", "about the same": "same", higher: "higher", lower: "lower" };
   const meta = (r) => W.rowMeta(r.id);
-  function table(rows, hot, head, label) {
+  function table(rows, hot, head, label, one) {   // one: every bar on the same scale
+    const all = one && Math.max(...rows.flatMap((r) => [r.value, r.expected, city(r) || 0])) * 1.04;
     return `<p class="kkey"><i></i>${esc(head)}<u></u>similar places<s></s>Toronto</p><div class="ktbl"><div class="ktr kth"><span></span><span></span><b>${esc(head)}</b><b>Similar</b><b>Toronto</b><b></b></div>${rows.map((r) => {
-      const c = city(r), m = Math.max(r.value, r.expected, c || 0) * 1.04 || 1, p = (v) => ((v / m) * 100).toFixed(1);
+      const c = city(r), m = all || Math.max(r.value, r.expected, c || 0) * 1.04 || 1, p = (v) => ((v / m) * 100).toFixed(1);
       return `<div class="ktr${hot.has(r.id) ? " khot" : ""}"><span class="klb">${esc(label(r))}</span><span class="kbar"><i style="width:${p(r.value)}%"></i><u style="left:${p(r.expected)}%"></u>${c == null ? "" : `<s style="left:${p(c)}%"></s>`}</span><b>${esc(num(r, r.value))}</b><span>${esc(num(r, r.expected))}</span><span>${c == null ? "" : esc(num(r, c))}</span><em>${esc(WORD[r.direction] || "")}</em></div>`; }).join("")}</div>`;
   }
   function across(measure, focus) {
@@ -151,6 +189,13 @@ async function init() {
     { kind: "gaps", card: 1, html: `<h2>${T.n.bad} of ${T.rows.length} results trail similar Toronto neighbourhoods</h2><p class="klede">Each result is one measure in one postal area, compared with the ten most similar areas elsewhere in the city. ${esc(dl[0][0])} and ${esc(dl[1][0].toLowerCase())} hold ${dl[0][1].bad + dl[1][1].bad} of the ${T.n.bad}.</p>
       <p class="kkey"><i></i>trail<u class="m"></u>match<s class="g"></s>beat</p><div class="ktbl kstack"><div class="ktr kth"><span></span><span></span><b>Trail</b><b>Match</b><b>Beat</b></div>${dl.map(([d, c]) => `<div class="ktr${c.bad ? " khot" : ""}"><span class="klb">${esc(d)}</span><span class="kseg">${["bad", "flat", "good"].map((k) => (c[k] ? `<i class="${k}" style="width:${((c[k] / dmax) * 100).toFixed(1)}%"></i>` : "")).join("")}</span><b>${c.bad}</b><span>${c.flat}</span><span>${c.good}</span></div>`).join("")}</div>
       ${foot(`On the model, each layer under a postal area is one result that trails.${stale ? " The heights are from an earlier data refresh; the numbers are current." : ""} Houses and trees are decorative.`, "overview")}` }];
+  // how the comparison works, told with one area. Shown only if the renders hold it and the numbers still make the point.
+  const mt = J.steps.find((x) => x.kind === "match");
+  if (mt) { const a = mt.focus[0], key = "crowding:", one = SC[key + a], two = SC[key + "M1J"], MA = W.AREAS.map((x) => SC[key + x]).filter(Boolean), cityBad = (r) => ((r.lenses || {}).city || {}).direction === "worse", clear = one && two && one.direction === "about the same" && two.direction === "worse" && cityBad(one) && cityBad(two), both = MA.filter(cityBad).map((r) => r.area), odd = MA.filter((r) => r.direction === "worse").map((r) => r.area);
+    steps.splice(1, 0, { kind: "match", card: 1, focus: [a], html: `<h2>Each postal code is compared with the ten places most like it</h2><p class="klede kkeep">For each one, I looked through ${mt.pool} areas across Toronto for the ten most alike on seven census facts: seniors, renters, older homes, high-rises, low income, recent immigrants and language. The middle of those ten is what I call similar places.</p>
+      <div class="kpick" role="group" aria-label="Pick a postal code to see its ten matches"></div><p class="knone" id="k-part"></p>
+      ${clear ? `<h3>Why it helps<small>${esc(meta(one).label)}</small></h3>${table(MA, new Set([one.id]), "Here", (x) => x.area, true)}<p class="kwhy">Next to all of Toronto, ${esc(W.listWords(both))} look bad. Next to similar places, only ${esc(W.listWords(odd))} stands out. That tells me where to look first. It does not mean the others are fine.</p>` : ""}
+      ${foot(`Blocks are in ward order, not a map. More towers means more homes in high-rises. Areas with several parts are matched part by part.`, "overview")}` }); }
   att.forEach((a) => { const f = F[a.finding], r = W.SC[a.row], focus = a.pins ? areasOf(f) : [r.area], area = focus[0], main = SC[r.measure + ":" + area] || r;
     const hot = new Set([a.row, ...(a.extra_rows || []), ...(f.rows || [])]), rows = W.SCROWS.filter((x) => x.area === area && x.domain === main.domain && W.cellClass(x) !== "few").sort((x, y) => hot.has(y.id) - hot.has(x.id));
     const html = `<h2>${esc(a.headline || f.title)}</h2><p class="klede">${esc(W.resolve(a.line))}</p>${table(rows, hot, area, (x) => meta(x).label + (meta(x).per && !/%/.test(num(x, x.value)) ? ", " + meta(x).per : ""))}
@@ -171,6 +216,13 @@ async function init() {
   </section>`;
 
   const model = buildScene($("#c-scene"), T, steps, J), sec = $(".scrolly"), pinned = $(".pinned"), caps = $$(".capn"), talk = $(".talk"), last = steps.length - 1;
+  // the postal codes on the matching card follow the model, and picking one stops the tour
+  const picks = $(".kpick");
+  if (picks) { const mt = J.steps.find((x) => x.kind === "match"), card = picks.closest(".capn"), tell = (a) => { const S = mt.sets[a];
+      $$("button", picks).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.a === a))); $$(".ktr:not(.kth)", card).forEach((r) => r.classList.toggle("khot", $(".klb", r).textContent === a));
+      $("#k-part").textContent = `Showing ${S.part}${S.parts > 1 ? `, the largest of ${a}'s ${S.parts} parts` : ""}.${W.SC["crowding:" + a] ? "" : ` ${a} has too few renter homes for the numbers below.`}`; };
+    picks.innerHTML = model.tour.map((a) => `<button type="button" data-a="${a}">${a}</button>`).join("");
+    picks.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) model.pick(b.dataset.a); }); model.onArea(tell); tell(mt.focus[0]); }
   let cur = -1;
   function show(k) { if (k === cur) return; cur = k; model.set(k); caps.forEach((c, i) => (c.hidden = i !== k)); $("#c-count").textContent = `${k + 1} / ${steps.length}`;
     $("#c-rail").style.transform = `scaleY(${k / last})`; pinned.classList.toggle("held", k < last); }
@@ -180,11 +232,11 @@ async function init() {
   const park = () => { const y = spotOf(cur); if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: "instant" }); };
   const go = (k) => { show(Math.max(0, Math.min(last, k))); park(); };
   const inNote = () => scrollY > spotOf(last) + 2;
-  const REST = 850;                                 // milliseconds before a new scroll counts: the move is nearly done by then
+  const REST = 850, rest = () => (steps[cur].kind === "match" ? 1700 : REST);                                 // milliseconds before a new scroll counts: the move is nearly done by then
   let took = -1e9, seen = -1e9, low = 0, hand = -1e9, leaving = false, arriving = false, finger = false, idle = 0;
   function fresh(size) {                            // is this wheel event a new push, or the glide left over from the last one?
     const now = performance.now(), gap = now - seen, since = now - took; seen = now;
-    const ok = since > REST && (gap > 150 || size > low * 1.6 + 8 || (since > 1500 && size >= 50)); low = ok || since <= REST ? size : Math.min(low, size); if (ok) took = now; return ok;
+    const ok = since > rest() && (gap > 150 || size > low * 1.6 + 8 || (since > rest() + 650 && size >= 50)); low = ok || since <= rest() ? size : Math.min(low, size); if (ok) took = now; return ok;
   }
   addEventListener("wheel", (e) => {
     if (off() || e.ctrlKey || !e.deltaY) return; hand = performance.now(); if (inNote()) { seen = hand; return; }

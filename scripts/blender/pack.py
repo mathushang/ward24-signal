@@ -3,9 +3,10 @@
   python3 scripts/blender/pack.py FRAMES_DIR        needs Pillow
 
 Frames are laid on the panel colour of the page. Shadows get a slate tint so gaps between areas never go black.
-Two sizes: l for desktop, s for phones and small windows.
+Two sizes: l for desktop, s for phones and small windows. Resting views are single files. Moves are bundled: one .bin holds many
+WebP pictures end to end, and frame.json says where each one starts, so the page makes few requests.
 """
-import json, os, re, sys
+import io, json, os, re, sys
 from PIL import Image, ImageChops
 
 SRC, OUT = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "site", "model")
@@ -22,11 +23,16 @@ def save(im, path, width, q):
     if im.width > width: im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(path, "WEBP", quality=q, method=6); return os.path.getsize(path)
 
-total = dict(l=0, s=0); have = []; names = sorted(n for n in os.listdir(SRC) if re.fullmatch(r"(hold-\d|f-\d-\d\d)\.png", n))
+packs = dict(l={}, s={})
+def bundle(n):               # every second picture of a move comes first, the ones between them later
+    return f"f-{n[2]}{'b' if n[-1] == 'h' or int(n[4:6]) % 2 else 'a'}" if n[0] == "f" else n[:5]
+total = dict(l=0, s=0); have = []; names = sorted(n for n in os.listdir(SRC) if re.fullmatch(r"(hold-\d|f-\d-\d\dh?|m-\w+-(\d\d|hold))\.png", n))
 for n in names:
-    im = flat(f"{SRC}/{n}"); kind = "hold" if n.startswith("hold") else "f"
-    for k, z in SIZES.items(): total[k] += save(im, f"{OUT}/{k}/{n[:-4]}.webp", *z[kind])
-    if kind == "f": have.append([int(n[2]), int(n[4:6])])
+    im = flat(f"{SRC}/{n}"); kind = "hold" if "hold" in n else "f"
+    for k, z in SIZES.items():
+        if n.startswith(("hold", "m-none")): total[k] += save(im, f"{OUT}/{k}/{n[:-4]}.webp", *z[kind]); continue
+        buf = io.BytesIO(); w, q = z[kind]; pic = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) if im.width > w else im; pic.save(buf, "WEBP", quality=q, method=6); packs[k].setdefault(bundle(n[:-4]), []).append((n[:-4], buf.getvalue()))
+    if n[0] == "f": have.append([int(n[2]), int(n[4:6]) + (.5 if "h" in n[4:] else 0)])
 for i, st in enumerate(J["steps"]):
     if "windows" not in st: continue
     q = [c for t in st["windows"] for w in t for c in w]; x0, x1, y0, y1 = min(q[::2]) - .004, max(q[::2]) + .004, min(q[1::2]) - .004, max(q[1::2]) + .004; st["lit"] = [round(v, 4) for v in (x0, y0, x1, y1)]
@@ -35,6 +41,14 @@ if os.path.exists(f"{SRC}/pin.json"):
     J["pin"] = json.load(open(f"{SRC}/pin.json"))["box"]
     for n in ("pearl", "lime", "shadow"):
         im = Image.open(f"{SRC}/pin-{n}.png").convert("RGBA"); save(im, f"{OUT}/pin-{n}.webp", 360, 84)
+for st in J["steps"]:         # postal areas whose whole set of travelling lines is here
+    if "sets" in st: f0 = st["focus"][0]; st["ready"] = [a for a in st["sets"] if "m-none-00.png" in names and all(f"m-{a}-{i:02d}.png" in names for i in range(1, st["clip"])) and (a == f0 or f"m-{a}-hold.png" in names)]
+J["packs"] = dict(l={}, s={})
+for k in SIZES:
+    for b, items in sorted(packs[k].items()):
+        at = 0; J["packs"][k][b] = []
+        for n, d in items: J["packs"][k][b].append([n, at, len(d)]); at += len(d)
+        open(f"{OUT}/{k}/{b}.bin", "wb").write(b"".join(d for _, d in items)); total[k] += at
 J["have"] = have; json.dump(J, open(f"{OUT}/frame.json", "w"), separators=(",", ":"))
-for old in [f"{OUT}/{k}/{f}" for k in SIZES for f in os.listdir(f"{OUT}/{k}") if f[:-5] + ".png" not in names]: os.remove(old)
+for old in [f"{OUT}/{k}/{f}" for k in SIZES for f in os.listdir(f"{OUT}/{k}") if not (f.endswith(".webp") and f[:-5] + ".png" in names and f.startswith(("hold", "m-none"))) and f[:-4] not in packs[k]]: os.remove(old)
 print(len(names), "frames,", ", ".join(f"{k}: {v / 1e6:.1f} MB" for k, v in total.items()))

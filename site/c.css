@@ -250,3 +250,16 @@ html{scroll-behavior:smooth}
 /* one swipe moves one step, so the browser does not also scroll the page; the last step scrolls on to the note */
 #view-brief .pinned.held{touch-action:pinch-zoom}#view-brief .rail i{transition:transform 1.1s ease}
 @media (prefers-reduced-motion:reduce){#view-brief .rail i{transition:none}}
+/* how we compare: the example area and its ten matches */
+#view-brief .tag.mini,#view-brief .tag.own{cursor:default;pointer-events:none;font-size:12px;padding:3px 6px 2px}
+#view-brief .tag.mini.l{transform:translate(-92%,-100%)}#view-brief .tag.mini.r{transform:translate(-8%,-100%)}
+#view-brief .tag.own{background:var(--lime);font-size:15px;padding:5px 8px 4px}
+#view-brief .kcard .kwhy{margin:10px 0 0;font-size:14px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+@media (max-width:1000px){#view-brief .tag.mini{font-size:10px;padding:2px 4px 1px}#view-brief .tag.own{font-size:12px;padding:3px 6px 2px}}
+@media (max-height:760px){#view-brief .kcard .kkeep{display:block}}
+#view-brief .kpick{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+#view-brief .kpick button{font:inherit;font-size:13px;line-height:1;padding:8px 11px;min-width:52px;border:0;border-radius:4px;background:#F1F1EE;color:var(--ink);cursor:pointer;transition:background .3s}
+#view-brief .kpick button:hover{background:#E4E5E0}#view-brief .kpick button[aria-pressed=true]{background:var(--lime)}
+#view-brief .kpick+.knone{margin-top:7px}
+@media (max-width:520px){#view-brief .kpick button{min-width:0;flex:1;padding:8px 4px}#view-brief .kpick+.knone{min-height:2.6em}#view-brief .kcard .kkeep,#view-brief .kcard .kwhy{font-size:13px}#view-brief .kkeep~.ktbl .ktr{min-height:23px;padding:1px 0}}
+@media (max-width:520px){#view-brief .tag.mini{display:none}}

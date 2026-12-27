@@ -5,13 +5,14 @@
   save     --blend FILE              write the scene to a .blend to look at
   stills   --out DIR [--pct --samples]  one test frame per scroll step
   render   --out DIR [--pct --samples]  every frame; files already in DIR are skipped, so it can be stopped and resumed
+  clips    --out DIR [--pct --samples]  only the postal areas finding their matches (part of render)
   manifest --out DIR                 frame.json only: where labels, windows and pins sit in the frames
 
 Look (materials, lights, camera angle, building kit) follows the original neighbourhood loop, site/loops/ward24.mp4.
 Counts come from site/data. Layer counts under each area are baked into the frames. Lit windows and pins are not:
 the page draws those itself from the data. Houses, towers and trees are a toy layout, not real locations.
 """
-import argparse, json, math, os, random, re, sys, time
+import argparse, csv, json, math, os, random, re, sys, time
 import bpy
 import numpy as np
 from mathutils import Vector, noise
@@ -36,7 +37,8 @@ def cell_class(r):          # same rule as cellClass in site/app.js
     return {"worse": "bad", "better": "good"}.get(d, "flat") if n >= 2 else "flat"
 STORY = [r for r in SC.values() if not r["measure"].startswith("311_") and r["measure"] != "capital_per_resident" and r["area"] in AREAS and cell_class(r) != "few"]
 TRAIL = {a: sum(r["area"] == a and cell_class(r) == "bad" for r in STORY) for a in AREAS}
-STEPS = [dict(kind="intro"), dict(kind="gaps")]
+MATCH = "M1H"               # the example for "how we compare": one neighbourhood, so its ten matches are the ones the numbers use
+STEPS = [dict(kind="intro"), dict(kind="match", focus=[MATCH]), dict(kind="gaps")]
 for a in ED["brief"]["attention"]:
     if a["finding"] not in ED["findings"] or a["row"] not in SC: continue
     if a.get("pins"): STEPS.append(dict(kind="pins", focus=[p["area"] for p in a["pins"]]))
@@ -324,11 +326,92 @@ for a, (x, y) in SITE.items():
     NODE[a]["pairwin"] = lit
     for t in range(7): tree(a, e, -2.15 + t * .72, -PD / 2 - .31 + (R() - .5) * .06, .06, .09 + R() * .03)
 
+# "how we compare": every area the matching looks through, as a small block around the ward. Blocks go round by ward number, so
+# this is not a map. Towers against houses on a block follow its share of homes in high-rises; the rest is a toy layout.
+SEVEN = ["seniors", "renters", "built_pre1981", "highrise", "low_income", "recent_immigrants", "no_official_lang"]
+POOL = [r for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "reports", "phase1", "cell_profiles.csv"), encoding="utf-8")) if int(float(r["ward_num"])) != 24 and float(r["pop"] or 0) >= 5000 and all(r[f] for f in SEVEN)]
+TEN = load("context.json")["twins"][MATCH]
+PARTS = {}                  # each postal area shows the ten matches of its largest part: the numbers match parts, then blend them
+for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "reports", "phase1b", "w24_parts.csv"), encoding="utf-8")):
+    a = r["cell"][3:]; best = PARTS.get(a); PARTS[a] = dict(part=r["nbhd"], pop=float(r["pop"]), ten=r["part_twins"].split("; "), parts=(best or dict(parts=0))["parts"] + 1) if not best or float(r["pop"]) > best["pop"] else dict(best, parts=best["parts"] + 1)
+assert set(PARTS[MATCH]["ten"]) == set(TEN); HITS = {t for v in PARTS.values() for t in v["ten"]}; CLIP = 14
+CP, CL = 4.0, 3.3; Q = random.Random(7); CITY = []
+spots = [((i - 5.5) * CP, (j - 5.5) * CP) for i in range(12) for j in range(13) if not (3 <= i <= 8 and 3 <= j <= 8)]
+spots.sort(key=lambda q: (-math.atan2(q[1], q[0]) - math.radians(100)) % (2 * math.pi)); POOL.sort(key=lambda r: (int(float(r["ward_num"])), r["fsa"]))
+assert len(spots) == len(POOL) and all(t in {r["cell"] for r in POOL} for t in TEN), (len(spots), len(POOL)); print("CITY", len(POOL), TEN, flush=True)
+city = empty("city")
+for (x, y), r in zip(spots, POOL):
+    e = empty(r["cell"], city); hit = r["cell"] in HITS; G = {m: Geo() for m in ("slab", "lot", "grass", "white", "pale", "blue", "navy", "brick", "win")}; h = CL / 2
+    G["slab"].box(0, 0, -.62, CL, CL, .56); lots = [(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]; Q.shuffle(lots); n = round(len(lots) * float(r["highrise"])); G["grass"].box(0, 0, -.06, .98, .98, .06); ob = []
+    for k, (i, j) in enumerate(lots):
+        u, v = i * 1.06, j * 1.06; G["lot"].box(u, v, -.06, .98, .98, .05)
+        if k < n: t = Q.uniform(.95, 1.75); G[Q.choice(["white", "pale", "navy", "blue"])].box(u, v, -.01, .56, .5, t); windows(G["win"], u, v, -.01, .56, .5, t, .2, .09, .07); G["pale"].box(u, v, t - .01, .2, .18, .1)
+        else:
+            for a_ in (-1, 1):
+                for b_ in (-1, 1): t = Q.uniform(.2, .27); G["white"].box(u + a_ * .24, v + b_ * .24, -.01, .32, .34, t); G[Q.choice(["navy", "blue", "brick"])].gable(u + a_ * .24, v + b_ * .24, t - .01, .38, .4, .16)
+    for m, g in G.items():
+        if g.v: ob.append(g.make(f"{r['cell']} {m}", m, e, 0 if m == "win" else .05 if m == "slab" else .012, 2))
+    for k in range(4):
+        o = bpy.data.objects.new("tree", LEAFS[Q.randrange(4)]); sc.collection.objects.link(o); o.parent = e; o.color = (0, 0, 0, 0); t = Q.uniform(.1, .15); o.location = ((-1, 1)[k % 2] * .34, (-1, 1)[k // 2] * .34, 0); o.scale = (t, t, t * 1.2); ob.append(o)
+    base = None
+    if hit: g = Geo(); g.box(0, 0, 0, CL + .16, CL + .16, 1); base = g.make(r["cell"] + " base", "layer", empty(r["cell"] + " under", city)); base.parent.location = (x, y, -.62)
+    CITY.append(dict(e=e, at=(x, y), ob=ob, base=base, id=r["cell"], fsa=r["fsa"], far=math.hypot(x, y) / 34))
+RISE = .95                  # how far M1H and its matches lift
+def ball(rad, name):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=rad, segments=48, ring_count=24); o = bpy.context.object; o.name = name; o.data.materials.append(M["lime"]); o.color = (0, 0, 0, 0)
+    for q in o.data.polygons: q.use_smooth = True
+    return o
+HUBS = {a: Vector((*LABEL[a], 3.3)) for a in AREAS}; HUB = HUBS[MATCH]; hub = ball(.5, "hub"); hub.location = HUB
+bpy.ops.mesh.primitive_cylinder_add(radius=.05, depth=1, vertices=24); stem = bpy.context.object; stem.data.materials.append(M["steel"]); stem.name = "hub stem"
+MBS = {}
+for a in AREAS: g = Geo(); [g.plate(offset(r, .025), 0, 1, .05) for r in RINGS[a]]; MBS[a] = g.make("match base " + a, "layer", None, smooth=38)
+SETS = {a: [] for a in AREAS}; ARCS = SETS[MATCH]; MBASE = MBS[MATCH]
+for area, c_ in [(a, c) for a in AREAS for c in sorted((c for c in CITY if c["id"] in PARTS[a]["ten"]), key=lambda c: spots.index(c["at"]))]:
+    a, b = HUBS[area], Vector((*c_["at"], RISE + .75)); d = (b - a).length; pts = [a.lerp(b, t / 48) + Vector((0, 0, (.2 * d + 1.2) * 4 * (t / 48) * (1 - t / 48))) for t in range(49)]
+    cu = bpy.data.curves.new("line", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .13; cu.bevel_resolution = 5; cu.use_fill_caps = True; sp_ = cu.splines.new("POLY"); sp_.points.add(48); cu.materials.append(M["lime"])
+    for q, w_ in zip(sp_.points, pts): q.co = (*w_, 1)
+    o = bpy.data.objects.new("line", cu); sc.collection.objects.link(o); end = ball(.34, "end"); end.location = b; SETS[area].append(dict(c=c_, o=o, pts=pts, end=end))
+for i, a in enumerate(ARCS): a["c"]["arc"] = i
+def show_city(A, B, t):     # out: blocks come up, the rest fade, lines travel one after another. back: lines go home, blocks sink
+    if B["kind"] == "match": up, fade, start = lambda c: smooth((t - c["far"] * .18) / .3), smooth((t - .4) / .25), smooth((t - .3) / .15); line = lambda i: smooth((t - .42 - i * .027) / .3)
+    elif A["kind"] == "match": up, fade, start = lambda c: 1 - smooth((t - .22 - (1 - c["far"]) * .15) / .3), 1 - smooth((t - .3) / .3), 1 - smooth((t - .2) / .15); line = lambda i: 1 - smooth(t / .3)
+    else: up = line = lambda i: 0; fade = start = 0
+    for c in CITY:
+        u = up(c); own = "arc" in c; n = line(c["arc"]) if own else 0; z = smooth((n - .8) / .2) * RISE; e = c["e"]; e.scale = (max(u, .001),) * 3; e.location = (*c["at"], z - .62 * (1 - u)); off = u < .01
+        for o in c["ob"]: o.hide_render = o.hide_viewport = off; o.color = (0 if own else .85 * fade, 0, 0, 0)
+        if c["base"]: c["base"].scale.z = max(z, .001); c["base"].hide_render = c["base"].hide_viewport = z < .01 or off
+    for i, a in enumerate(ARCS):
+        n = line(i); a["o"].data.bevel_factor_end = n; a["o"].hide_render = a["o"].hide_viewport = n < .004; k = smooth((n - .85) / .15); a["end"].scale = (max(k, .001),) * 3; a["end"].hide_render = a["end"].hide_viewport = k < .01
+    for a in AREAS:
+        if a != MATCH:
+            MBS[a].hide_render = MBS[a].hide_viewport = True
+            for q in SETS[a]:
+                for o in (q["o"], q["end"]): o.hide_render = o.hide_viewport = True
+    hub.scale = (max(start, .001),) * 3; h_ = HUB.z * start; stem.scale.z = max(h_, .001); stem.location = (HUB.x, HUB.y, h_ / 2); hub.location = (HUB.x, HUB.y, h_)
+    for o in (hub, stem): o.hide_render = o.hide_viewport = start < .01
+    MBASE.hide_render = MBASE.hide_viewport = start < .01; return start * RISE
+
+def apply_clip(area, u):    # the same resting view, with one postal area finding its ten: 0 nothing chosen, 1 all lines home
+    apply(1); on = smooth(u / .25); ten = {q["c"]["id"]: i for i, q in enumerate(SETS[area])}; line = lambda i: smooth((u - .12 - i * .03) / .5)
+    for c in CITY:
+        n = line(ten[c["id"]]) if c["id"] in ten else 0; z = smooth((n - .8) / .2) * RISE; c["e"].location.z = z; dim = .85 * (1 - smooth((n - .55) / .3))
+        for o in c["ob"]: o.color = (dim, 0, 0, 0)
+        if c["base"]: c["base"].scale.z = max(z, .001); c["base"].hide_render = c["base"].hide_viewport = z < .01
+    for a in AREAS:
+        N = NODE[a]; me = on if a == area else 0; N["high"].scale.z = 1 - .72 * (1 - me); N["top"].location.z = me * RISE; MBS[a].location = (0, 0, -.62); MBS[a].scale.z = max(me * RISE, .001); MBS[a].hide_render = MBS[a].hide_viewport = me < .01
+        for ob in N["all"]: ob.color = (1 - me, 0, 0, ob.color[3])
+        for i, q in enumerate(SETS[a]):
+            n = line(i) if a == area else 0; k = smooth((n - .85) / .15); q["o"].data.bevel_factor_end = n; q["o"].hide_render = q["o"].hide_viewport = n < .004; q["end"].scale = (max(k, .001),) * 3; q["end"].hide_render = q["end"].hide_viewport = k < .01
+    H = HUBS[area]; hub.scale = (max(on, .001),) * 3; hub.location = (H.x, H.y, H.z * on); stem.scale.z = max(H.z * on, .001); stem.location = (H.x, H.y, H.z * on / 2)
+    for o in (hub, stem): o.hide_render = o.hide_viewport = on < .01
+    bpy.context.view_layer.update()
+
 # floor that only catches shadow, original light rig scaled with the model, original camera angle
 bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -.63)); floor = bpy.context.object; floor.is_shadow_catcher = True; floor.data.materials.append(M["white"]); floor.name = "floor"; floor.color = (0, 0, 0, 0)
 K = WIDTH / 11.5
+LIGHTS = []
 def light(loc, size, e, col):
-    l = bpy.data.lights.new("key", "AREA"); l.size = size * K; l.energy = e * K * K; l.color = col; o = bpy.data.objects.new("light", l); sc.collection.objects.link(o); o.location = Vector(loc) * K; o.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    l = bpy.data.lights.new("key", "AREA"); l.size = size * K; l.energy = e * K * K; l.color = col; o = bpy.data.objects.new("light", l); sc.collection.objects.link(o); o.location = Vector(loc) * K; o.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler(); LIGHTS.append((o, Vector(loc) * K, size * K, e * K * K))
 light((-11, -3, 13), 4.5, 2600, (1, .95, .88)); light((9, -10, 9), 9, 500, (.86, .93, 1)); light((4, 12, 8), 6, 700, (.9, .95, 1))
 w = sc.world or bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 for n in w.node_tree.nodes:
@@ -347,18 +430,19 @@ def frame_on(pts, fill):
 
 # ------------------------------------------------------------------ state: where everything is at scroll position s (0 .. steps-1)
 def smooth(x): x = max(0, min(1, x)); return x * x * (3 - 2 * x)
-SPLIT = {"intro": 0, "gaps": 1, "pair": .3, "pins": .3, "good": 0}
+SPLIT = {"intro": 0, "match": 0, "gaps": 1, "pair": .3, "pins": .3, "good": 0}
 def shift(a, k): c = Vector((*CENTRE[a], 0)); return c * .13 * k
 def lift(a): return TRAIL[a] * (T + GR)
 def hold_points(st):
     pts = []; sp = SPLIT[st["kind"]]
+    if st["kind"] == "match": return [Vector((x + i * CL / 2, y + j * CL / 2, z)) for x, y in spots for i in (-1, 1) for j in (-1, 1) for z in (-.6, 1.6)] + [p for a in ARCS for p in a["pts"]]
     if st["kind"] == "pair":
         a = st["focus"][0]; x, y = SITE[a]; o = shift(a, sp); return [o + Vector((x + i * (PW + GAP / 2 + .2), y + j * (PD / 2 + .2), z)) for i in (-1, 1) for j in (-1, 1) for z in (0, PH + .5)]
     for a in st.get("focus") or AREAS:
         z = lift(a) if st["kind"] == "gaps" else 0
         for r in RINGS[a]: pts += [shift(a, sp) + Vector((p[0], p[1], h)) for p in r for h in (-.6, z + .9)]
     return pts
-for st in STEPS: st["cam"] = frame_on(hold_points(st), {"pair": .5}.get(st["kind"], .84))
+for st in STEPS: st["cam"] = frame_on(hold_points(st), {"pair": .5, "match": .88}.get(st["kind"], .84))
 def apply(s):
     k = min(int(s), len(STEPS) - 2); t = s - k; A, B = STEPS[k], STEPS[k + 1]
     def mix(fn, a=0, b=1): return fn(A) + (fn(B) - fn(A)) * smooth((t - a) / (b - a))
@@ -366,9 +450,12 @@ def apply(s):
         u, v = fn(A), fn(B); return u if u == v == 1 else max(u * (1 - smooth((t - out[0]) / (out[1] - out[0]))), v * smooth((t - inn[0]) / (inn[1] - inn[0])))
     e = smooth(t); tgt = A["cam"][0].lerp(B["cam"][0], e); dist = math.exp(math.log(A["cam"][1]) * (1 - e) + math.log(B["cam"][1]) * e)
     cam.location = tgt + DIR * dist; cd.dof.use_dof = True; cd.dof.focus_distance = dist - 1.0; cd.dof.aperture_fstop = .2 * (62 / dist) ** 1.6
+    held = show_city(A, B, t); wide = mix(lambda S_: 2.0 if S_["kind"] == "match" else 1.0)      # lights back off as the view opens, same strength at the ward
+    for o, at, size, en in LIGHTS: o.location = at * wide; o.data.size = size * wide; o.data.energy = en * wide * wide
     for i, a in enumerate(sorted(AREAS, key=lambda a: CENTRE[a][0])):
         N = NODE[a]; q = i * .03; split = mix(lambda S_: SPLIT[S_["kind"]], 0, .7); up = mix(lambda S_: float(S_["kind"] == "gaps"), (.22 if B["kind"] == "gaps" else 0) + q, (.88 if B["kind"] == "gaps" else .6) + q)
-        o = shift(a, split); n = TRAIL[a]; N["top"].location = o + Vector((0, 0, lift(a) * up)); N["base"].location = o + Vector((0, 0, -.62)); on = up > .004
+        o = shift(a, split); n = TRAIL[a]; own = held if a == MATCH else 0; N["top"].location = o + Vector((0, 0, lift(a) * up + own)); N["base"].location = o + Vector((0, 0, -.62)); on = up > .004
+        if a == MATCH: MBASE.location = o + Vector((0, 0, lift(a) * up - .62)); MBASE.scale.z = max(own, .001)
         for j, l in enumerate(N["layers"]): l.location.z = j * (T + GR) * up; l.scale.z = max(up, .001); l.hide_render = l.hide_viewport = not on
         N["core"].scale.z = max(.001, lift(a) * up); N["core"].hide_render = N["core"].hide_viewport = not on or not n
         dim = mix(lambda S_: float(bool(S_.get("focus")) and a not in S_["focus"]), .15, .85); subject = lambda S_: float(a in S_.get("focus", []) and S_["kind"] == "pair")
@@ -416,6 +503,8 @@ def manifest():
         if st.get("focus"): d["focus"] = st["focus"]
         if st.get("green"): d["green"] = st["green"]
         if st["kind"] == "gaps": d["tags"] = {a: r4(pr(shift(a, sp) + Vector((*LABEL[a], lift(a) + .9)))[:2]) for a in AREAS}
+        if st["kind"] == "match":
+            d["pool"] = len(POOL); d["clip"] = CLIP; d["sets"] = {a: dict(part=PARTS[a]["part"], parts=PARTS[a]["parts"], hub=r4(pr(HUBS[a] + Vector((0, 0, .6)))[:2]), ten=[dict(id=q["c"]["id"], fsa=q["c"]["fsa"], tag=r4(pr(q["pts"][-1] + Vector((0, 0, .5)))[:2]), line=[r4(pr(p)[:2]) for p in q["pts"][::3]]) for q in SETS[a]]) for a in AREAS}
         if st["kind"] == "pair":
             a = st["focus"][0]; o = shift(a, sp) + Vector((*SITE[a], 0)); d["tags"] = [r4(pr(o + Vector((s * (PW + GAP) / 2, 0, PH + .42)))[:2]) for s in (-1, 1)]; m = .012
             d["windows"] = [[r4([c for q in ((x - ww / 2 - m, z - m), (x + ww / 2 + m, z - m), (x + ww / 2 + m, z + h + m), (x - ww / 2 - m, z + h + m)) for c in pr(o + Vector((q[0], y, q[1])))[:2]]) for x, y, z, ww, h in W] for W in WINS[a]]
@@ -432,10 +521,10 @@ def gpu():
     p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "METAL"; p.get_devices()
     for d in p.devices: d.use = d.type == "METAL"
     c.device = "GPU"; r.use_persistent_data = True
-def shot(path, s, scale=1.0, lit=False):
+def shot(path, s, scale=1.0, lit=False, clip=None):
     if opt.only and not re.search(opt.only, os.path.basename(path)): return
     if os.path.exists(path) and os.path.getsize(path) > 1000: return
-    t = time.time(); apply(s); r.resolution_percentage = round(opt.pct * scale)
+    t = time.time(); apply_clip(clip, s) if clip else apply(s); r.resolution_percentage = round(opt.pct * scale)
     for N in NODE.values():
         for o in N.get("pairwin", []): o.color = (o.color[0], 0, 0, 1.0 if lit else 0.0)
     r.filepath = path + ".part.png"; bpy.ops.render.render(write_still=True); os.replace(path + ".part.png", path); print("DONE", os.path.basename(path), round(time.time() - t, 1), flush=True)
@@ -462,12 +551,18 @@ def sprites(out):           # one pale pin, one lime pin and one shadow, drawn b
 if opt.cmd == "save": apply(0); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(opt.blend))
 else:
     os.makedirs(opt.out, exist_ok=True); json.dump(manifest(), open(f"{opt.out}/frame.json", "w"), separators=(",", ":")); n = len(STEPS)
-    if opt.cmd != "manifest":
+    if opt.cmd in ("render", "stills"):
         gpu(); sprites(opt.out)
         for k in range(n):
             shot(f"{opt.out}/hold-{k}.png", k, 1 if opt.cmd == "stills" else HOLD)
             if STEPS[k]["kind"] == "pair": shot(f"{opt.out}/lit-{k}.png", k, 1 if opt.cmd == "stills" else HOLD, True)
     if opt.cmd == "render":     # coarse to fine, so a stopped run still covers the whole scroll
-        todo = [(k, i) for k in range(n - 1) for i in range(1, opt.between + 1)]; todo.sort(key=lambda q: (0 if q[1] % 4 == 0 else 1 if q[1] % 2 == 0 else 2, q))
-        for k, i in todo: shot(f"{opt.out}/f-{k}-{i:02d}.png", k + i / (opt.between + 1))
+        todo = [(k, i) for k in range(n - 1) for i in range(1, opt.between + 1)]
+        todo += [(k, i + .5) for k in range(n - 1) if STEPS[k + 1]["kind"] == "match" for i in range(opt.between + 1)]; todo   # twice as many where the lines travel.sort(key=lambda q: (0 if q[1] % 4 == 0 else 1 if q[1] % 2 == 0 else 2, q))
+        for k, i in todo: shot(f"{opt.out}/f-{k}-{int(i):02d}{'h' if i % 1 else ''}.png", k + i / (opt.between + 1))
+    if opt.cmd in ("render", "clips"):   # the other postal areas finding their matches, seen from the same resting view
+        gpu(); order = [MATCH] + [a for a in AREAS if a != MATCH]; shot(f"{opt.out}/m-none-00.png", 0, 1, clip=MATCH)
+        for a in order[1:]: shot(f"{opt.out}/m-{a}-hold.png", 1, HOLD, clip=a)
+        for i in sorted(range(1, CLIP), key=lambda i: i % 2):
+            for a in order: shot(f"{opt.out}/m-{a}-{i:02d}.png", i / CLIP, clip=a)
 print("ALLDONE", flush=True)

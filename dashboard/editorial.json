@@ -263,7 +263,7 @@
    "date": "Collisions 2016 to 2025"
   },
   "W4": {
-   "title": "M1J residents file far fewer 311 requests, and for water and sewers we cannot tell why",
+   "title": "M1J residents file far fewer 311 requests, and for water and sewers I cannot tell why",
    "short": "M1J files about {{sc:311_total:M1J:gap|pctabs}} fewer 311 requests than similar places, and about {{sc:311_toronto:M1J:gap|pctabs}} fewer about water and sewers.",
    "status": "watch",
    "area": "M1J",
@@ -519,7 +519,7 @@
    "verdict": "Citywide gap, not specific to Ward 24",
    "evidence": [],
    "limits": [
-    "See 'What we can't see' for how strict each target is."
+    "See 'What I can't see' for how strict each target is."
    ],
    "date": "Various; see each row"
   },
@@ -555,7 +555,7 @@
     "2021 Census. Incomes are for 2020, when pandemic benefits raised some incomes.",
     "Repairs and crowding cover owners and renters together; core housing need is renters only.",
     "Only two of the four checks apply: no official target and only one census year.",
-    "Our method reads core housing need 1 to 2 points lower than Statistics Canada's own Toronto figure, for every area alike."
+    "My method reads core housing need 1 to 2 points lower than Statistics Canada's own Toronto figure, for every area alike."
    ],
    "date": "2021 Census; checked 24 Dec 2026"
   },
@@ -591,7 +591,7 @@
     "2021 Census. Incomes are for 2020, when pandemic benefits raised some incomes.",
     "Repairs and crowding cover owners and renters together; core housing need is renters only.",
     "Only two of the four checks apply: no official target and only one census year.",
-    "Our method reads core housing need 1 to 2 points lower than Statistics Canada's own Toronto figure, for every area alike."
+    "My method reads core housing need 1 to 2 points lower than Statistics Canada's own Toronto figure, for every area alike."
    ],
    "date": "2021 Census; checked 24 Dec 2026"
   }
@@ -652,13 +652,13 @@
   }
  ],
  "limits_plain": {
-  "Transit": "We can't compare bus service between areas. The TTC publishes delays by route, and one route crosses many neighbourhoods.",
-  "311 time to resolve": "We can't see how fast the City fixes things. Public 311 data shows when a request was made, but not when it was closed.",
+  "Transit": "I can't compare bus service between areas. The TTC publishes delays by route, and one route crosses many neighbourhoods.",
+  "311 time to resolve": "I can't see how fast the City fixes things. Public 311 data shows when a request was made, but not when it was closed.",
   "Heat vulnerability": "There is no public map of who is most at risk in heat waves, so heat is not on the scorecard.",
-  "Basement flooding outcomes": "Public basement flooding data stops in mid-2023 and uses old ward boundaries, so we can't use it.",
+  "Basement flooding outcomes": "Public basement flooding data stops in mid-2023 and uses old ward boundaries, so I can't use it.",
   "Tree canopy currency": "The latest public tree canopy map is from 2018. Trees planted or lost since then are not shown.",
   "City investment detail": "Only about 1 in 8 capital budget dollars is assigned to a single ward, so ward totals say little about real local investment.",
-  "311 location": "Most 311 requests are located only by the first three characters of a postal code, so we can't say anything about a single street.",
+  "311 location": "Most 311 requests are located only by the first three characters of a postal code, so I can't say anything about a single street.",
   "Inside apartment units": "City building inspections cover lobbies, halls and building systems, not the inside of people's homes.",
   "Official standards": "Some City targets are missed by most of Toronto (for example 40% tree canopy), so missing them is not a Ward 24 problem in particular.",
   "Trends": "Only crime, collisions, 311 and building scores have more than one year of data. Everything else is a single snapshot.",
@@ -802,7 +802,7 @@
    "road safety in M1E",
    "low 311 reporting in M1J"
   ],
-  "method": "How sure are we? Results are checked up to four ways: against similar Toronto neighbourhoods, the whole city, an official target where one exists, and the area's own trend. Census results have only the first two.",
+  "method": "How sure am I? Results are checked up to four ways: against similar Toronto neighbourhoods, the whole city, an official target where one exists, and the area's own trend. Census results have only the first two.",
   "parked": [
    {
     "finding": "P2",
