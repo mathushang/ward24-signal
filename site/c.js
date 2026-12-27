@@ -129,7 +129,7 @@ function buildScene(el, T, steps) {
 // ------------------------------------------------------------------ page
 async function init() {
   W = window.W24; GEO = await W.loadGeo();
-  const B = W.ED.brief || {}, F = W.ED.findings, T = tally(), int = (t) => parseInt(String(W.resolve(t)).replace(/[^\d]/g, ""), 10);
+  const B = W.ED.brief || {}, N = B.note || {}, F = W.ED.findings, T = tally(), int = (t) => parseInt(String(W.resolve(t)).replace(/[^\d]/g, ""), 10);
   const att = (B.attention || []).filter((a) => F[a.finding] && W.SC[a.row]), good = (B.going_well || []).filter((g) => F[g.finding]);
   const areasOf = (f) => f.area.split(",").map((x) => x.trim()).filter((a) => W.AREAS.includes(a));
   const things = att.length === 1 ? "One thing stands out." : `${W.cap(W.word(att.length))} things stand out.`;
@@ -178,8 +178,9 @@ async function init() {
     <div class="caps">${steps.map((st, i) => `<div class="capn${st.card ? " kcard" : ""}" data-k="${i}" ${i ? "hidden" : ""}>${st.html}</div>`).join("")}</div>
     <div class="count s" id="c-count"></div><div class="rail" aria-hidden="true"><i id="c-rail"></i></div><div class="cue s" aria-hidden="true">Scroll<svg viewBox="0 0 12 30" width="12" height="30"><path d="M6 0v28M1 23l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div></div></section>
   <section class="talk"><div class="wash"></div>
-    <h2>${W.cap(W.word(att.length))} questions worth asking.</h2>
-    <div class="qs">${att.map((a) => { const f = F[a.finding], q = (f.suggestions || [])[a.ask || 0]; return q ? `<div><span class="s">${esc(a.topic)}, ${esc(f.area)}</span><p>${esc(q)}</p><button class="s" data-copy="${esc(q)}">Copy</button></div>` : ""; }).join("")}</div>
+    <h2>${esc(N.title || "")}</h2>
+    <div class="note"><div class="say">${(N.why || []).map((p) => `<p>${esc(p)}</p>`).join("")}<h3>${esc(N.found_title || "")}</h3>${(N.found || []).map((p) => `<p>${esc(p)}</p>`).join("")}<p class="sign s">${esc(N.sign || "")}</p></div>
+      <div class="asks"><h3>${esc(N.help_title || "")}</h3><p>${esc(N.help_intro || "")}</p>${(N.help || []).map((h, k) => `<div class="ask"><span class="s">${k + 1}</span><div><b>${esc(h.t)}</b><p>${esc(h.d)}</p></div></div>`).join("")}</div></div>
     <div class="reach"><a class="mail" href="#" data-ev="overview">See all the evidence</a><p class="s">${esc(B.method || "")}</p></div>
   </section>`;
 

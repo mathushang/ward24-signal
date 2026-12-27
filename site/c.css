@@ -233,3 +233,13 @@ html{scroll-behavior:smooth}
 #view-brief .kcard h3+.ktbl{margin-top:0}
 #view-brief .kmini .klb{font-weight:400}#view-brief .kmini .khot .klb{font-weight:600}
 #view-brief .kcard p{font-size:inherit}
+/* closing note: why this exists, what turned up, and what data would help */
+#view-brief .note{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:start}
+#view-brief .note p{margin:0 0 1em;font-size:clamp(16px,1.25vw,19px);line-height:1.4;letter-spacing:-.012em;max-width:34em}
+#view-brief .note h3{margin:1.6em 0 .6em;font-weight:500;font-size:clamp(19px,1.6vw,25px);letter-spacing:-.03em;line-height:1.1}
+#view-brief .note .asks h3{margin-top:0}
+#view-brief .note .sign{margin:1.6em 0 0}
+#view-brief .ask{display:grid;grid-template-columns:28px 1fr;gap:0 8px;padding:14px 0;border-top:1px solid var(--ink)}
+#view-brief .ask b{display:block;font-weight:500;font-size:clamp(16px,1.25vw,19px);letter-spacing:-.015em}
+#view-brief .ask p{margin:4px 0 0;font-size:15px;line-height:1.35}
+@media (max-width:860px){#view-brief .note{grid-template-columns:1fr}}
