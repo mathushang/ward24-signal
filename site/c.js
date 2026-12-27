@@ -38,7 +38,7 @@ function buildScene(el, T, steps, J) {
   const have = new Set(J.have.map(([k, i]) => k * N + i)); for (let k = 0; k <= rests; k++) have.add(k * N);
   const idx = new Map([...have].map((i) => [name(i), i])), cut = (b, at, n) => b.slice(at, at + n, "image/webp");
   // what to fetch, in order: the resting views one by one, then each move in two bundles, every second picture first
-  const jobs = () => [...Array.from({ length: rests + 1 }, (_, k) => ({ at: k * N, src: name(k * N) + ".webp" })), ...["a", "b"].flatMap((h) => Array.from({ length: rests }, (_, k) => `f-${k}${h}`)).filter((n) => J.packs[size][n]).map((n) => ({ at: (+n[2] + 0.5) * N, src: n + ".bin", items: J.packs[size][n] }))];
+  const jobs = () => [...Array.from({ length: rests + 1 }, (_, k) => ({ at: k * N, src: name(k * N) + ".webp" })), ...["a", "b"].flatMap((h) => Array.from({ length: rests }, (_, k) => `f-${k}${h}`)).filter((n) => J.packs[size][n]).map((n) => ({ at: (+n[2] + 0.5) * N, src: n + ".webp", items: J.packs[size][n] }))];
   function load() {
     const mine = ++epoch; blobs.clear(); maps.forEach((m) => m.close()); maps.clear(); cb.clear(); cm.forEach((m) => m.close()); cm.clear(); cbusy.clear(); cq = null; busy.clear(); running = 0; queue = jobs();
     const next = () => { while (mine === epoch && queue.length && running < (blobs.size ? 6 : 1)) { const q = queue.splice(soonest(), 1)[0]; running++;
@@ -61,9 +61,9 @@ function buildScene(el, T, steps, J) {
   const tour = MX ? [own, ...Object.keys(MX.sets).filter((a) => a !== own).sort((a, b) => J.trail[b] - J.trail[a])].filter((a) => MX.ready.includes(a)) : [];
   const sub = { a: own, p: CL, want: own, dwell: 0, fade: 0, auto: true, tell: () => {} }, upTo = Array.from({ length: CL + 1 }, (_, i) => i);
   const cname = (a, i) => (i === 0 ? "m-none-00" : i === CL ? (a === own ? `hold-${mk}` : `m-${a}-hold`) : `m-${a}-${String(i).padStart(2, "0")}`);
-  function loadClips() { if (cq || tour.length < 2) return; const mine = epoch; cq = ["m-none-00.webp", `hold-${mk}.webp`, ...tour.slice(1).concat(own).map((a) => `m-${a}.bin`)]; let run = 0;
+  function loadClips() { if (cq || tour.length < 2) return; const mine = epoch; cq = ["m-none-00.webp", `hold-${mk}.webp`, ...tour.slice(1).concat(own).map((a) => `m-${a}.webp`)]; let run = 0;
     const next = () => { while (mine === epoch && cq.length && run < 4) { const w = cq.findIndex((n) => n.includes(sub.want)), n = cq.splice(Math.max(0, w), 1)[0]; run++;
-      picture(`${size}/${n}`).then((b) => { if (mine !== epoch) return; if (n.endsWith(".bin")) J.packs[size][n.slice(0, -4)].forEach(([m, at, len]) => cb.set(m, cut(b, at, len))); else cb.set(n.slice(0, -5), b); }, () => {}).finally(() => { if (mine === epoch) { run--; next(); } }); } }; next(); }
+      picture(`${size}/${n}`).then((b) => { if (mine !== epoch) return; const pack = J.packs[size][n.slice(0, -5)]; if (pack) pack.forEach(([m, at, len]) => cb.set(m, cut(b, at, len))); else cb.set(n.slice(0, -5), b); }, () => {}).finally(() => { if (mine === epoch) { run--; next(); } }); } }; next(); }
   const cready = (a) => upTo.every((i) => cm.has(cname(a, i))), after = (a) => tour[(tour.indexOf(a) + 1) % tour.length], away = () => sub.a !== own || sub.p < CL;
   function warm() {                               // decoded pictures are large: keep this area's and the next one's only
     const keep = new Set([sub.a, sub.want, sub.auto ? after(sub.a) : sub.a].flatMap((a) => upTo.map((i) => cname(a, i)))); cm.forEach((m, n) => { if (!keep.has(n)) { m.close(); cm.delete(n); } });

@@ -3,7 +3,7 @@
   python3 scripts/blender/pack.py FRAMES_DIR        needs Pillow
 
 Frames are laid on the panel colour of the page. Shadows get a slate tint so gaps between areas never go black.
-Two sizes: l for desktop, s for phones and small windows. Resting views are single files. Moves are bundled: one .bin holds many
+Two sizes: l for desktop, s for phones and small windows. Resting views are single files. Moves are bundled: one .webp file holds many
 WebP pictures end to end, and frame.json says where each one starts, so the page makes few requests.
 """
 import io, json, os, re, sys
@@ -48,7 +48,7 @@ for k in SIZES:
     for b, items in sorted(packs[k].items()):
         at = 0; J["packs"][k][b] = []
         for n, d in items: J["packs"][k][b].append([n, at, len(d)]); at += len(d)
-        open(f"{OUT}/{k}/{b}.bin", "wb").write(b"".join(d for _, d in items)); total[k] += at
+        open(f"{OUT}/{k}/{b}.webp", "wb").write(b"".join(d for _, d in items)); total[k] += at
 J["have"] = have; json.dump(J, open(f"{OUT}/frame.json", "w"), separators=(",", ":"))
-for old in [f"{OUT}/{k}/{f}" for k in SIZES for f in os.listdir(f"{OUT}/{k}") if not (f.endswith(".webp") and f[:-5] + ".png" in names and f.startswith(("hold", "m-none"))) and f[:-4] not in packs[k]]: os.remove(old)
+for old in [f"{OUT}/{k}/{f}" for k in SIZES for f in os.listdir(f"{OUT}/{k}") if not (f.endswith(".webp") and f[:-5] + ".png" in names and f.startswith(("hold", "m-none"))) and f[:-5] not in packs[k]]: os.remove(old)
 print(len(names), "frames,", ", ".join(f"{k}: {v / 1e6:.1f} MB" for k, v in total.items()))

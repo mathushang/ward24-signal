@@ -41,7 +41,7 @@ The scroll model is a set of Blender (Cycles) stills in `site/model/`, played fr
 
 ```bash
 blender -b --factory-startup -P scripts/blender/ward_story.py -- render --out FRAMES_DIR --pct 100 --samples 96
-python3 scripts/blender/pack.py FRAMES_DIR   # writes site/model/, moves bundled into .bin files (needs Pillow)
+python3 scripts/blender/pack.py FRAMES_DIR   # writes site/model/, each move bundled into two files (needs Pillow)
 ```
 
 A stopped render carries on where it left off: finished frames in `FRAMES_DIR` are kept.
