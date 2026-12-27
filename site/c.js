@@ -1,13 +1,10 @@
 /* Ward 24 Signal front page: one model of the ward, pinned, that changes as you scroll. One move per finding.
-   This is the rough live 3D mock of the scroll sequence (the final look is meant to come from Blender layers).
+   The model is a set of Blender frames in model/ that the scroll position scrubs through, both ways.
    Every number comes from data/*.json through window.W24 (set by app.js). */
-import * as THREE from "./vendor/three/three.module.min.js";
-
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
-const LIME = 0xa6e36b, CLAY = 0xf4f4f0;
-let W, GEO;
+let W;
 
 if (window.W24) start(); else document.addEventListener("w24", start);
 function start() { init().catch((e) => console.error(e)); }
@@ -15,7 +12,6 @@ function start() { init().catch((e) => console.error(e)); }
 const esc = (s) => W.esc(s);
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-const clay = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.74, metalness: 0, transparent: true });
 function rnd(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
 function tally() {
   const rows = W.SCROWS.filter(W.isStory).filter((r) => W.cellClass(r) !== "few"), n = { bad: 0, good: 0, flat: 0 }, by = {};
@@ -24,111 +20,90 @@ function tally() {
 }
 
 // ------------------------------------------------------------------ the model
-function buildScene(el, T, steps) {
-  const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
-  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100); cam.position.set(5.2, 8.6, 8.6); cam.lookAt(0, 0.4, 0);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb4bcc2, 1.15));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(-5, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.bias = -0.0004;
-  Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 34 }); scene.add(sun);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
-  let r = null; try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; el.prepend(r.domElement); } catch (e) { /* no WebGL: captions still tell the story */ }
-  const fit = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1, a = w / h, wide = w > 1000, s = wide ? 12.5 / Math.min(1, a * 0.95) : Math.max(21, 11.5 / a), ox = wide ? -s * a * 0.2 : 0, oy = wide ? 0 : -s * 0.31;
-    Object.assign(cam, { left: (-s * a) / 2 + ox, right: (s * a) / 2 + ox, top: s / 2 + oy, bottom: -s / 2 + oy }); cam.updateProjectionMatrix(); if (r) r.setSize(w, h, false); };
+// Frames rendered in Blender (scripts/blender), scrubbed by scroll. Lit windows, pins and every label are drawn here from the data.
+const MODEL = "model/", HOLDS = 0.2;              // each step rests for this share of the scroll on either side
+const frameInfo = fetch(MODEL + "frame.json").then((r) => r.json());
+const picture = (src) => fetch(MODEL + src).then((r) => { if (!r.ok) throw new Error(src); return r.blob(); });
+function buildScene(el, T, steps, J) {
+  const cv = document.createElement("canvas"), g = cv.getContext("2d"), AR = J.size[1] / J.size[0], N = J.between + 1; el.prepend(cv);
+  // the renders fit this story only if they were made for the same steps
+  const same = J.steps.length === steps.length && J.steps.every((a, k) => a.kind === steps[k].kind && String(a.focus || "") === String(steps[k].focus || ""));
+  const caps = $$(".capn"), rests = J.steps.length - 1;
+  let dpr = 1, size = "", view = [], s = 0, target = 0, dirty = true;
 
-  // real ward outline, one slab per postal area, with a toy neighbourhood on top
-  const feats = GEO[0].features, kx = Math.cos((43.76 * Math.PI) / 180), P = (c) => [c[0] * kx, c[1]];
-  let b = [1e9, 1e9, -1e9, -1e9]; const polys = (f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates);
-  feats.forEach((f) => polys(f).forEach((p) => p[0].forEach((c) => { const q = P(c); b = [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[0]), Math.max(b[3], q[1])]; })));
-  const S = 8.4 / Math.max(b[2] - b[0], b[3] - b[1]), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, X = (c) => { const q = P(c); return [(q[0] - cx) * S, (q[1] - cy) * S]; };
-  const inside = (pt, ring) => { let ok = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], c = ring[j]; if ((a[1] > pt[1]) !== (c[1] > pt[1]) && pt[0] < ((c[0] - a[0]) * (pt[1] - a[1])) / (c[1] - a[1]) + a[0]) ok = !ok; } return ok; };
-  const A = {}, max = Math.max(...W.AREAS.map((a) => (T.by[a] || {}).bad || 0)) || 1, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
-  const gHouse = new THREE.BoxGeometry(0.2, 0.13, 0.16).translate(0, 0.065, 0), gRoof = new THREE.ConeGeometry(0.16, 0.1, 4).rotateY(Math.PI / 4).translate(0, 0.18, 0), gTree = new THREE.IcosahedronGeometry(0.1, 1).translate(0, 0.13, 0), gTower = new THREE.BoxGeometry(0.2, 1, 0.2).translate(0, 0.5, 0), gPin = new THREE.SphereGeometry(0.085, 14, 10);
-  function tag(html, cls) { const d = document.createElement("div"); d.className = "tag " + cls; d.innerHTML = html; d.hidden = true; el.appendChild(d); return d; }
-  feats.forEach((f) => {
-    const a = f.properties.area, o = (A[a] = A[a] || { a, n: (T.by[a] || {}).bad || 0, g: new THREE.Group(), props: new THREE.Group(), slabs: [], rings: [], mats: [], top: 0.16 });
-    polys(f).forEach((poly) => {
-      const ring = poly[0].map(X); o.rings.push(ring);
-      const sh = new THREE.Shape(ring.map((p) => new THREE.Vector2(p[0], p[1]))); poly.slice(1).forEach((h) => sh.holes.push(new THREE.Path(h.map((c) => new THREE.Vector2(...X(c))))));
-      const geo = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.02, bevelSegments: 2 }); geo.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(geo, clay(CLAY)); m.castShadow = m.receiveShadow = true; o.slabs.push(m); o.g.add(m);
-    });
-    const p = X([f.properties.label_lon, f.properties.label_lat]); o.c = new THREE.Vector3(p[0], 0, -p[1]);
-  });
-  Object.values(A).forEach((o, k) => {
-    const pts = [], fine = [], R = rnd(11 + k * 7);
-    o.rings.forEach((ring) => { let bb = [1e9, 1e9, -1e9, -1e9]; ring.forEach((p) => (bb = [Math.min(bb[0], p[0]), Math.min(bb[1], p[1]), Math.max(bb[2], p[0]), Math.max(bb[3], p[1])]));
-      const near = (x, y, d) => [[d, 0], [-d, 0], [0, d], [0, -d]].every(([u, v]) => inside([x + u, y + v], ring));
-      for (let x = bb[0]; x < bb[2]; x += 0.36) for (let y = bb[1]; y < bb[3]; y += 0.36) if (near(x, y, 0.16)) pts.push([x + (R() - 0.5) * 0.1, y + (R() - 0.5) * 0.1]);
-      for (let x = bb[0]; x < bb[2]; x += 0.21) for (let y = bb[1]; y < bb[3]; y += 0.21) if (near(x, y, 0.1)) fine.push([x, y]); });
-    const kinds = pts.map(() => { const v = R(); return v < 0.2 ? "tree" : v < 0.27 ? "tower" : "house"; });
-    const put = (geo, mat, list, sc) => { const im = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length)); im.count = list.length;
-      list.forEach((p, i) => { Sc.set(1, sc ? sc() : 1, 1); M.compose(V.set(p[0], 0, -p[1]), Q.setFromAxisAngle(UP, (Math.floor(R() * 2) * Math.PI) / 2), Sc); im.setMatrixAt(i, M); });
-      im.castShadow = true; im.receiveShadow = true; o.mats.push(mat); return im; };
-    const of = (t) => pts.filter((_, i) => kinds[i] === t);
-    o.trees = put(gTree, clay(0x7ea36a), of("tree"));
-    o.props.add(put(gHouse, clay(0xf1f1ec), of("house")), put(gRoof, clay(0xe08a4f), of("house")), put(gTower, clay(0x7d8f9d), of("tower"), () => 0.5 + R() * 0.7), o.trees);
-    o.g.add(o.props); o.fine = fine.map((p) => [R(), p]).sort((x, y) => x[0] - y[0]).map((x) => x[1]); o.slabs.forEach((m) => o.mats.push(m.material)); root.add(o.g);
-    o.tag = tag(`${o.a}<b>${o.n}</b>`, "pin");
-  });
+  // ---- frames: the first picture, then the other rests, then the moves from coarse to fine
+  const blobs = new Map(), maps = new Map(), busy = new Set(); let queue = [], running = 0, epoch = 0;
+  const name = (i) => (i % N === 0 ? `hold-${i / N}` : `f-${Math.floor(i / N)}-${String(i % N).padStart(2, "0")}`);
+  const have = new Set(J.have.map(([k, i]) => k * N + i)); for (let k = 0; k <= rests; k++) have.add(k * N);
+  const all = [...have], rank = (i) => (i === 0 ? 0 : i % N === 0 ? 1 : i % 4 === 0 ? 2 : i % 2 === 0 ? 3 : 4);
+  function load() {
+    const mine = ++epoch; blobs.clear(); maps.forEach((m) => m.close()); maps.clear(); busy.clear(); running = 0; queue = [...all].sort((a, b) => rank(a) - rank(b) || a - b);
+    const next = () => { while (mine === epoch && queue.length && running < (blobs.size ? 6 : 1)) { const i = queue.shift(); running++;
+      picture(`${size}/${name(i)}.webp`).then((b) => { if (mine === epoch) { blobs.set(i, b); dirty = true; } }, () => {}).finally(() => { if (mine === epoch) { running--; next(); } }); } };
+    next();
+  }
+  const spot = (v) => { const k = Math.min(rests, Math.floor(v)); return Math.min(rests, k + clamp((v - k - HOLDS) / (1 - 2 * HOLDS))) * N; };
+  function decode(i) { if (maps.has(i) || busy.has(i)) return; busy.add(i); const mine = epoch;
+    createImageBitmap(blobs.get(i)).then((m) => { if (mine !== epoch) return m.close(); busy.delete(i); maps.set(i, m); dirty = true; }, () => busy.delete(i)); }
+  function around(p) {                            // keep only pictures near the scroll position decoded: they are large in memory
+    const far = (a, b) => Math.abs(a - p) - Math.abs(b - p); [...blobs.keys()].sort(far).slice(0, 18).forEach(decode);
+    if (maps.size > 30) [...maps.keys()].sort(far).slice(30).forEach((i) => { maps.get(i).close(); maps.delete(i); });
+  }
 
-  // the 100-window pair, moved onto whichever area a housing step is about
-  const win = new THREE.BoxGeometry(0.15, 0.2, 0.05), off = new THREE.Color(0xd4d6d2), on = new THREE.Color(LIME), pair = new THREE.Group(); root.add(pair);
-  const mkTower = (x, seed) => { const g = new THREE.Group(); g.position.x = x;
-    const body = new THREE.Mesh(new THREE.BoxGeometry(2.5, 3.5, 0.9), clay(CLAY)); body.position.y = 1.89; const base = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.14, 1.3), clay(0xe6e6e1)); base.position.y = 0.07;
-    [body, base].forEach((m) => { m.castShadow = m.receiveShadow = true; m.material.transparent = false; });
-    const w = new THREE.InstancedMesh(win, new THREE.MeshBasicMaterial(), 100); for (let i = 0; i < 100; i++) { M.makeTranslation(-1.035 + (i % 10) * 0.23, 0.42 + Math.floor(i / 10) * 0.33, 0.46); w.setMatrixAt(i, M); w.setColorAt(i, off); }
-    const order = Array.from({ length: 100 }, (_, i) => i), R = rnd(seed); for (let i = 99; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    g.add(body, base, w); pair.add(g); return { g, w, order, lit: -1 }; };
-  const tA = mkTower(-1.7, 5), tB = mkTower(1.7, 23), tagA = tag("", ""), tagB = tag("", "");
-  const light = (t, n) => { if (n === t.lit) return; t.lit = n; for (let i = 0; i < 100; i++) t.w.setColorAt(t.order[i], i < n ? on : off); t.w.instanceColor.needsUpdate = true; };
+  // ---- what the data adds on top of the frames
+  const img = (src) => { const i = new Image(); i.onload = () => (dirty = true); i.src = MODEL + src; return i; }, ready = (i) => i && i.complete && i.naturalWidth;
+  const lit = {}, pin = {}, tags = [], pinsAt = {};
+  const orders = [5, 23].map((seed) => { const o = Array.from({ length: 100 }, (_, i) => i), R = rnd(seed); for (let i = 99; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; });
+  function tag(k, p, cls, html) { const d = document.createElement("div"); d.className = "tag " + cls; d.innerHTML = html; d.hidden = true; el.appendChild(d); tags.push({ k, p, d }); }
+  if (same) J.steps.forEach((a, k) => { const st = steps[k];
+    if (a.tags && a.kind === "gaps") Object.entries(a.tags).forEach(([area, p]) => tag(k, p, "pin", `${esc(area)}<b>${(T.by[area] || {}).bad || 0}</b>`));
+    if (st.pair) { lit[k] = img(`lit-${k}.webp`); tag(k, a.tags[0], "pin over l", `${esc(st.pair[2])}<b>${esc(st.pair[3])}</b>`); tag(k, a.tags[1], "pin over r", `Similar places<b>${esc(st.pair[4])}</b>`); }
+    if (st.pins) { ["pearl", "lime", "shadow"].forEach((n) => (pin[n] = img(`pin-${n}.webp`)));   // pale up to the expected number, lime for the ones beyond it
+      pinsAt[k] = st.pins.flatMap((q) => a.pins[q.area].slice(0, q.seen).map((p, i) => ({ p, lime: i >= q.expected, t: i / q.seen }))).sort((x, y) => x.p[1] - y.p[1]); } });
 
-  // pins for counted events: pale up to the expected number, lime for the ones beyond it
-  const pinSets = []; steps.forEach((st, k) => (st.pins || []).forEach((p) => { const o = A[p.area]; if (!o) return; const n = Math.min(p.seen, o.fine.length), im = new THREE.InstancedMesh(gPin, new THREE.MeshStandardMaterial({ roughness: 0.5 }), n);
-    for (let i = 0; i < n; i++) im.setColorAt(i, i < p.expected ? new THREE.Color(0xfafaf7) : on); im.castShadow = true; im.frustumCulled = false; o.g.add(im); pinSets.push({ k, o, im, n }); }));
-
-  const place = (d, v) => { V.copy(v).applyMatrix4(root.matrixWorld).project(cam); d.style.left = (V.x * 0.5 + 0.5) * 100 + "%"; d.style.top = (-V.y * 0.5 + 0.5) * 100 + "%"; };
-  const white = new THREE.Color(CLAY), limeC = new THREE.Color(LIME), tmp = new THREE.Vector3(), fc = new THREE.Vector3();
-  const kGaps = steps.findIndex((x) => x.kind === "gaps"), kGood = steps.findIndex((x) => x.kind === "good"), ks = steps.map((st, k) => (st.pair ? k : -1)).filter((k) => k >= 0);
-  let s = 0, spin = 0;
+  // ---- layout: at each rest the subject sits in the part of the panel that the card leaves free
+  function fit() {
+    const w = el.clientWidth, h = el.clientHeight, wide = innerWidth > 1000; if (!w || !h) return; dpr = Math.min(devicePixelRatio || 1, 2);
+    let cap = 0; const b = el.getBoundingClientRect(), low = parseFloat(getComputedStyle($(".caps")).paddingBottom) || 0;
+    view = J.steps.map((st, k) => {
+      const c = caps[same ? k : 0], off = c.hidden; c.hidden = false; const top = h - low - c.offsetHeight, right = c.getBoundingClientRect().right - b.left; c.hidden = off;
+      const head = st.kind === "pair" ? (wide ? 70 : 44) : wide ? 20 : 8, box = st.box, x0 = wide ? Math.min(right, w * 0.5) + 20 : 10, x1 = wide ? w - 64 : w - 10, y0 = head, y1 = wide ? h - 20 : Math.max(y0 + 90, top - 8);
+      let f = Math.min((x1 - x0) / (box[2] - box[0]), (y1 - y0) / ((box[3] - box[1]) * AR)); if (!k) cap = f * 1.06; f = Math.min(f, st.kind === "pair" ? Math.max(cap, (h * 1.12) / AR) : cap);
+      return [(x0 + x1) / 2 - ((box[0] + box[2]) / 2) * f, (y0 + y1) / 2 - ((box[1] + box[3]) / 2) * f * AR, f]; });
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); dirty = true;
+    const z = wide || Math.max(...view.map((v) => v[2])) * dpr > 1100 ? "l" : "s"; if (z !== size) { size = z; load(); }
+  }
 
   function draw() {
-    const w = (k) => smooth(1 - Math.abs(s - k)), wG = w(kGaps), wGood = w(kGood), act = Math.round(s);
-    let zoom = 0, fw = 0; fc.set(0, 0, 0); const foc = {}, hide = {};
-    steps.forEach((st, k) => { if (!st.focus) return; const wk = w(k); if (wk <= 0) return; fw += wk; zoom += wk * (st.focus.length > 1 ? 0.4 : 1);
-      st.focus.forEach((a) => { foc[a] = (foc[a] || 0) + wk; fc.addScaledVector(A[a].c, wk / st.focus.length); hide[a] = (hide[a] || 0) + wk * (st.pair ? 1 : 0.82); }); });
-    fw = clamp(fw);
-    spin += ((act === 0 && !calm ? Math.sin(performance.now() / 5200) * 0.1 : 0) - spin) * 0.05;
-    const z = 1 + 0.8 * clamp(zoom); root.scale.setScalar(z); root.rotation.y = spin; root.position.set(-fc.x * z, 0, -fc.z * z + 1.3 * fw);
-    Object.values(A).forEach((o) => {
-      const h = 0.16 + 0.34 * o.n * wG, out = 0.42 * wG + 0.1 * fw, dim = clamp(fw - (foc[o.a] || 0));
-      o.slabs.forEach((m) => { m.scale.y = h; m.material.color.copy(white).lerp(limeC, (o.n / max) * wG); });
-      tmp.copy(o.c).setY(0).normalize(); o.g.position.set(tmp.x * out, -0.5 * dim, tmp.z * out);
-      o.props.position.y = h; o.props.scale.y = Math.max(0.001, 1 - clamp(hide[o.a] || 0)); o.trees.scale.y = 1 + 1.6 * wGood;
-      o.mats.forEach((m) => (m.opacity = 1 - 0.78 * dim)); o.top = h; o.tag.hidden = act !== kGaps;
-    });
-    let showP = false;
-    if (ks.length) { const kNear = ks.reduce((m, k) => (Math.abs(s - k) < Math.abs(s - m) ? k : m), ks[0]), wP = ks.reduce((t, k) => Math.max(t, w(k)), 0); pair.visible = wP > 0.02;
-      if (pair.visible) { const st = steps[kNear], o = A[st.focus[0]], first = ks[0], last = ks[ks.length - 1], q = smooth(clamp((s - first) / Math.max(1, last - first)));
-        pair.position.copy(A[steps[first].focus[0]].c).lerp(A[steps[last].focus[0]].c, q); pair.position.y = o.top + o.g.position.y;
-        pair.scale.setScalar(0.44 * smooth(wP * 1.25)); const pr = clamp((w(kNear) - 0.6) / 0.38); light(tA, Math.round(st.pair[0] * pr)); light(tB, Math.round(st.pair[1] * pr));
-        tagA.innerHTML = `${esc(st.pair[2])}<b>${esc(st.pair[3])}</b>`; tagB.innerHTML = `Similar places<b>${esc(st.pair[4])}</b>`; showP = act === kNear && w(kNear) > 0.7; } }
-    tagA.hidden = tagB.hidden = !showP;
-    pinSets.forEach((ps) => { const wk = w(ps.k); ps.im.visible = wk > 0.02; if (!ps.im.visible) return;
-      for (let i = 0; i < ps.n; i++) { const p = ps.o.fine[i], t = smooth(clamp(wk * 1.9 - (i / ps.n) * 0.85)); M.makeTranslation(p[0], ps.o.top + 0.085 + (1 - t) * 4.5, -p[1]); ps.im.setMatrixAt(i, M); } ps.im.instanceMatrix.needsUpdate = true; });
-    root.updateMatrixWorld();
-    Object.values(A).forEach((o) => { if (!o.tag.hidden) place(o.tag, tmp.copy(o.c).add(o.g.position).setY(o.top + o.g.position.y + 0.1)); });
-    if (showP) { place(tagA, tmp.set(-1.7, -0.25, 1).multiplyScalar(pair.scale.x).add(pair.position)); place(tagB, tmp.set(1.7, -0.25, 1).multiplyScalar(pair.scale.x).add(pair.position)); }
-    if (r) r.render(scene, cam);
+    if (!view.length) return;
+    const v = same ? s : 0, p = spot(v), k0 = Math.min(rests, Math.floor(p / N)), e = smooth(p / N - k0), B = view[Math.min(rests, k0 + 1)], [ox, oy, f] = view[k0].map((a, i) => a + (B[i] - a) * e), fh = f * AR;
+    around(p); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingQuality = "high";
+    let lo = -1, hi = -1; maps.forEach((_, i) => { if (i <= p && i > lo) lo = i; if (i >= p && (hi < 0 || i < hi)) hi = i; });
+    if (lo < 0) lo = hi; if (hi < 0) hi = lo; if (lo < 0) return;
+    g.drawImage(maps.get(lo), ox, oy, f, fh); if (hi !== lo && p > lo) { g.globalAlpha = (p - lo) / (hi - lo); g.drawImage(maps.get(hi), ox, oy, f, fh); g.globalAlpha = 1; }
+    // melt the picture into the panel so its edge never shows
+    const d = f * 0.09; g.globalCompositeOperation = "destination-out";
+    [[0, 0, 1, 0], [1, 0, -1, 0], [0, 0, 0, 1], [0, 1, 0, -1]].forEach(([x, y, dx, dy]) => { const X = ox + x * f, Y = oy + y * fh, m = g.createLinearGradient(X, Y, X + dx * d, Y + dy * d); for (let i = 0; i <= 6; i++) m.addColorStop(i / 6, `rgba(0,0,0,${1 - smooth(i / 6)})`);
+      g.fillStyle = m; g.fillRect(dx ? Math.min(X - dx, X + dx * d) : ox - 1, dy ? Math.min(Y - dy, Y + dy * d) : oy - 1, dx ? d + 1 : f + 2, dy ? d + 1 : fh + 2); });
+    g.globalCompositeOperation = "source-over";
+    const k = Math.round(v), on = same ? clamp((HOLDS - Math.abs(v - k)) / (HOLDS * 0.8)) : 0, st = steps[k], a = J.steps[k];
+    if (on && st.pair && ready(lit[k])) { const pr = smooth(on * 1.1), r = a.lit; g.save(); g.beginPath();
+      a.windows.forEach((ws, t) => { const n = Math.round(st.pair[t] * pr); for (let i = 0; i < n; i++) { const q = ws[orders[t][i]]; for (let c = 0; c < 8; c += 2) g[c ? "lineTo" : "moveTo"](ox + q[c] * f, oy + q[c + 1] * fh); g.closePath(); } });
+      g.clip(); g.drawImage(lit[k], ox + r[0] * f, oy + r[1] * fh, (r[2] - r[0]) * f, (r[3] - r[1]) * fh); g.restore(); }
+    if (on && pinsAt[k] && ready(pin.lime) && ready(pin.pearl) && ready(pin.shadow)) { const b = J.pin, go = (o) => smooth(clamp(on * 1.9 - o.t * 0.9));
+      const put = (im, q, up) => g.drawImage(im, ox + (q[0] + b[0] * q[2]) * f, oy + (q[1] + b[1] * q[2]) * fh - up, (b[2] - b[0]) * q[2] * f, (b[3] - b[1]) * q[2] * fh);
+      pinsAt[k].forEach((o) => { g.globalAlpha = go(o) * 0.5; put(pin.shadow, o.p, 0); }); pinsAt[k].forEach((o) => { const t = go(o); g.globalAlpha = Math.min(1, t * 2.5); put(o.lime ? pin.lime : pin.pearl, o.p, (1 - t) * fh * 0.12); }); g.globalAlpha = 1; }
+    tags.forEach((t) => { t.d.hidden = t.k !== k || on < 0.35; if (!t.d.hidden) { t.d.style.left = ox + t.p[0] * f + "px"; t.d.style.top = oy + t.p[1] * fh + "px"; } });
   }
-  new ResizeObserver(() => { fit(); draw(); }).observe(el); fit();
-  let vis = true, target = 0; new IntersectionObserver((es) => (vis = es[es.length - 1].isIntersecting)).observe(el);
-  const loop = () => { if (vis && !$("#view-brief").hidden) { s += (target - s) * (calm ? 1 : 0.14); draw(); } requestAnimationFrame(loop); }; loop();
+  new ResizeObserver(fit).observe(el); if (document.fonts) document.fonts.ready.then(fit);
+  let vis = true; new IntersectionObserver((es) => (vis = es[es.length - 1].isIntersecting)).observe(el);
+  const loop = () => { if (vis && !$("#view-brief").hidden) { const to = calm ? Math.round(target) : target, d = to - s; if (d) { s = calm || Math.abs(d) < 0.0006 ? to : s + d * 0.16; dirty = true; } if (dirty) { dirty = false; draw(); } } requestAnimationFrame(loop); }; loop();
   return { set: (v) => (target = v) };
 }
 
 // ------------------------------------------------------------------ page
 async function init() {
-  W = window.W24; GEO = await W.loadGeo();
+  W = window.W24; const J = await frameInfo;
   const B = W.ED.brief || {}, N = B.note || {}, F = W.ED.findings, T = tally(), int = (t) => parseInt(String(W.resolve(t)).replace(/[^\d]/g, ""), 10);
   const att = (B.attention || []).filter((a) => F[a.finding] && W.SC[a.row]), good = (B.going_well || []).filter((g) => F[g.finding]);
   const areasOf = (f) => f.area.split(",").map((x) => x.trim()).filter((a) => W.AREAS.includes(a));
@@ -161,17 +136,18 @@ async function init() {
 
   const doms = {}; T.rows.forEach((r) => { let c = W.cellClass(r); if (c === "neutral") c = "flat"; (doms[r.domain] = doms[r.domain] || { bad: 0, flat: 0, good: 0 })[c]++; });
   const dl = Object.entries(doms).sort((a, b) => b[1].bad - a[1].bad), dmax = Math.max(...dl.map(([, d]) => d.bad + d.flat + d.good));
+  const stale = W.AREAS.some((a) => ((T.by[a] || {}).bad || 0) !== (J.trail[a] || 0));   // the renders carry the counts they were made with
   const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>Most of the ward keeps pace with similar places. ${esc(things)}</p>` },
     { kind: "gaps", card: 1, html: `<h2>${T.n.bad} of ${T.rows.length} results trail similar Toronto neighbourhoods</h2><p class="klede">Each result is one measure in one postal area, compared with the ten most similar areas elsewhere in the city. ${esc(dl[0][0])} and ${esc(dl[1][0].toLowerCase())} hold ${dl[0][1].bad + dl[1][1].bad} of the ${T.n.bad}.</p>
       <p class="kkey"><i></i>trail<u class="m"></u>match<s class="g"></s>beat</p><div class="ktbl kstack"><div class="ktr kth"><span></span><span></span><b>Trail</b><b>Match</b><b>Beat</b></div>${dl.map(([d, c]) => `<div class="ktr${c.bad ? " khot" : ""}"><span class="klb">${esc(d)}</span><span class="kseg">${["bad", "flat", "good"].map((k) => (c[k] ? `<i class="${k}" style="width:${((c[k] / dmax) * 100).toFixed(1)}%"></i>` : "")).join("")}</span><b>${c.bad}</b><span>${c.flat}</span><span>${c.good}</span></div>`).join("")}</div>
-      ${foot("On the model, each postal area rises by how many of its results trail.", "overview")}` }];
+      ${foot(`On the model, each layer under a postal area is one result that trails.${stale ? " The heights are from an earlier data refresh; the numbers are current." : ""} Houses and trees are decorative.`, "overview")}` }];
   att.forEach((a) => { const f = F[a.finding], r = W.SC[a.row], focus = a.pins ? areasOf(f) : [r.area], area = focus[0], main = SC[r.measure + ":" + area] || r;
     const hot = new Set([a.row, ...(a.extra_rows || []), ...(f.rows || [])]), rows = W.SCROWS.filter((x) => x.area === area && x.domain === main.domain && W.cellClass(x) !== "few").sort((x, y) => hot.has(y.id) - hot.has(x.id));
     const html = `<h2>${esc(a.headline || f.title)}</h2><p class="klede">${esc(W.resolve(a.line))}</p>${table(rows, hot, area, (x) => meta(x).label + (meta(x).per && !/%/.test(num(x, x.value)) ? ", " + meta(x).per : ""))}
-      <div class="ktwo">${across(main.measure, focus)}${trend(main.measure, focus)}</div>${foot(W.resolve(a.affects || ""), "f-" + a.finding)}`;
+      <div class="ktwo">${across(main.measure, focus)}${trend(main.measure, focus)}</div>${foot(W.resolve(a.affects || "") + (a.pins ? " Pins are spread evenly and do not mark real places." : ""), "f-" + a.finding)}`;
     if (a.pins) steps.push({ kind: "pins", card: 1, focus, pins: a.pins.filter((p) => W.AREAS.includes(p.area)).map((p) => ({ area: p.area, seen: int(p.seen), expected: int(p.expected) })), html });
     else steps.push({ kind: "pair", card: 1, focus: [r.area], pair: [Math.round(Math.min(100, r.value)), Math.round(Math.min(100, r.expected)), r.area, W.plainVal(r, r.value), W.plainVal(r, r.expected)], html }); });
-  steps.push({ kind: "good", card: 1, html: `<h2>${W.cap(W.word(good.length))} things going well</h2><p class="klede">The same test also shows where Ward 24 does better than similar places.</p>${good.map((g) => { const f = F[g.finding], rows = (f.rows || []).map((id) => SC[id]).filter(Boolean); return rows.length ? `<h3>${esc(g.headline || f.title)}${meta(rows[0]).per ? `<small>${esc(meta(rows[0]).label)}, ${esc(meta(rows[0]).per)}</small>` : ""}</h3>${table(rows, new Set(rows.map((x) => x.id)), "Here", (x) => x.area).replace('<div class="ktbl">', '<div class="ktbl kslim">')}` : ""; }).join("").replace(/<p class="kkey">.*?<\/p>/g, (m, o, all) => (all.indexOf(m) === o ? m : ""))}${foot("", "strengths")}` });
+  steps.push({ kind: "good", card: 1, html: `<h2>${W.cap(W.word(good.length))} things going well</h2><p class="klede">The same test also shows where Ward 24 does better than similar places.</p>${good.map((g) => { const f = F[g.finding], rows = (f.rows || []).map((id) => SC[id]).filter(Boolean); return rows.length ? `<h3>${esc(g.headline || f.title)}${meta(rows[0]).per ? `<small>${esc(meta(rows[0]).label)}, ${esc(meta(rows[0]).per)}</small>` : ""}</h3>${table(rows, new Set(rows.map((x) => x.id)), "Here", (x) => x.area).replace('<div class="ktbl">', '<div class="ktbl kslim">')}` : ""; }).join("").replace(/<p class="kkey">.*?<\/p>/g, (m, o, all) => (all.indexOf(m) === o ? m : ""))}${foot("On the model, trees grow in the areas with more tree cover. Houses and trees are decorative.", "strengths")}` });
 
   $("#c-main").innerHTML = `
   <section class="scrolly" id="c-top" style="height:${steps.length * 100}svh"><div class="pinned"><div class="scene" id="c-scene" role="img" aria-label="A model of Ward 24 that changes with each step of the story."></div>
@@ -184,7 +160,7 @@ async function init() {
     <div class="reach"><a class="mail" href="#" data-ev="overview">See all the evidence</a><p class="s">${esc(B.method || "")}</p></div>
   </section>`;
 
-  const model = buildScene($("#c-scene"), T, steps), sec = $(".scrolly"), caps = $$(".capn"), talk = $(".talk"); let shown = -1;
+  const model = buildScene($("#c-scene"), T, steps, J), sec = $(".scrolly"), caps = $$(".capn"), talk = $(".talk"); let shown = -1;
   const onScroll = () => { if ($("#view-brief").hidden) return; const top = sec.getBoundingClientRect().top, v = Math.max(0, Math.min(steps.length - 1, -top / innerHeight)); model.set(v); $("#c-rail").style.transform = `scaleY(${(Math.max(0, Math.min(1, -top / (sec.offsetHeight - innerHeight)))).toFixed(4)})`;
     const k = Math.round(v); if (k !== shown) { shown = k; caps.forEach((c, i) => (c.hidden = i !== k)); $("#c-count").textContent = `${k + 1} / ${steps.length}`; }
     talk.style.setProperty("--p", calm ? 1 : Math.max(0, Math.min(1, (innerHeight - talk.getBoundingClientRect().top) / (innerHeight * 0.6))).toFixed(3)); };

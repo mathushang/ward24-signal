@@ -35,6 +35,17 @@ python3 -m http.server 8024 --directory site
 
 Then open http://localhost:8024. It is not published anywhere yet.
 
+### Front page model
+
+The scroll model is a set of Blender (Cycles) stills in `site/model/`, scrubbed by scroll position in `site/c.js`. The heights in step 2 are part of the pictures. Lit windows, pins and every number are drawn live from `site/data/`. If a refresh changes the count of trailing results in any postal area, the frames need rendering again. Houses and trees are decorative.
+
+```bash
+blender -b --factory-startup -P scripts/blender/ward_story.py -- render --out FRAMES_DIR --pct 100 --samples 96
+python3 scripts/blender/pack.py FRAMES_DIR   # writes site/model/ (needs Pillow)
+```
+
+A stopped render carries on where it left off: finished frames in `FRAMES_DIR` are kept.
+
 To rebuild the data: `python scripts/refresh.py` (full pipeline; needs the manual Statistics Canada and 2018 canopy downloads listed in that script) or `python scripts/refresh.py --dashboard-only` (rebuild JSON from the existing reports). Each refresh archives the previous edition in `dashboard/editions/` so "What changed" can compare. A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs the same refresh, manual trigger only, and uploads the result for review without pushing or publishing.
 
 ## Status

@@ -243,3 +243,7 @@ html{scroll-behavior:smooth}
 #view-brief .ask b{display:block;font-weight:500;font-size:clamp(16px,1.25vw,19px);letter-spacing:-.015em}
 #view-brief .ask p{margin:4px 0 0;font-size:15px;line-height:1.35}
 @media (max-width:860px){#view-brief .note{grid-template-columns:1fr}}
+/* labels over the pair of towers: each leans away from the other */
+#view-brief .tag.over{cursor:default;pointer-events:none}#view-brief .tag.over.l{transform:translate(-74%,-100%)}#view-brief .tag.over.r{transform:translate(-26%,-100%)}
+#view-brief .tag.over b{font-size:clamp(15px,1.5vw,24px)}
+@media (max-width:1000px){#view-brief .tag{font-size:12px}#view-brief .tag.pin{padding:3px 6px 2px}#view-brief .tag.pin b{font-size:14px;margin-left:4px}}
