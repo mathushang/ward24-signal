@@ -32,7 +32,7 @@ function buildScene(el, T, steps) {
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 34 }); scene.add(sun);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.15 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
   let r = null; try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; el.prepend(r.domElement); } catch (e) { /* no WebGL: captions still tell the story */ }
-  const fit = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1, a = w / h, wide = a > 1.15, s = 12.5 / Math.min(1, a * 0.95), ox = wide ? -s * a * 0.17 : 0, oy = wide ? 0 : -s * 0.15;
+  const fit = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1, a = w / h, wide = w > 1000, s = wide ? 12.5 / Math.min(1, a * 0.95) : Math.max(21, 11.5 / a), ox = wide ? -s * a * 0.2 : 0, oy = wide ? 0 : -s * 0.31;
     Object.assign(cam, { left: (-s * a) / 2 + ox, right: (s * a) / 2 + ox, top: s / 2 + oy, bottom: -s / 2 + oy }); cam.updateProjectionMatrix(); if (r) r.setSize(w, h, false); };
 
   // real ward outline, one slab per postal area, with a toy neighbourhood on top
@@ -135,18 +135,47 @@ async function init() {
   const things = att.length === 1 ? "One thing stands out." : `${W.cap(W.word(att.length))} things stand out.`;
   const ev = (k) => `<a class="go" href="#" data-ev="${esc(k)}">See the evidence</a>`;
 
+  // ---- small chart builders: every figure is read from the scorecard, nothing is typed in
+  const SC = W.SC, num = (r, v) => (v === 0 ? "0" : W.plainVal(r, v).replace(" per 100", "")), city = (r) => ((r.lenses || {}).city || {}).city_total;
+  const WORD = { worse: "worse", better: "better", "about the same": "same", higher: "higher", lower: "lower" };
+  const meta = (r) => W.rowMeta(r.id);
+  function table(rows, hot, head, label) {
+    return `<p class="kkey"><i></i>${esc(head)}<u></u>similar places<s></s>Toronto</p><div class="ktbl"><div class="ktr kth"><span></span><span></span><b>${esc(head)}</b><b>Similar</b><b>Toronto</b><b></b></div>${rows.map((r) => {
+      const c = city(r), m = Math.max(r.value, r.expected, c || 0) * 1.04 || 1, p = (v) => ((v / m) * 100).toFixed(1);
+      return `<div class="ktr${hot.has(r.id) ? " khot" : ""}"><span class="klb">${esc(label(r))}</span><span class="kbar"><i style="width:${p(r.value)}%"></i><u style="left:${p(r.expected)}%"></u>${c == null ? "" : `<s style="left:${p(c)}%"></s>`}</span><b>${esc(num(r, r.value))}</b><span>${esc(num(r, r.expected))}</span><span>${c == null ? "" : esc(num(r, c))}</span><em>${esc(WORD[r.direction] || "")}</em></div>`; }).join("")}</div>`;
+  }
+  function across(measure, focus) {
+    const rows = W.AREAS.map((a) => SC[measure + ":" + a]).filter((r) => r && W.cellClass(r) !== "few"); if (rows.length < 2) return "";
+    const m = Math.max(...rows.map((r) => Math.max(r.value, r.expected))) * 1.04 || 1;
+    return `<div class="ksub"><h3>Across the ward</h3><div class="ktbl kmini">${rows.map((r) => `<div class="ktr${focus.includes(r.area) ? " khot" : ""}"><span class="klb">${r.area}</span><span class="kbar"><i style="width:${((r.value / m) * 100).toFixed(1)}%"></i><u style="left:${((r.expected / m) * 100).toFixed(1)}%"></u></span><b>${esc(num(r, r.value))}</b></div>`).join("")}</div></div>`;
+  }
+  function trend(measure, focus) {
+    const rows = W.AREAS.map((a) => SC[measure + ":" + a]).filter((r) => r && r.lenses.trend && r.lenses.trend.early != null && r.lenses.trend.late != null);
+    const main = rows.find((r) => r.area === focus[0]);
+    if (!main) { const r = SC[measure + ":" + focus[0]]; return `<div class="ksub"><h3>Trend</h3><p class="knone">One period of data so far (${esc(r.data_period || "one year")}), so there is no trend to show yet.</p></div>`; }
+    const t = main.lenses.trend, m = Math.max(...rows.map((r) => Math.max(r.lenses.trend.early, r.lenses.trend.late))) * 1.08, y = (v) => (78 - (v / m) * 62).toFixed(1), per = (p) => esc(String(p).replace(/(\d{4})-(\d{4})/, "$1 to $2"));
+    const line = (r, on) => `<path d="M52 ${y(r.lenses.trend.early)}L168 ${y(r.lenses.trend.late)}" class="${on ? "on" : ""}"/>`;
+    return `<div class="ksub"><h3>Trend</h3><svg class="kslope" width="220" height="90" viewBox="0 0 220 90" role="img" aria-label="${esc(main.area)} went from ${esc(num(main, t.early))} to ${esc(num(main, t.late))}">${rows.filter((r) => r !== main).map((r) => line(r, 0)).join("")}${line(main, 1)}<text x="46" y="${+y(t.early) + 4}" text-anchor="end">${esc(num(main, t.early))}</text><text x="174" y="${+y(t.late) + 4}">${esc(num(main, t.late))}</text></svg><p class="kper"><span>${per(t.trend_periods[0])}</span><span>${per(t.trend_periods[1])}</span></p><p class="knone">${esc(main.area)} in black, other Ward 24 areas in grey.${t.gap_twins_trend ? ` The gap with similar places is ${esc(t.gap_twins_trend)}.` : ""}</p></div>`;
+  }
+  const foot = (text, k) => `<p class="kfoot">${text ? `<span>${esc(text)}</span>` : ""}${ev(k)}</p>`;
+
+  const doms = {}; T.rows.forEach((r) => { let c = W.cellClass(r); if (c === "neutral") c = "flat"; (doms[r.domain] = doms[r.domain] || { bad: 0, flat: 0, good: 0 })[c]++; });
+  const dl = Object.entries(doms).sort((a, b) => b[1].bad - a[1].bad), dmax = Math.max(...dl.map(([, d]) => d.bad + d.flat + d.good));
   const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>Most of the ward keeps pace with similar places. ${esc(things)}</p>` },
-    { kind: "gaps", html: `<b class="num">${T.n.bad}</b><p>of ${T.rows.length} results trail similar Toronto neighbourhoods. ${T.n.good} beat them and ${T.n.flat} match. Each area rises by its count.</p>` }];
-  att.forEach((a) => { const f = F[a.finding], r = W.SC[a.row], focus = areasOf(f);
-    if (a.pins) { const pins = a.pins.filter((p) => W.AREAS.includes(p.area)).map((p) => ({ area: p.area, seen: int(p.seen), expected: int(p.expected) }));
-      steps.push({ kind: "pins", focus, pins, html: `<b class="num">${pins[0].seen}<small> not ${pins[0].expected}</small></b><p>${esc(W.resolve(a.line))} Lime pins are the ones beyond what was expected.</p>${ev("f-" + a.finding)}` }); }
-    else steps.push({ kind: "pair", focus: [r.area], pair: [Math.round(Math.min(100, r.value)), Math.round(Math.min(100, r.expected)), r.area, W.plainVal(r, r.value), W.plainVal(r, r.expected)],
-      html: `<b class="num${W.plainVal(r, r.value).length > 4 ? " long" : ""}">${esc(W.plainVal(r, r.value))}</b><p>${esc(a.headline || f.title)}. In similar places it is ${esc(W.plainVal(r, r.expected))}. One lit window is one in every 100.</p>${ev("f-" + a.finding)}` }); });
-  steps.push({ kind: "good", html: `<b class="num">${good.length}</b><p>things going well: ${esc(W.listWords(good.map((g) => (g.headline || F[g.finding].title).toLowerCase())))}.</p>${ev("strengths")}` });
+    { kind: "gaps", card: 1, html: `<h2>${T.n.bad} of ${T.rows.length} results trail similar Toronto neighbourhoods</h2><p class="klede">Each result is one measure in one postal area, compared with the ten most similar areas elsewhere in the city. ${esc(dl[0][0])} and ${esc(dl[1][0].toLowerCase())} hold ${dl[0][1].bad + dl[1][1].bad} of the ${T.n.bad}.</p>
+      <p class="kkey"><i></i>trail<u class="m"></u>match<s class="g"></s>beat</p><div class="ktbl kstack"><div class="ktr kth"><span></span><span></span><b>Trail</b><b>Match</b><b>Beat</b></div>${dl.map(([d, c]) => `<div class="ktr${c.bad ? " khot" : ""}"><span class="klb">${esc(d)}</span><span class="kseg">${["bad", "flat", "good"].map((k) => (c[k] ? `<i class="${k}" style="width:${((c[k] / dmax) * 100).toFixed(1)}%"></i>` : "")).join("")}</span><b>${c.bad}</b><span>${c.flat}</span><span>${c.good}</span></div>`).join("")}</div>
+      ${foot("On the model, each postal area rises by how many of its results trail.", "overview")}` }];
+  att.forEach((a) => { const f = F[a.finding], r = W.SC[a.row], focus = a.pins ? areasOf(f) : [r.area], area = focus[0], main = SC[r.measure + ":" + area] || r;
+    const hot = new Set([a.row, ...(a.extra_rows || []), ...(f.rows || [])]), rows = W.SCROWS.filter((x) => x.area === area && x.domain === main.domain && W.cellClass(x) !== "few").sort((x, y) => hot.has(y.id) - hot.has(x.id));
+    const html = `<h2>${esc(a.headline || f.title)}</h2><p class="klede">${esc(W.resolve(a.line))}</p>${table(rows, hot, area, (x) => meta(x).label + (meta(x).per && !/%/.test(num(x, x.value)) ? ", " + meta(x).per : ""))}
+      <div class="ktwo">${across(main.measure, focus)}${trend(main.measure, focus)}</div>${foot(W.resolve(a.affects || ""), "f-" + a.finding)}`;
+    if (a.pins) steps.push({ kind: "pins", card: 1, focus, pins: a.pins.filter((p) => W.AREAS.includes(p.area)).map((p) => ({ area: p.area, seen: int(p.seen), expected: int(p.expected) })), html });
+    else steps.push({ kind: "pair", card: 1, focus: [r.area], pair: [Math.round(Math.min(100, r.value)), Math.round(Math.min(100, r.expected)), r.area, W.plainVal(r, r.value), W.plainVal(r, r.expected)], html }); });
+  steps.push({ kind: "good", card: 1, html: `<h2>${W.cap(W.word(good.length))} things going well</h2><p class="klede">The same test also shows where Ward 24 does better than similar places.</p>${good.map((g) => { const f = F[g.finding], rows = (f.rows || []).map((id) => SC[id]).filter(Boolean); return rows.length ? `<h3>${esc(g.headline || f.title)}${meta(rows[0]).per ? `<small>${esc(meta(rows[0]).label)}, ${esc(meta(rows[0]).per)}</small>` : ""}</h3>${table(rows, new Set(rows.map((x) => x.id)), "Here", (x) => x.area).replace('<div class="ktbl">', '<div class="ktbl kslim">')}` : ""; }).join("").replace(/<p class="kkey">.*?<\/p>/g, (m, o, all) => (all.indexOf(m) === o ? m : ""))}${foot("", "strengths")}` });
 
   $("#c-main").innerHTML = `
   <section class="scrolly" id="c-top" style="height:${steps.length * 100}svh"><div class="pinned"><div class="scene" id="c-scene" role="img" aria-label="A model of Ward 24 that changes with each step of the story."></div>
-    <div class="caps">${steps.map((st, i) => `<div class="capn" data-k="${i}" ${i ? "hidden" : ""}>${st.html}</div>`).join("")}</div>
+    <div class="caps">${steps.map((st, i) => `<div class="capn${st.card ? " kcard" : ""}" data-k="${i}" ${i ? "hidden" : ""}>${st.html}</div>`).join("")}</div>
     <div class="count s" id="c-count"></div><div class="rail" aria-hidden="true"><i id="c-rail"></i></div><div class="cue s" aria-hidden="true">Scroll<svg viewBox="0 0 12 30" width="12" height="30"><path d="M6 0v28M1 23l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div></div></section>
   <section class="talk"><div class="wash"></div>
     <h2>${W.cap(W.word(att.length))} questions worth asking.</h2>
