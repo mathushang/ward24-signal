@@ -1,5 +1,5 @@
 /* Ward 24 Signal front page: one model of the ward, pinned, that changes as you scroll. One move per finding.
-   The model is a set of Blender frames in model/ that the scroll position scrubs through, both ways.
+   The model is a set of Blender frames in model/ that play from one step to the next, both ways. One scroll is one step, and it always finishes.
    Every number comes from data/*.json through window.W24 (set by app.js). */
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
@@ -20,8 +20,9 @@ function tally() {
 }
 
 // ------------------------------------------------------------------ the model
-// Frames rendered in Blender (scripts/blender), scrubbed by scroll. Lit windows, pins and every label are drawn here from the data.
-const MODEL = "model/", HOLDS = 0.2;              // each step rests for this share of the scroll on either side
+// Frames rendered in Blender (scripts/blender), played between steps. Lit windows, pins and every label are drawn here from the data.
+const MODEL = "model/", HOLDS = 0.2;              // lights, pins and labels come and go in this share of a step on either side
+const LEAVE = 0.12, MOVE = 0.95, LAND = 0.45;     // seconds to clear a step, travel to the next one, and light it up
 const frameInfo = fetch(MODEL + "frame.json").then((r) => r.json());
 const picture = (src) => fetch(MODEL + src).then((r) => { if (!r.ok) throw new Error(src); return r.blob(); });
 function buildScene(el, T, steps, J) {
@@ -29,7 +30,7 @@ function buildScene(el, T, steps, J) {
   // the renders fit this story only if they were made for the same steps
   const same = J.steps.length === steps.length && J.steps.every((a, k) => a.kind === steps[k].kind && String(a.focus || "") === String(steps[k].focus || ""));
   const caps = $$(".capn"), rests = J.steps.length - 1;
-  let dpr = 1, size = "", view = [], s = 0, target = 0, dirty = true;
+  let dpr = 1, size = "", view = [], s = 0, target = 0, pace = 1, before = 0, dirty = true;
 
   // ---- frames: the first picture, then the other rests, then the moves from coarse to fine
   const blobs = new Map(), maps = new Map(), busy = new Set(); let queue = [], running = 0, epoch = 0;
@@ -38,15 +39,17 @@ function buildScene(el, T, steps, J) {
   const all = [...have], rank = (i) => (i === 0 ? 0 : i % N === 0 ? 1 : i % 4 === 0 ? 2 : i % 2 === 0 ? 3 : 4);
   function load() {
     const mine = ++epoch; blobs.clear(); maps.forEach((m) => m.close()); maps.clear(); busy.clear(); running = 0; queue = [...all].sort((a, b) => rank(a) - rank(b) || a - b);
-    const next = () => { while (mine === epoch && queue.length && running < (blobs.size ? 6 : 1)) { const i = queue.shift(); running++;
+    const next = () => { while (mine === epoch && queue.length && running < (blobs.size ? 6 : 1)) { const i = queue.splice(soonest(), 1)[0]; running++;
       picture(`${size}/${name(i)}.webp`).then((b) => { if (mine === epoch) { blobs.set(i, b); dirty = true; } }, () => {}).finally(() => { if (mine === epoch) { running--; next(); } }); } };
     next();
   }
+  // a move the reader is about to see jumps the queue
+  function soonest() { if (target === s) return 0; const a = Math.min(s, target) * N, b = Math.max(s, target) * N; return Math.max(0, queue.findIndex((q) => q >= a && q <= b)); }
   const spot = (v) => { const k = Math.min(rests, Math.floor(v)); return Math.min(rests, k + clamp((v - k - HOLDS) / (1 - 2 * HOLDS))) * N; };
   function decode(i) { if (maps.has(i) || busy.has(i)) return; busy.add(i); const mine = epoch;
     createImageBitmap(blobs.get(i)).then((m) => { if (mine !== epoch) return m.close(); busy.delete(i); maps.set(i, m); dirty = true; }, () => busy.delete(i)); }
-  function around(p) {                            // keep only pictures near the scroll position decoded: they are large in memory
-    const far = (a, b) => Math.abs(a - p) - Math.abs(b - p); [...blobs.keys()].sort(far).slice(0, 18).forEach(decode);
+  function around(p) {                            // keep only the pictures coming up decoded: they are large in memory
+    const q = p + Math.sign(target - s) * 7, far = (a, b) => Math.abs(a - q) - Math.abs(b - q); [...blobs.keys()].sort(far).slice(0, 18).forEach(decode);
     if (maps.size > 30) [...maps.keys()].sort(far).slice(30).forEach((i) => { maps.get(i).close(); maps.delete(i); });
   }
 
@@ -96,9 +99,16 @@ function buildScene(el, T, steps, J) {
     tags.forEach((t) => { t.d.hidden = t.k !== k || on < 0.35; if (!t.d.hidden) { t.d.style.left = ox + t.p[0] * f + "px"; t.d.style.top = oy + t.p[1] * fh + "px"; } });
   }
   new ResizeObserver(fit).observe(el); if (document.fonts) document.fonts.ready.then(fit);
-  let vis = true; new IntersectionObserver((es) => (vis = es[es.length - 1].isIntersecting)).observe(el);
-  const loop = () => { if (vis && !$("#view-brief").hidden) { const to = calm ? Math.round(target) : target, d = to - s; if (d) { s = calm || Math.abs(d) < 0.0006 ? to : s + d * 0.16; dirty = true; } if (dirty) { dirty = false; draw(); } } requestAnimationFrame(loop); }; loop();
-  return { set: (v) => (target = v) };
+  let vis = true; new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; if (!vis) { s = target; dirty = true; } }).observe(el);
+  // time, not scroll distance, carries the model to the chosen step, so it never stops part of the way
+  function advance(dt) {
+    const d = target - s, dir = Math.sign(d); if (calm) { s = target; return; }
+    const at = s - Math.floor(s), gone = dir > 0 ? at : (1 - at) % 1, rate = gone < HOLDS - 1e-6 ? HOLDS / LEAVE : gone < 1 - HOLDS - 1e-6 ? (1 - 2 * HOLDS) / MOVE : HOLDS / LAND, step = rate * pace * dt;
+    s = Math.abs(d) <= step ? target : s + dir * step;
+  }
+  const loop = (now) => { const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now;
+    if (vis && !$("#view-brief").hidden) { if (s !== target) { advance(dt); dirty = true; } if (dirty) { dirty = false; draw(); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  return { set: (k) => { if (k !== target) { target = k; pace = Math.max(1, Math.abs(k - s)); } } };
 }
 
 // ------------------------------------------------------------------ page
@@ -160,11 +170,52 @@ async function init() {
     <div class="reach"><a class="mail" href="#" data-ev="overview">See all the evidence</a><p class="s">${esc(B.method || "")}</p></div>
   </section>`;
 
-  const model = buildScene($("#c-scene"), T, steps, J), sec = $(".scrolly"), caps = $$(".capn"), talk = $(".talk"); let shown = -1;
-  const onScroll = () => { if ($("#view-brief").hidden) return; const top = sec.getBoundingClientRect().top, v = Math.max(0, Math.min(steps.length - 1, -top / innerHeight)); model.set(v); $("#c-rail").style.transform = `scaleY(${(Math.max(0, Math.min(1, -top / (sec.offsetHeight - innerHeight)))).toFixed(4)})`;
-    const k = Math.round(v); if (k !== shown) { shown = k; caps.forEach((c, i) => (c.hidden = i !== k)); $("#c-count").textContent = `${k + 1} / ${steps.length}`; }
+  const model = buildScene($("#c-scene"), T, steps, J), sec = $(".scrolly"), pinned = $(".pinned"), caps = $$(".capn"), talk = $(".talk"), last = steps.length - 1;
+  let cur = -1;
+  function show(k) { if (k === cur) return; cur = k; model.set(k); caps.forEach((c, i) => (c.hidden = i !== k)); $("#c-count").textContent = `${k + 1} / ${steps.length}`;
+    $("#c-rail").style.transform = `scaleY(${k / last})`; pinned.classList.toggle("held", k < last); }
+
+  // ---- one scroll, one step. The section is pinned, so moving the page under it is not seen: the page is only parked at the step's place.
+  const spotOf = (k) => (k ? Math.round(sec.offsetTop + k * innerHeight) : 0), where = () => (scrollY - sec.offsetTop) / innerHeight, off = () => $("#view-brief").hidden;
+  const park = () => { const y = spotOf(cur); if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: "instant" }); };
+  const go = (k) => { show(Math.max(0, Math.min(last, k))); park(); };
+  const inNote = () => scrollY > spotOf(last) + 2;
+  const REST = 850;                                 // milliseconds before a new scroll counts: the move is nearly done by then
+  let took = -1e9, seen = -1e9, low = 0, hand = -1e9, leaving = false, arriving = false, finger = false, idle = 0;
+  function fresh(size) {                            // is this wheel event a new push, or the glide left over from the last one?
+    const now = performance.now(), gap = now - seen, since = now - took; seen = now;
+    const ok = since > REST && (gap > 150 || size > low * 1.6 + 8 || (since > 1500 && size >= 50)); low = ok || since <= REST ? size : Math.min(low, size); if (ok) took = now; return ok;
+  }
+  addEventListener("wheel", (e) => {
+    if (off() || e.ctrlKey || !e.deltaY) return; hand = performance.now(); if (inNote()) { seen = hand; return; }
+    const dir = Math.sign(e.deltaY), size = Math.abs(e.deltaY) * (e.deltaMode ? 33 : 1);
+    if (leaving && dir > 0) return; leaving = false;                                // on the way down to the note
+    if (e.cancelable) e.preventDefault();
+    if (arriving) { arriving = false; took = seen = hand; low = size; return park(); }   // back up from the note: stop at the last step first
+    if (!fresh(size)) return;
+    if (cur === last && dir > 0) { leaving = true; scrollBy({ top: e.deltaY * (e.deltaMode ? 33 : 1), behavior: "instant" }); } else go(cur + dir);
+  }, { passive: false });
+  let y0 = 0, used = false;
+  pinned.addEventListener("touchstart", (e) => { finger = true; used = e.touches.length > 1; y0 = e.touches[0].clientY; }, { passive: true });
+  pinned.addEventListener("touchmove", (e) => { hand = performance.now(); if (used || cur === last) return; const d = y0 - e.touches[0].clientY; if (Math.abs(d) > 28) { used = true; go(cur + Math.sign(d)); } }, { passive: true });
+  addEventListener("keydown", (e) => {
+    if (off() || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Home") { e.preventDefault(); return go(0); } if (inNote()) return;
+    const space = e.key === " ", d = e.key === "ArrowDown" || e.key === "PageDown" || (space && !e.shiftKey) ? 1 : e.key === "ArrowUp" || e.key === "PageUp" || space ? -1 : 0;
+    if (!d || (space && e.target.closest("a,button")) || (cur === last && d > 0)) return; e.preventDefault(); if (!e.repeat) go(cur + d);
+  });
+  $("#view-brief .top a").addEventListener("click", (e) => { e.preventDefault(); go(0); });
+
+  const settle = () => { if (off()) return; if (!inNote()) { park(); leaving = false; } arriving = inNote(); finger = false; };
+  const onScroll = () => { if (off()) return; const v = where(), mine = finger || performance.now() - hand < 400;
+    if (inNote()) { arriving = true; show(last); }
+    else if (cur < 0 || Math.abs(scrollY - spotOf(cur)) > 2) {                       // moved by a finger, the scroll bar or a jump
+      if (arriving && mine) show(last);
+      else if (finger) { if (cur === last && v < last - 0.05) show(last - 1); }
+      else show(Math.max(0, Math.min(last, Math.round(v)))); }
+    clearTimeout(idle); idle = setTimeout(settle, 160);
     talk.style.setProperty("--p", calm ? 1 : Math.max(0, Math.min(1, (innerHeight - talk.getBoundingClientRect().top) / (innerHeight * 0.6))).toFixed(3)); };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { if (!off() && cur < last) park(); onScroll(); }); onScroll();
 
   $("#view-brief").addEventListener("click", (e) => {
     const t = e.target.closest("[data-ev],[data-copy],#m-full"); if (!t) return;

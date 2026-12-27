@@ -37,7 +37,7 @@ Then open http://localhost:8024. It is not published anywhere yet.
 
 ### Front page model
 
-The scroll model is a set of Blender (Cycles) stills in `site/model/`, scrubbed by scroll position in `site/c.js`. The heights in step 2 are part of the pictures. Lit windows, pins and every number are drawn live from `site/data/`. If a refresh changes the count of trailing results in any postal area, the frames need rendering again. Houses and trees are decorative.
+The scroll model is a set of Blender (Cycles) stills in `site/model/`, played from one step to the next in `site/c.js`. One scroll is one step. The heights in step 2 are part of the pictures. Lit windows, pins and every number are drawn live from `site/data/`. If a refresh changes the count of trailing results in any postal area, the frames need rendering again. Houses and trees are decorative.
 
 ```bash
 blender -b --factory-startup -P scripts/blender/ward_story.py -- render --out FRAMES_DIR --pct 100 --samples 96

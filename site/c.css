@@ -247,3 +247,6 @@ html{scroll-behavior:smooth}
 #view-brief .tag.over{cursor:default;pointer-events:none}#view-brief .tag.over.l{transform:translate(-74%,-100%)}#view-brief .tag.over.r{transform:translate(-26%,-100%)}
 #view-brief .tag.over b{font-size:clamp(15px,1.5vw,24px)}
 @media (max-width:1000px){#view-brief .tag{font-size:12px}#view-brief .tag.pin{padding:3px 6px 2px}#view-brief .tag.pin b{font-size:14px;margin-left:4px}}
+/* one swipe moves one step, so the browser does not also scroll the page; the last step scrolls on to the note */
+#view-brief .pinned.held{touch-action:pinch-zoom}#view-brief .rail i{transition:transform 1.1s ease}
+@media (prefers-reduced-motion:reduce){#view-brief .rail i{transition:none}}
