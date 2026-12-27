@@ -152,3 +152,24 @@ html{scroll-behavior:smooth}
  #view-brief .strip div{grid-template-columns:8em 1fr}
  #view-brief .areas button{font-size:clamp(30px,9vw,60px)}
 }
+
+/* one pinned scene that changes on scroll */
+#view-brief .scrolly{position:relative;padding:0 var(--pad)}
+#view-brief .pinned{position:sticky;top:var(--hh);height:calc(100svh - var(--hh) - var(--pad));min-height:420px;border-radius:6px;overflow:hidden;background:var(--steel)}
+#view-brief .scene{position:absolute;inset:0}
+#view-brief .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#view-brief .caps{position:absolute;left:0;bottom:0;z-index:4;padding:clamp(18px,2.3vw,40px);width:min(100%,34em);pointer-events:none}
+#view-brief .capn{pointer-events:auto;animation:c-up .7s var(--e) both}
+@keyframes c-up{from{transform:translateY(26px)}to{transform:none}}
+#view-brief .capn h1{margin:0;font-weight:400;font-size:clamp(56px,9vw,150px);line-height:.88;letter-spacing:-.055em}
+#view-brief .capn .num{display:block;font-weight:400;font-size:clamp(72px,12vw,200px);line-height:.84;letter-spacing:-.06em}
+#view-brief .capn .num small{font-size:.3em;letter-spacing:-.03em}
+#view-brief .capn p{margin:clamp(10px,1.4vw,20px) 0 0;font-size:clamp(17px,1.5vw,23px);line-height:1.24;letter-spacing:-.02em;max-width:22em}
+#view-brief .capn .hint{margin-top:22px}
+#view-brief .capn .go{margin-top:12px}
+#view-brief .count{position:absolute;right:clamp(14px,1.6vw,26px);top:clamp(12px,1.4vw,22px);z-index:4}
+#view-brief .tag[hidden],#view-brief .capn[hidden]{display:none}
+@media (max-width:860px){#view-brief .caps{width:100%}}
+@media (prefers-reduced-motion:reduce){#view-brief .capn{animation:none}}
+#view-brief .capn .num{white-space:nowrap}
+#view-brief .capn .num.long{font-size:clamp(52px,7.6vw,128px)}

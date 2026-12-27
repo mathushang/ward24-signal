@@ -726,7 +726,19 @@
         "line": "M1G had {{f:3-M1G-robbery:observed|int}} reported robberies in 21 months, against about {{f:3-M1G-robbery:expected|int}} expected. M1J had {{f:3-M1J-robbery:observed|int}}, against about {{f:3-M1J-robbery:expected|int}}.",
         "affects": "About {{sc:crime_robbery:M1G:residents_2021|int}} residents in M1G and {{sc:crime_robbery:M1J:residents_2021|int}} in M1J (estimates, 2021 Census).",
         "owner_short": "Toronto Police Service, governed by the Toronto Police Service Board.",
-        "ask": 0
+        "ask": 0,
+        "pins": [
+          {
+            "area": "M1G",
+            "seen": "{{f:3-M1G-robbery:observed|int}}",
+            "expected": "{{f:3-M1G-robbery:expected|int}}"
+          },
+          {
+            "area": "M1J",
+            "seen": "{{f:3-M1J-robbery:observed|int}}",
+            "expected": "{{f:3-M1J-robbery:expected|int}}"
+          }
+        ]
       }
     ],
     "going_well": [
