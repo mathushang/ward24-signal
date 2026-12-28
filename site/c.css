@@ -257,7 +257,7 @@ html{scroll-behavior:smooth}
 #view-brief .kstack .ktr:not(.kth) .klb{font-weight:400}@media (max-width:520px){#view-brief .kstack .ktr{grid-template-columns:82px minmax(40px,1fr) 44px 38px 40px}}
 /* what to do next, on every step: a small button that says to scroll, and also works as a click */
 #view-brief .next{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:980px;padding:10px 16px;font-size:15px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;pointer-events:auto}
-#view-brief .next:hover{background:#F1F3F2}
+#view-brief .next:hover{background:#F1F1EE}
 #view-brief .next svg{flex:none;animation:c-nudge 2.2s ease-in-out infinite}
 @keyframes c-nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 #view-brief .cue{position:absolute;z-index:5;right:clamp(14px,1.6vw,26px);bottom:clamp(14px,1.6vw,26px)}
