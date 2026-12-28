@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ward 24 Signal</title>
   <meta name="description" content="An independent, volunteer-built summary of what stands out in Ward 24 (Scarborough-Guildwood), who is responsible, and what to ask. Built on public data.">
+  <meta name="theme-color" content="#F1F3F2">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="c.css">
+  <link rel="stylesheet" href="c.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
+  <!-- the header of mathushan.ca; its links go back to the home page -->
+  <header class="ms-head"><div class="ms-in">
+    <a class="ms-word" href="/">mathushan</a><span class="ms-here">/ <a href="./" id="ms-start">Ward 24 Signal</a></span>
+    <nav aria-label="Site"><a href="/#projects">Projects</a><a class="ms-x" href="/#notes">Notes</a><a class="ms-x" href="/#about">About</a><a class="ms-pill" href="/#talk">Let's talk</a></nav>
+  </div></header>
+
   <div id="view-brief">
-    <header class="top s"><a href="#c-top">Ward 24 Signal</a><span class="live q">Scarborough-Guildwood, from public data</span><span class="gap"></span>
-      <nav><a href="#" id="m-full">Evidence</a></nav></header>
     <main id="c-main"></main>
   </div>
 
@@ -25,7 +33,7 @@
           <p class="meta" id="meta-line">Scarborough-Guildwood</p>
         </div>
         <nav class="tabs" aria-label="Sections">
-          <a href="#" id="to-brief" class="back">← Back</a>
+          <a href="#" id="to-brief" class="back">← Back to the story</a>
           <a href="#overview" class="active">Overview</a>
           <a href="#problems">Clear gaps</a>
           <a href="#watch">Watch</a>
@@ -102,11 +110,17 @@
         </div>
       </div>
     </details>
-    <p class="foot-line">Independent volunteer project, not affiliated with the City of Toronto or the councillor's office. Every figure is an estimate unless marked otherwise. No tracking or analytics. Built <span id="updated"></span>, edition <span id="edition"></span>.</p>
+    <p class="foot-line">Independent volunteer project, not affiliated with the City of Toronto or the councillor's office. Every figure is an estimate unless marked otherwise. mathushan.ca counts visits with Cloudflare Web Analytics. Built <span id="updated"></span>, edition <span id="edition"></span>.</p>
+  </footer>
+
+  <footer class="ms-foot">
+    <div class="ms-sec"><h2>Got a gap you keep noticing? <span class="ms-brush">Tell me.<svg aria-hidden="true" viewBox="0 0 300 100" preserveAspectRatio="none"><defs><filter id="ms-dry2" x="-8%" y="-40%" width="116%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.55" numOctaves="3" seed="11" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="0.01 0.75" numOctaves="2" seed="5" result="s"></feTurbulence><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.3 0 0 0 1.75" result="m"></feColorMatrix><feComposite in="d" in2="m" operator="in"></feComposite></filter><linearGradient id="ms-fade2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff"></stop><stop offset="0.8" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0.75"></stop></linearGradient><mask id="ms-m2"><rect x="-20" y="-40" width="340" height="180" fill="url(#ms-fade2)"></rect></mask></defs><g mask="url(#ms-m2)"><path d="M6 40 C 60 20, 170 14, 296 6 L 294 72 C 210 80, 100 92, 12 96 C 2 80, 0 58, 6 40 Z" fill="#A6E36B" filter="url(#ms-dry2)"></path></g></svg></span></h2>
+      <div class="ms-go"><a class="ms-lime" href="/#talk">Let's talk</a><a href="/#projects">See my other projects</a></div></div>
+    <div class="ms-line"><span>made in scarborough, with a well-tuned harness</span><span>© 2026 mathushan</span></div>
   </footer>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="c.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="c.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

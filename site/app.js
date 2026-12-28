@@ -1,5 +1,5 @@
 /* Ward 24 Signal. A three-minute summary in front, the full diagnosis-first story behind it, built only from data/*.json (copies of dashboard/*.json).
-   Every number on the page is read from those files at load time. No tracking, no calls outside this site. */
+   Every number on the page is read from those files at load time. No calls outside this site. */
 (function () {
   "use strict";
 
@@ -153,16 +153,28 @@
   // ---------- front page: the three-minute summary
   let geo = null, fullMapDone = false;
   const loadGeo = () => geo || (geo = Promise.all(["areas", "ward24", "roads"].map((n) => fetch(`data/${n}.geojson`).then((r) => r.json()))));
-  function showView(name, targetId) {
+  // the evidence has its own address, so the browser's back button returns to the same step of the story
+  let left = 0;
+  const EV = "#evidence";
+  history.scrollRestoration = "manual";
+  function showView(name, targetId, quiet) {
+    const was = $("#view-full").hidden ? "brief" : "full";
+    if (was === "brief" && name === "full") left = window.scrollY;
+    if (!quiet && was !== name) history.pushState(null, "", name === "full" ? EV : location.pathname + location.search);
     $("#view-brief").hidden = name !== "brief";
     $("#view-full").hidden = name !== "full";
     if (name === "full" && !fullMapDone) {
       fullMapDone = true;
       renderMap().catch((e) => { $("#map").textContent = "Map could not load."; console.error(e); });
     }
-    const t = targetId && document.getElementById(targetId);
-    if (t) t.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+    const t = targetId && targetId !== "overview" && document.getElementById(targetId);   // the overview is the top of the page, back link included
+    if (t) t.scrollIntoView({ block: "start" }); else window.scrollTo({ top: name === "brief" ? left : 0, behavior: "instant" });
   }
+  window.addEventListener("popstate", () => {
+    const full = location.hash.length > 1, id = location.hash.slice(1);
+    if (full !== !$("#view-full").hidden) showView(full ? "full" : "brief", null, true);
+    else if (full) { const t = document.getElementById(id); if (t) t.scrollIntoView({ block: "start" }); else window.scrollTo({ top: 0, behavior: "instant" }); }
+  });
   // ---------- verdict, status, drivers
   function renderTop() {
     const story = ED.story || {};
@@ -434,6 +446,7 @@
     $("#to-brief").addEventListener("click", (e) => { e.preventDefault(); showView("brief"); });
     window.W24 = { SC, SCROWS, ED, AREAS, showView, showDetail, plainVal, resolve, cellClass, isStory, rowMeta, fmt, word, cap, esc, checksText, listWords, loadGeo };
     document.dispatchEvent(new Event("w24"));
+    if (location.hash.length > 1) showView("full", location.hash.slice(1), true);   // a shared link to the evidence
     $("#show-all").addEventListener("click", () => setFilter(filter));
   }
   boot().catch((e) => {

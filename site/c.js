@@ -10,6 +10,7 @@ if (window.W24) start(); else document.addEventListener("w24", start);
 function start() { init().catch((e) => console.error(e)); }
 
 const esc = (s) => W.esc(s);
+const SIDE = matchMedia("(min-width:1001px), (min-width:600px) and (max-height:560px)");   // room for the card beside the model; otherwise it sits under it
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 function rnd(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
@@ -93,15 +94,20 @@ function buildScene(el, T, steps, J) {
 
   // ---- layout: at each rest the subject sits in the part of the panel that the card leaves free
   function fit() {
-    const w = el.clientWidth, h = el.clientHeight, wide = innerWidth > 1000; if (!w || !h) return; dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = el.clientWidth, h = el.clientHeight, wide = SIDE.matches; if (!w || !h) return; dpr = Math.min(devicePixelRatio || 1, 2);
     let cap = 0; const b = el.getBoundingClientRect(), low = parseFloat(getComputedStyle($(".caps")).paddingBottom) || 0;
+    // a card that would cover the model or run off the screen drops its extra detail, one level at a time. All of it is in the evidence.
+    const room = wide ? h - low - 8 : (h - low) * 0.66, order = wide ? "3421567" : "1234567";
+    const shown = caps.map((c) => c.hidden); caps.forEach((c) => (c.hidden = true));   // measured one at a time, so none squeezes another
+    caps.forEach((c) => { c.hidden = false; delete c.dataset.trim; for (let n = 1; n <= 7 && c.offsetHeight > room; n++) c.dataset.trim = order.slice(0, n); c.hidden = true; });
     view = J.steps.map((st, k) => {
-      const c = caps[same ? k : 0], off = c.hidden; c.hidden = false; const top = h - low - c.offsetHeight, right = c.getBoundingClientRect().right - b.left; c.hidden = off;
-      const head = st.kind === "pair" ? (wide ? 70 : 44) : wide ? 20 : 8, box = st.box, x0 = wide ? Math.min(right, w * 0.5) + 20 : 10, x1 = wide ? w - 64 : w - 10, y0 = head, y1 = wide ? h - 20 : Math.max(y0 + 90, top - 8);
+      const c = caps[same ? k : 0]; c.hidden = false; const top = h - low - c.offsetHeight, right = c.getBoundingClientRect().right - b.left; c.hidden = true;
+      const head = st.kind === "pair" ? (wide ? 70 : 44) : wide ? 20 : 8, box = st.box, x0 = wide ? Math.min(right, w * 0.5) + 20 : 10, x1 = wide ? w - 64 : w - 10, y0 = head, y1 = wide ? h - (st.kind === "gaps" ? 78 : 20) : Math.max(y0 + 90, top - (st.kind === "gaps" ? 42 : 8));   // the lowest postal code label hangs under the model, clear of the scroll button
       let f = Math.min((x1 - x0) / (box[2] - box[0]), (y1 - y0) / ((box[3] - box[1]) * AR)); if (!k) cap = f * 1.06; f = Math.min(f, st.kind === "pair" ? Math.max(cap, (h * 1.12) / AR) : cap);
       return [(x0 + x1) / 2 - ((box[0] + box[2]) / 2) * f, (y0 + y1) / 2 - ((box[1] + box[3]) / 2) * f * AR, f]; });
+    caps.forEach((c, i) => (c.hidden = shown[i]));
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); dirty = true;
-    const z = wide || Math.max(...view.map((v) => v[2])) * dpr > 1100 ? "l" : "s"; if (z !== size) { size = z; load(); }
+    const z = innerWidth > 1000 || Math.max(...view.map((v) => v[2])) * dpr > 1100 ? "l" : "s"; if (z !== size) { size = z; load(); }
   }
 
   function draw() {
@@ -157,7 +163,7 @@ async function init() {
   const ev = (k) => `<a class="go" href="#" data-ev="${esc(k)}">See the evidence</a>`;
 
   // ---- small chart builders: every figure is read from the scorecard, nothing is typed in
-  const SC = W.SC, num = (r, v) => (v === 0 ? "0" : W.plainVal(r, v).replace(" per 100", "")), city = (r) => ((r.lenses || {}).city || {}).city_total;
+  const SC = W.SC, num = (r, v) => (v === 0 ? "0" : W.plainVal(r, v).replace(/ (per 100|km)$/, "")), city = (r) => ((r.lenses || {}).city || {}).city_total;
   const WORD = { worse: "worse", better: "better", "about the same": "same", higher: "higher", lower: "lower" };
   const meta = (r) => W.rowMeta(r.id);
   function table(rows, hot, head, label, one) {   // one: every bar on the same scale
@@ -186,14 +192,14 @@ async function init() {
   const dl = Object.entries(doms).sort((a, b) => b[1].bad - a[1].bad), dmax = Math.max(...dl.map(([, d]) => d.bad + d.flat + d.good));
   const mix = W.AREAS.every((a) => (T.by[a] || {}).good && T.by[a].bad), kinds = new Set(T.rows.map((r) => r.measure)).size;
   const stale = W.AREAS.some((a) => ["good", "flat", "bad"].some((k) => ((T.by[a] || {})[k] || 0) !== ((J.count || {})[a] || {})[k]));   // the renders carry the counts they were made with
-  const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>I compared Ward 24's ${W.word(W.AREAS.length)} postal codes with similar places across Toronto on ${kinds} factors, from housing to crime. ${mix ? "Each one is ahead on some and behind on others." : "Some are ahead, some are behind."}</p>` },
-    { kind: "gaps", card: 1, html: `<h2>${mix ? "Every postal code is ahead on some factors and behind on others" : "Some factors are ahead of similar places, some are behind"}</h2><p class="klede kkeep">Next to similar places across Toronto, ${T.n.good} of ${T.rows.length} results are ahead, ${T.n.flat} are about level and ${T.n.bad} are behind. In each postal code, the part that is ahead goes up and the part that is behind goes down. The size shows how many results, not where they are.</p>
+  const steps = [{ kind: "intro", html: `<h1>Ward 24 Signal</h1><p>I compared Ward 24's ${W.word(W.AREAS.length)} postal codes with similar places across Toronto on ${kinds} factors, from housing to crime. ${mix ? "Each one is ahead on some and behind on others." : "Some are ahead, some are behind."}</p><p class="acts"><button type="button" class="next" data-next>Scroll to see how<svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><a class="go" href="#evidence" data-ev="overview">Skip to the evidence</a></p>` },
+    { kind: "gaps", card: 1, html: `<h2>${mix ? "Every postal code is ahead on some factors and behind on others" : "Some factors are ahead of similar places, some are behind"}</h2><p class="klede kkeep">Next to similar places across Toronto, ${T.n.good} of ${T.rows.length} results are ahead, ${T.n.flat} are about level and ${T.n.bad} are behind. <span class="kmore">In each postal code, the part that is ahead goes up and the part that is behind goes down. The size shows how many results, not where they are.</span></p>
       <p class="kkey"><i class="bad"></i>behind<u class="m"></u>level<s class="g"></s>ahead</p><div class="ktbl kstack"><div class="ktr kth"><span></span><span></span><b>Behind</b><b>Level</b><b>Ahead</b></div>${dl.map(([d, c]) => `<div class="ktr khot"><span class="klb">${esc(d)}</span><span class="kseg">${["bad", "flat", "good"].map((k) => (c[k] ? `<i class="${k}" style="width:${((c[k] / dmax) * 100).toFixed(1)}%"></i>` : "")).join("")}</span><b>${c.bad}</b><span>${c.flat}</span><b>${c.good}</b></div>`).join("")}</div>
       ${foot(`Each result is one factor in one postal code.${stale ? " The model is from an earlier data refresh; the numbers are current." : ""} Houses and trees are decorative.`, "overview")}` }];
   // how the comparison works, told with one area. Shown only if the renders hold it and the numbers still make the point.
   const mt = J.steps.find((x) => x.kind === "match");
   if (mt) { const a = mt.focus[0], key = "crowding:", one = SC[key + a], two = SC[key + "M1J"], MA = W.AREAS.map((x) => SC[key + x]).filter(Boolean), cityBad = (r) => ((r.lenses || {}).city || {}).direction === "worse", clear = one && two && one.direction === "about the same" && two.direction === "worse" && cityBad(one) && cityBad(two), both = MA.filter(cityBad).map((r) => r.area), odd = MA.filter((r) => r.direction === "worse").map((r) => r.area);
-    steps.splice(1, 0, { kind: "match", card: 1, focus: [a], html: `<h2>Each postal code is compared with the ten places most like it</h2><p class="klede kkeep">For each one, I looked through ${mt.pool} areas across Toronto for the ten most alike on seven census facts: seniors, renters, older homes, high-rises, low income, recent immigrants and language. The middle of those ten is what I call similar places.</p>
+    steps.splice(1, 0, { kind: "match", card: 1, focus: [a], html: `<h2>Each postal code is compared with the ten places most like it</h2><p class="klede kkeep">For each one, I looked through ${mt.pool} areas across Toronto for the ten most alike on seven census facts<span class="kmore">: seniors, renters, older homes, high-rises, low income, recent immigrants and language</span>. The middle of those ten is what I call similar places.</p>
       <div class="kpick" role="group" aria-label="Pick a postal code to see its ten matches"></div><p class="knone" id="k-part"></p>
       ${clear ? `<h3>Why it helps<small>${esc(meta(one).label)}</small></h3>${table(MA, new Set([one.id]), "Here", (x) => x.area, true)}<p class="kwhy">Next to all of Toronto, ${esc(W.listWords(both))} look bad. Next to similar places, only ${esc(W.listWords(odd))} stands out. That tells me where to look first. It does not mean the others are fine.</p>` : ""}
       ${foot(`Blocks are in ward order, not a map. More towers means more homes in high-rises. Areas with several parts are matched part by part.`, "overview")}` }); }
@@ -203,12 +209,12 @@ async function init() {
       <div class="ktwo">${across(main.measure, focus)}${trend(main.measure, focus)}</div>${foot(W.resolve(a.affects || "") + (a.pins ? " Pins are spread evenly and do not mark real places." : ""), "f-" + a.finding)}`;
     if (a.pins) steps.push({ kind: "pins", card: 1, focus, pins: a.pins.filter((p) => W.AREAS.includes(p.area)).map((p) => ({ area: p.area, seen: int(p.seen), expected: int(p.expected) })), html });
     else steps.push({ kind: "pair", card: 1, focus: [r.area], pair: [Math.round(Math.min(100, r.value)), Math.round(Math.min(100, r.expected)), r.area, W.plainVal(r, r.value), W.plainVal(r, r.expected)], html }); });
-  steps.push({ kind: "good", card: 1, html: `<h2>${W.cap(W.word(good.length))} things going well</h2><p class="klede">The same test also shows where Ward 24 does better than similar places.</p>${good.map((g) => { const f = F[g.finding], rows = (f.rows || []).map((id) => SC[id]).filter(Boolean); return rows.length ? `<h3>${esc(g.headline || f.title)}${meta(rows[0]).per ? `<small>${esc(meta(rows[0]).label)}, ${esc(meta(rows[0]).per)}</small>` : ""}</h3>${table(rows, new Set(rows.map((x) => x.id)), "Here", (x) => x.area).replace('<div class="ktbl">', '<div class="ktbl kslim">')}` : ""; }).join("").replace(/<p class="kkey">.*?<\/p>/g, (m, o, all) => (all.indexOf(m) === o ? m : ""))}${foot("On the model, trees grow in the areas with more tree cover. Houses and trees are decorative.", "strengths")}` });
+  steps.push({ kind: "good", card: 1, html: `<h2>${W.cap(W.word(good.length))} things going well</h2><p class="klede">The same test also shows where Ward 24 does better than similar places.</p>${good.map((g) => { const f = F[g.finding], rows = (f.rows || []).map((id) => SC[id]).filter(Boolean); return rows.length ? `<h3>${esc(g.headline || f.title)}${meta(rows[0]).per ? `<small><span class="kwhat">${esc(meta(rows[0]).label)}, </span>${esc(meta(rows[0]).per)}</small>` : ""}</h3>${table(rows, new Set(rows.map((x) => x.id)), "Here", (x) => x.area).replace('<div class="ktbl">', '<div class="ktbl kslim">')}` : ""; }).join("").replace(/<p class="kkey">.*?<\/p>/g, (m, o, all) => (all.indexOf(m) === o ? m : ""))}${foot("On the model, trees grow in the areas with more tree cover. Houses and trees are decorative.", "strengths")}` });
 
   $("#c-main").innerHTML = `
   <section class="scrolly" id="c-top" style="height:${steps.length * 100}svh"><div class="pinned"><div class="scene" id="c-scene" role="img" aria-label="A model of Ward 24 that changes with each step of the story."></div>
     <div class="caps">${steps.map((st, i) => `<div class="capn${st.card ? " kcard" : ""}" data-k="${i}" ${i ? "hidden" : ""}>${st.html}</div>`).join("")}</div>
-    <div class="count s" id="c-count"></div><div class="rail" aria-hidden="true"><i id="c-rail"></i></div><div class="cue s" aria-hidden="true">Scroll<svg viewBox="0 0 12 30" width="12" height="30"><path d="M6 0v28M1 23l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div></div></section>
+    <div class="count s" id="c-count"></div><div class="rail" aria-hidden="true"><i id="c-rail"></i></div><div class="place s">Scarborough-Guildwood, from public data</div><button type="button" class="next cue" data-next><span id="c-next">Keep scrolling</span><svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true"><path d="M6 1v13M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></section>
   <section class="talk"><div class="wash"></div>
     <h2>${esc(N.title || "")}</h2>
     <div class="note"><div class="say">${(N.why || []).map((p) => `<p>${esc(p)}</p>`).join("")}<h3>${esc(N.found_title || "")}</h3>${(N.found || []).map((p) => `<p>${esc(p)}</p>`).join("")}<p class="sign s">${esc(N.sign || "")}</p></div>
@@ -226,7 +232,8 @@ async function init() {
     picks.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) model.pick(b.dataset.a); }); model.onArea(tell); tell(mt.focus[0]); }
   let cur = -1;
   function show(k) { if (k === cur) return; cur = k; model.set(k); caps.forEach((c, i) => (c.hidden = i !== k)); $("#c-count").textContent = `${k + 1} / ${steps.length}`;
-    $("#c-rail").style.transform = `scaleY(${k / last})`; pinned.classList.toggle("held", k < last); }
+    $("#c-rail").style.transform = `scaleY(${k / last})`; pinned.classList.toggle("held", k < last);
+    pinned.classList.toggle("first", !k); $("#c-next").textContent = k < last ? "Keep scrolling" : "Why I made this"; }
 
   // ---- one scroll, one step. The section is pinned, so moving the page under it is not seen: the page is only parked at the step's place.
   const spotOf = (k) => (k ? Math.round(sec.offsetTop + k * innerHeight) : 0), where = () => (scrollY - sec.offsetTop) / innerHeight, off = () => $("#view-brief").hidden;
@@ -257,7 +264,8 @@ async function init() {
     const space = e.key === " ", d = e.key === "ArrowDown" || e.key === "PageDown" || (space && !e.shiftKey) ? 1 : e.key === "ArrowUp" || e.key === "PageUp" || space ? -1 : 0;
     if (!d || (space && e.target.closest("a,button")) || (cur === last && d > 0)) return; e.preventDefault(); if (!e.repeat) go(cur + d);
   });
-  $("#view-brief .top a").addEventListener("click", (e) => { e.preventDefault(); go(0); });
+  $("#ms-start").addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (off()) W.showView("brief"); go(0); });
+  $$("[data-next]").forEach((b) => b.addEventListener("click", () => { if (cur < last) return go(cur + 1); hand = -1e9; scrollTo({ top: talk.offsetTop - $(".ms-head").offsetHeight, behavior: calm ? "instant" : "smooth" }); }));
 
   const settle = () => { if (off()) return; if (!inNote()) { park(); leaving = false; } arriving = inNote(); finger = false; };
   const onScroll = () => { if (off()) return; const v = where(), mine = finger || performance.now() - hand < 400;
@@ -271,8 +279,7 @@ async function init() {
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { if (!off() && cur < last) park(); onScroll(); }); onScroll();
 
   $("#view-brief").addEventListener("click", (e) => {
-    const t = e.target.closest("[data-ev],[data-copy],#m-full"); if (!t) return;
-    if (t.id === "m-full") { e.preventDefault(); return W.showView("full"); }
+    const t = e.target.closest("[data-ev],[data-copy]"); if (!t) return;
     if (t.dataset.ev) { e.preventDefault(); return W.showView("full", t.dataset.ev); }
     if (t.dataset.copy) { try { navigator.clipboard.writeText(t.dataset.copy).then(() => { t.textContent = "Copied"; setTimeout(() => (t.textContent = "Copy"), 1500); }, () => {}); } catch (err) { /* no clipboard */ } }
   });
